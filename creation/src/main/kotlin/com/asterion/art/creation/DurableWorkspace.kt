@@ -14,16 +14,19 @@ class DurableWorkspace(
 ) : RunJournal {
     private val runs = File(directory, "runs")
     private val drafts = File(directory, "drafts")
+    private val projects = File(directory, "projects")
     private val codec = Json { encodeDefaults = true }
 
     init {
         check(runs.mkdirs() || runs.isDirectory)
         check(drafts.mkdirs() || drafts.isDirectory)
+        check(projects.mkdirs() || projects.isDirectory)
     }
 
     @Synchronized
     fun create(request: CreationRequest): CreationRun {
         request.validateForStart()
+        requireProjectExists(request.projectId)
         val id = UUID.randomUUID().toString()
         return CreationRun(id, request, clock(), clock()).also(::save)
     }
@@ -45,6 +48,36 @@ class DurableWorkspace(
         if (previous == next) return previous
         return next.copy(revision = previous.revision + 1, updatedAt = clock()).also(::save)
     }
+
+    /** Working project metadata only: no copy of Nexus media or published canon. */
+    @Synchronized
+    fun createProject(name: String): ProductionProject {
+        val project = ProductionProject(UUID.randomUUID().toString(), name.trim(), clock())
+        writeAtomically(projectFile(project.id), codec.encodeToString(project))
+        return project
+    }
+
+    @Synchronized
+    fun projects(): List<ProductionProject> = projects.listFiles().orEmpty()
+        .filter { it.extension == "json" }
+        .map { codec.decodeFromString<ProductionProject>(it.readText()) }
+        .sortedWith(compareBy<ProductionProject> { it.name.lowercase() }.thenBy { it.id })
+
+    @Synchronized
+    fun project(id: String): ProductionProject? = projectFile(id)
+        .takeIf(File::isFile)?.readText()?.let(codec::decodeFromString)
+
+    private fun projectFile(id: String): File {
+        requireProjectId(id)
+        return File(projects, "$id.json")
+    }
+
+    private fun requireProjectExists(id: String?) {
+        require(id == null || project(id) != null) { "The selected project no longer exists" }
+    }
+
+    @Synchronized
+    fun runsForProject(projectId: String?): List<CreationRun> = list().filter { it.request.projectId == projectId }
 
     @Synchronized
     fun next(): CreationRun? = list().lastOrNull { it.status == RunStatus.QUEUED }
@@ -87,12 +120,19 @@ class DurableWorkspace(
 
     @Synchronized
     fun saveDraft(request: CreationRequest) {
-        writeAtomically(File(drafts, "${request.mode.name}.json"), codec.encodeToString(request))
+        requireProjectExists(request.projectId)
+        writeAtomically(draftFile(request.mode, request.projectId), codec.encodeToString(request))
     }
 
     @Synchronized
-    fun draft(mode: Mode): CreationRequest? = File(drafts, "${mode.name}.json")
+    fun draft(mode: Mode, projectId: String? = null): CreationRequest? = draftFile(mode, projectId)
         .takeIf(File::isFile)?.readText()?.let(codec::decodeFromString)
+
+    private fun draftFile(mode: Mode, projectId: String?): File {
+        projectId?.let(::requireProjectId)
+        val name = if (projectId == null) mode.name else "$projectId.${mode.name}"
+        return File(drafts, "$name.json")
+    }
 
     private fun runFile(id: String): File {
         require(UUID.fromString(id).toString() == id)

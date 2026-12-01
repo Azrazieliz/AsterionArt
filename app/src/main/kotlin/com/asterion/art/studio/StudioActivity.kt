@@ -144,7 +144,15 @@ private fun Studio(workspace: ArtWorkspace, incoming: SharedMedia?, incomingScen
     var destination by rememberSaveable { mutableStateOf(Destination.CREATE) }
     var activeMode by rememberSaveable { mutableStateOf<Mode?>(null) }
     var openProject by rememberSaveable { mutableStateOf<String?>(null) }
-    var draft by remember { mutableStateOf(activeMode?.let(drafts::load)) }
+    var productionProjectId by rememberSaveable { mutableStateOf<String?>(null) }
+    var productionProjects by remember { mutableStateOf<List<ProductionProject>>(emptyList()) }
+    var addingProject by rememberSaveable { mutableStateOf(false) }
+    var projectName by rememberSaveable { mutableStateOf("") }
+    var creatingProject by remember { mutableStateOf(false) }
+    var draft by remember { mutableStateOf(activeMode?.let { drafts.load(it, productionProjectId) }) }
+    LaunchedEffect(Unit) {
+        productionProjects = withContext(Dispatchers.IO) { workspace.journal.projects() }
+    }
     val runs by workspace.runs.collectAsStateWithLifecycle(initialValue = emptyList())
     var editingReference by remember { mutableStateOf<Int?>(null) }
     var pendingUri by rememberSaveable { mutableStateOf<String?>(null) }
@@ -166,12 +174,13 @@ private fun Studio(workspace: ArtWorkspace, incoming: SharedMedia?, incomingScen
 
     fun openEditor(next: StudioDraft, persist: Boolean = true) {
         destination = Destination.CREATE
+        productionProjectId = next.projectId
         activeMode = next.mode
         editingReference = null
         if (persist) update(next) else draft = next
     }
 
-    fun select(mode: Mode) = openEditor(drafts.load(mode), persist = false)
+    fun select(mode: Mode) = openEditor(drafts.load(mode, productionProjectId), persist = false)
 
     fun closeEditor() {
         activeMode = null
@@ -254,7 +263,7 @@ private fun Studio(workspace: ArtWorkspace, incoming: SharedMedia?, incomingScen
             pendingUri = incoming.uri.toString()
             pendingAudio = incoming.audio
             if (incoming.audio) {
-                val timeline = draft?.takeIf { it.mode.isVideo } ?: drafts.load(Mode.ANIMATION)
+                val timeline = draft?.takeIf { it.mode.isVideo } ?: drafts.load(Mode.ANIMATION, productionProjectId)
                 openEditor(timeline)
                 importReferences(listOf(incoming.uri), ReferenceSelection(timeline.id, RefRole.AUDIO))
             } else {
@@ -266,13 +275,59 @@ private fun Studio(workspace: ArtWorkspace, incoming: SharedMedia?, incomingScen
     }
     LaunchedEffect(incomingScene) {
         if (incomingScene != null) {
-            openEditor(StudioDraft(Mode.ANIMATION, direction = incomingScene))
+            openEditor(StudioDraft(Mode.ANIMATION, direction = incomingScene, projectId = productionProjectId))
             handled()
         }
     }
 
+    if (addingProject) {
+        AlertDialog(
+            onDismissRequest = { if (!creatingProject) addingProject = false },
+            title = { Text("New project") },
+            text = { Field("Project name", projectName, { projectName = it }) },
+            confirmButton = {
+                TextButton(enabled = projectName.isNotBlank() && !creatingProject, onClick = {
+                    creatingProject = true
+                    val name = projectName
+                    scope.launch {
+                        try {
+                            val project = withContext(Dispatchers.IO) { workspace.journal.createProject(name) }
+                            productionProjects = withContext(Dispatchers.IO) { workspace.journal.projects() }
+                            closeEditor()
+                            openProject = null
+                            productionProjectId = project.id
+                            projectName = ""
+                            addingProject = false
+                        } catch (stop: CancellationException) {
+                            throw stop
+                        } catch (failure: Exception) {
+                            messages.showSnackbar(failure.message ?: "The project could not be created")
+                        } finally {
+                            creatingProject = false
+                        }
+                    }
+                }) { Text("Create project") }
+            },
+            dismissButton = { TextButton(enabled = !creatingProject, onClick = { addingProject = false }) { Text("Cancel") } },
+        )
+    }
+
     Scaffold(
         containerColor = Foundation,
+        topBar = {
+            if ((destination == Destination.CREATE && draft == null) || (destination == Destination.PROJECTS && openProject == null)) {
+                Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f)) {
+                        Choice<String?>(
+                            "Project", listOf<String?>(null) + productionProjects.map { it.id }, productionProjectId,
+                            { id -> if (id == null) "Unassigned" else productionProjects.firstOrNull { it.id == id }?.name ?: "Project" },
+                            { id -> closeEditor(); openProject = null; productionProjectId = id },
+                        )
+                    }
+                    TextButton(onClick = { addingProject = true }) { Text("New project") }
+                }
+            }
+        },
         snackbarHost = { SnackbarHost(messages) },
         bottomBar = {
             NavigationBar(containerColor = Panel) {
@@ -342,7 +397,8 @@ private fun Studio(workspace: ArtWorkspace, incoming: SharedMedia?, incomingScen
                     }
                 }
                 Destination.PROJECTS -> Projects(
-                    runs, openProject, workspace, drafts.revisions(),
+                    runs.filter { it.request.projectId == productionProjectId }, openProject, workspace,
+                    drafts.revisions().filter { it.projectId == productionProjectId },
                     onOpen = { openProject = it },
                     onResume = { run ->
                         scope.launch {
@@ -384,16 +440,16 @@ private fun Studio(workspace: ArtWorkspace, incoming: SharedMedia?, incomingScen
                                 .onFailure { messages.showSnackbar("This candidate has already been cleared") }
                         }
                     },
-                    onTheme = { theme -> openEditor(StudioDraft(Mode.THEME_SHEET, theme = theme)) },
+                    onTheme = { run, theme -> openEditor(StudioDraft(Mode.THEME_SHEET, theme = theme, projectId = run.request.projectId)) },
                     onUseImage = { run, artifact, mode ->
                         val asset = outputReference(run, artifact)
                         if (mode == Mode.ARTWORK) {
-                            openEditor(drafts.load(mode).attachThemeSheet(asset, run.request.input as? SheetInput, run.request.references))
+                            openEditor(drafts.load(mode, run.request.projectId).attachThemeSheet(asset, run.request.input as? SheetInput, run.request.references))
                         } else {
                             val baseIdentity = if (mode == Mode.CHARACTER_SHEET && run.request.mode == Mode.TRANSFORMATION) {
                                 run.request.references.firstOrNull { it.role in setOf(RefRole.CHARACTER, RefRole.SOURCE) }?.asset?.id
                             } else null
-                            openEditor(StudioDraft(mode, references = listOf(Reference(RefRole.SOURCE, asset)), baseIdentityId = baseIdentity))
+                            openEditor(StudioDraft(mode, references = listOf(Reference(RefRole.SOURCE, asset)), baseIdentityId = baseIdentity, projectId = run.request.projectId))
                         }
                     },
                     openDraft = { saved -> openEditor(saved) },
@@ -858,7 +914,7 @@ private fun Projects(
     onCancel: (String) -> Unit,
     onShare: (CreationRun, ContentArtifact) -> Unit,
     onSaveCandidate: (String, String) -> Unit,
-    onTheme: (ThemeDesign) -> Unit,
+    onTheme: (CreationRun, ThemeDesign) -> Unit,
     onUseImage: (CreationRun, ContentArtifact, Mode) -> Unit,
     openDraft: (StudioDraft) -> Unit,
     onEdit: (String, Int, DesignState) -> Unit,
@@ -906,7 +962,7 @@ private fun Projects(
                 PreparedCard(index, state) { onEdit(run.id, index, it) }
             }
         }
-        items(run.themes, key = { it.id }) { theme -> ThemeCard(theme) { onTheme(theme) } }
+        items(run.themes, key = { it.id }) { theme -> ThemeCard(theme) { onTheme(run, theme) } }
         val finished = ((run.finalImage?.let(::listOf) ?: run.independentImages) + run.savedImages)
             .distinctBy { it.artifact.sha256 }
         items(finished.withIndex().toList(), key = { "${it.index}-${it.value.artifact.sha256}" }) { image ->

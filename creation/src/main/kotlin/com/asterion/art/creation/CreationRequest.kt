@@ -317,11 +317,13 @@ data class CreationRequest(
     val route: Route = Route.DIRECT,
     val seed: Long,
     val creativeFreedom: Float? = null,
+    val projectId: String? = null,
 ) {
     val mode get() = input.mode
 
     init {
         require(creativeFreedom == null || creativeFreedom.isFinite())
+        projectId?.let(::requireProjectId)
         require(route == Route.DIRECT || mode !in setOf(Mode.THEME, Mode.CLIP, Mode.ANIMATION))
     }
 

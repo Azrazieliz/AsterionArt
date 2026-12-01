@@ -50,6 +50,7 @@ internal data class StudioDraft(
     val audio: List<AudioDraft> = emptyList(),
     val characterOperation: CharacterOperation = CharacterOperation.CREATE,
     val id: String = UUID.randomUUID().toString(),
+    val projectId: String? = null,
 ) {
     fun attach(reference: Reference, sheetCast: ThemeCast? = null): StudioDraft {
         require(sheetCast == null || reference.role == RefRole.THEME)
@@ -158,6 +159,7 @@ internal data class StudioDraft(
         return CreationRequest(
             input, references, family, quality, route, Random.nextLong(),
             creativeFreedom.ifBlank { null }?.toFloat(),
+            projectId = projectId,
         )
     }
 }
@@ -168,10 +170,14 @@ internal class Drafts(context: Context) {
     private val settings = context.getSharedPreferences("art_authoring_v1", Context.MODE_PRIVATE)
     private val codec = Json { encodeDefaults = true }
 
-    fun load(mode: Mode): StudioDraft {
-        val active = settings.getString("active.${mode.name}", null)
-        val encoded = active?.let { settings.getString("draft.$it", null) } ?: settings.getString(mode.name, null)
-        return encoded?.let(codec::decodeFromString) ?: StudioDraft(mode)
+    private fun activeKey(mode: Mode, projectId: String?) =
+        if (projectId == null) "active.${mode.name}" else "active.$projectId.${mode.name}"
+
+    fun load(mode: Mode, projectId: String? = null): StudioDraft {
+        val active = settings.getString(activeKey(mode, projectId), null)
+        val encoded = active?.let { settings.getString("draft.$it", null) }
+            ?: if (projectId == null) settings.getString(mode.name, null) else null
+        return encoded?.let(codec::decodeFromString) ?: StudioDraft(mode, projectId = projectId)
     }
 
     fun read(id: String): StudioDraft? = settings.getString("draft.$id", null)?.let(codec::decodeFromString)
@@ -183,7 +189,7 @@ internal class Drafts(context: Context) {
     fun write(draft: StudioDraft, activate: Boolean = true) {
         settings.edit()
             .putString("draft.${draft.id}", codec.encodeToString(draft))
-            .apply { if (activate) putString("active.${draft.mode.name}", draft.id) }
+            .apply { if (activate) putString(activeKey(draft.mode, draft.projectId), draft.id) }
             .apply()
     }
 }
