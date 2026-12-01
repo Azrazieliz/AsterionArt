@@ -2,7 +2,7 @@ name: Art reconstruction
 
 on:
   push:
-    branches: [work/art-clean-reconstruction-20261128]
+    branches: [work/art-clean-reconstruction-20261128, work/astra-unified-20261201]
   workflow_dispatch:
 
 permissions:
