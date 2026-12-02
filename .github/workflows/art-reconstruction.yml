@@ -21,7 +21,7 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
       - name: Build isolated reconstruction APK and verify workflow invariants
-        run: bash ./gradlew :creation:test :writer-core:test :sound-core:test :app:testDebugUnitTest :app:assembleDebug
+        run: bash ./gradlew :creation:test :writer-core:test :sound-core:test :foundry-core:test :app:testDebugUnitTest :app:assembleDebug
 
   studio-emulator:
     runs-on: ubuntu-latest

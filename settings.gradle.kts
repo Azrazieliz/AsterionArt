@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "AsterionArt"
-include(":creation", ":writer-core", ":sound-core", ":app")
+include(":creation", ":writer-core", ":sound-core", ":foundry-core", ":app")
