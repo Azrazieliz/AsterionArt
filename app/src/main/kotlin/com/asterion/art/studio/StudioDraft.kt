@@ -54,6 +54,7 @@ internal data class StudioDraft(
     val id: String = UUID.randomUUID().toString(),
     val projectId: String? = null,
     val artworkSelection: ArtworkSelection = ArtworkSelection.AUTOMATIC,
+    val originalScores: Map<OriginalScore, String> = emptyMap(),
 ) {
     fun attach(reference: Reference, sheetCast: ThemeCast? = null): StudioDraft {
         require(sheetCast == null || reference.role == RefRole.THEME)
@@ -116,17 +117,23 @@ internal data class StudioDraft(
 
     fun request(): CreationRequest {
         fun count(default: Int) = count.ifBlank { default.toString() }.toInt()
+        val scores = originalScores.filterValues { it.isNotBlank() }.mapValues { it.value.trim() }
         val input: DesignInput = when (mode) {
             Mode.ARTWORK -> ArtworkInput(direction, count(3), cast, malePool, artworkSelection)
             Mode.CHARACTER -> CharacterInput(
                 slots.split(Regex("[×+\n]")).map(String::trim).filter(String::isNotEmpty),
                 direction, count(if (characterOperation == CharacterOperation.CREATE) 5 else 1), characterOperation,
+                scores,
             )
             Mode.THEME -> {
                 fun requested(value: String) = value.trim().takeIf(String::isNotEmpty)?.let(::ThemeIntensity)
-                val axes = ThemeAxes(requested(badassness), requested(eroticism), requested(tension))
-                    .takeIf { it.badassness != null || it.eroticism != null || it.tension != null }
-                ThemeInput(direction, axes, keywords.split('\n').map(String::trim).filter(String::isNotEmpty))
+                val axes = ThemeAxes(requested(badassness), requested(eroticism))
+                    .takeIf { it.badassness != null || it.eroticism != null }
+                ThemeInput(
+                    direction, axes, keywords.split('\n').map(String::trim).filter(String::isNotEmpty),
+                    tensionTreatment = TensionTreatment.FROM_BADASSNESS,
+                    historicalTension = requested(tension),
+                )
             }
             Mode.CHARACTER_SHEET, Mode.THEME_SHEET, Mode.STYLE_SHEET -> SheetInput(
                 mode, direction, theme, baseIdentityId,
@@ -153,6 +160,7 @@ internal data class StudioDraft(
                 mode, direction, count(if (mode == Mode.OUTFIT || mode == Mode.EQUIPMENT) 10 else 1),
                 constructionViews = constructionViews, progression = progression,
                 retention = retention, reconstructionProfile = profile.ifBlank { null }, presentation = presentation,
+                scores = scores,
             )
         }
         return CreationRequest(

@@ -114,6 +114,8 @@ data class ThemeDesign(
     val cast: ThemeCast? = null,
     // Request authority, not a model grade or evidence of achieved visual magnitude.
     val requestedAxes: ThemeAxes? = null,
+    val tensionTreatment: TensionTreatment = TensionTreatment.LEGACY_INDEPENDENT,
+    val historicalTension: ThemeIntensity? = null,
 ) {
     init {
         require(id.isNotBlank() && title.isNotBlank() && introduction.isNotBlank())

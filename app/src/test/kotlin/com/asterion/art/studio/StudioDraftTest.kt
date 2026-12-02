@@ -49,13 +49,33 @@ class StudioDraftTest {
     }
 
     @Test
-    fun omittedThemeScoresDoNotBecomeImplicitZeroes() {
+    fun newThemesDeriveTensionWithoutDestroyingHistoricalValues() {
         val empty = StudioDraft(Mode.THEME)
-        assertNull((empty.request().input as ThemeInput).axes)
-        val explicitZero = (empty.copy(tension = "0").request().input as ThemeInput).axes!!
-        assertNull(explicitZero.badassness)
-        assertNull(explicitZero.eroticism)
-        assertEquals("0", explicitZero.tension?.exact)
+        val new = empty.request().input as ThemeInput
+        assertNull(new.axes)
+        assertEquals(com.asterion.art.creation.TensionTreatment.FROM_BADASSNESS, new.tensionTreatment)
+        val historical = empty.copy(tension = "420.123", badassness = "2.5", eroticism = "0")
+        val request = historical.request().input as ThemeInput
+        assertEquals("2.5", request.axes?.badassness?.exact)
+        assertEquals("0", request.axes?.eroticism?.exact)
+        assertNull(request.axes?.tension)
+        assertEquals("420.123", request.historicalTension?.exact)
+        assertEquals("420.123", historical.tension)
+    }
+
+    @Test
+    fun outfitCreationRequiresNoCharacterAndPreservesItsOwnCreativeScore() {
+        val score = com.asterion.art.creation.OriginalScore.OUTFIT_COVERAGE
+        val draft = StudioDraft(Mode.OUTFIT, direction = "Independent outfit",
+            originalScores = mapOf(score to "12.34567890123456789"))
+        val request = draft.request()
+        request.validateForStart()
+        assertTrue(request.references.isEmpty())
+        val original = request.input as com.asterion.art.creation.OriginalInput
+        assertEquals(10, original.count)
+        assertEquals("12.34567890123456789", original.scores.getValue(score))
+        assertEquals(request.input, Json.decodeFromString<CreationRequest>(
+            Json.encodeToString(CreationRequest.serializer(), request)).input)
     }
 
     @Test

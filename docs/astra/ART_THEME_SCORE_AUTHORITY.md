@@ -25,3 +25,8 @@ The owner observes B/T overlap but has not explicitly removed T. Keep separate a
 ## Engineering implementation and limits
 
 Keep exact decimal strings, independent optional values (omitted is not explicit zero), legacy JSON read compatibility for the previously mistaken beauty key, and requested score provenance in generated Theme specifications and Theme Sheet handoffs. Current stored legacy values are not retroactively converted. Preserve the existing legacy source as historical evidence. No automatic T merge, new axis, fixed maximum or forced three-score input is introduced. This is the data and orchestration contract, not a trained model or full revision implementation. Demonstrate learned visual control with authorized actual comparisons before acceptance. The source's exact relationship to the separately recovered September roulette variant remains to be reconciled if needed; the B/E/T semantics in this archive are directly inspected, not inferred from that earlier summary.
+
+
+## Superseding F01/F02 owner decision
+
+See FINAL_OWNER_DECISIONS_20261202.md. New Themes bind B and E supplied before synthesis with tension as a consequence of B; preserve old separately scored T and exact draft values as historical provenance. A replacement axis remains to be defined and approved on actual creative evidence. No automatic score averaging, numerical transformation or invented replacement. Existing ThemeDesign records are not rewritten.

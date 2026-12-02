@@ -73,7 +73,7 @@ Source: explicit owner B1 responses and additional requirement in Astra developm
 - B1-02a APPROVED: B = badassness, E = eroticism, T = tension. Owner considers T potentially redundant with B because both describe aura/tension/atmosphere, while acknowledging a subtle distinction. Preserve both axes for now; no automatic removal, merger, formula, or mapping between them approved. Beauty is an incorrect implementation label.
 - B1-04a APPROVED: per-Original scores are creative controls. Owner explicitly states that scores are binding when creating Themes. Individual controls for other Originals and any additional Theme axes still require methodology recovery and approval. Existing Transformation INTENSITY [1–4], Mutation retention and Character materialization requirements are existing source evidence, not invented new axes. Distinguish creative controls from technical assessment and Nexus subjective ratings.
 - Direct source recovered from Library /Methodology.zip, SHA-256 14888597e24d3e39cb9ec6b665ed0f2a753321b8b12f7a4bb311f51134d9f2. Archive member Methodology/Theme Sheet/Theme-Sheet-Workflow-v1.md, SHA-256 f4351f8660a672838e12c5d9a6f006b0751fa4c5c09a60e8aeb5fc17f00505b3. Sections 3, 5, 24, 33, 44–45, 50, 57–59 and final validation directly support binding visual score semantics, separate Theme/Sheet stages and preservation of requested values. Current continuous uncapped scale supersedes the older source's 0–200 bands. Do not conflate visual intent with a rating or actual attained score. See [ART_THEME_SCORE_AUTHORITY.md](ART_THEME_SCORE_AUTHORITY.md).
-- B1-05a engineering investigation: apply Character taxonomy's canonical path/ID, selector, admission, alias/view and selectable-leaf rigor to each independent Original, with separate artistic roles and learned competence. Existing Art Style Sheet authority and earlier rejection of a generic style taxonomy remain intact; do not conflate an Original-specific classification with a global style registry. Present concrete schemas for review before assigning new entries.
+- B1-05a engineering investigation: apply Character taxonomy's canonical path/ID, selector, admission, alias/view and selectable-leaf rigor to each independent Original, with separate artistic roles and learned competence. Existing Art Style Sheet authority remains intact; no explicit owner rejection of all Art Style taxonomies has been recovered; do not conflate an Original-specific classification with a global style registry. Present concrete schemas for review before assigning new entries.
 
 ## Additional evidence recovery, 2026-12-02
 
@@ -86,8 +86,12 @@ Source: explicit owner B1 responses and additional requirement in Astra developm
 
 See [CONSOLIDATED_PRODUCT_AUTHORITY_20261202.md](CONSOLIDATED_PRODUCT_AUTHORITY_20261202.md) for recovered sources, retained product scope, reconciliation, and final consolidated owner questions F01–F21. Not a replacement for original specifications or a claim of exhaustive historical recovery. Unanswered questions stay open without freezing unaffected implementation.
 
+## Controlling owner final responses
+
+[FINAL_OWNER_DECISIONS_20261202.md](FINAL_OWNER_DECISIONS_20261202.md) records all F01–F21 decisions and qualifications. Latest explicit responses supersede earlier B/T, Outfit, taxonomy and Sound-editor wording. Do not start another general specification questionnaire.
+
 ## Outstanding domains and defects
-- D-UX-001: run 46871691464 passed build but emulator Studio smoke failed: Artwork missing at creation-modes. Exact root cause not yet diagnosed.
+- D-UX-001: run 46871691464 passed build but emulator Studio smoke failed: Artwork missing at creation-modes. Recovered logcat: Android ICU PatternSyntaxException on CharacterTaxonomy.WILDCARD. Escaped braces in source; CI retest pending.
 - D-ART-001: CreationService.openSession() unconditionally reports RuntimeUnavailable. No validated production author/renderer/evaluator bundle. Native Anima study is a diagnostic path, not production reasoning. Real trained operators and matched weights required; no synthetic session or prompt compiler.
 - D-ART-002: owner library inventory and dataset admission pending, preferred model comparative visual acceptance pending; effective context at artist/receiving boundaries not jointly proven. Do not treat projection experiments as approval.
 - D-ART-003: owner resolved winner selection (B1-01); optional manual mode implemented in source, validation pending. Preserve five phases and single-survivor semantics.

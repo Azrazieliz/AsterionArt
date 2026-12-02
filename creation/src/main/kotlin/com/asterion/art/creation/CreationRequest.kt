@@ -156,6 +156,24 @@ data class ArtworkInput(
     }
 }
 
+/** Individually approved creative controls, not taxonomy entries or quality scores.
+ * Preserve the exact decimal string. No scale/cap for an Original is inferred
+ * from the Theme scale or from an unrelated evaluation rubric.
+ */
+@Serializable
+enum class OriginalScore(val title: String, val ownerMode: Mode) {
+    CONCEPT_EXPRESSION("Concept-expression intensity", Mode.CHARACTER),
+    MORPHOLOGICAL_DIVERGENCE("Morphological divergence", Mode.CHARACTER),
+    OUTFIT_COVERAGE("Coverage", Mode.OUTFIT),
+    EQUIPMENT_DETAIL("Detail intensity", Mode.EQUIPMENT),
+    AU_REINTERPRETATION("AU reinterpretation intensity", Mode.ALTERNATE_UNIVERSE),
+}
+
+private fun verifyScores(mode: Mode, scores: Map<OriginalScore, String>) {
+    require(scores.keys.all { it.ownerMode == mode }) { "Control belongs to a different Original" }
+    require(scores.values.all { it.toBigDecimalOrNull() != null }) { "Enter a decimal score" }
+}
+
 @Serializable
 enum class CharacterOperation { CREATE, ALTER, REFINE, FUSE }
 
@@ -166,6 +184,7 @@ data class CharacterInput(
     override val direction: String = "",
     val count: Int = 5,
     val operation: CharacterOperation = CharacterOperation.CREATE,
+    val scores: Map<OriginalScore, String> = emptyMap(),
 ) : DesignInput {
     override val mode get() = Mode.CHARACTER
 
@@ -174,6 +193,7 @@ data class CharacterInput(
         require(slots.all(String::isNotBlank))
         require(operation != CharacterOperation.CREATE || slots.size >= 2)
         require(operation != CharacterOperation.FUSE || count == 1)
+        verifyScores(mode, scores)
     }
 }
 
@@ -199,6 +219,7 @@ data class OriginalInput(
     val linkedProject: String? = null,
     val reconstructionProfile: String? = null,
     val presentation: OriginalPresentation? = null,
+    val scores: Map<OriginalScore, String> = emptyMap(),
 ) : DesignInput {
     init {
         require(mode in ORIGINALS)
@@ -209,6 +230,7 @@ data class OriginalInput(
         require(retention.values.all { it in 0f..1f })
         require(reconstructionProfile == null || mode == Mode.FEMINISATION && reconstructionProfile.isNotBlank())
         require(presentation == null || mode in FIVE_DESIGN_CATALOGUES)
+        verifyScores(mode, scores)
     }
 
     val defaultCatalogueSize: Int? get() = if (mode in FIVE_DESIGN_CATALOGUES) 5 else null
@@ -254,6 +276,14 @@ data class ThemeAxes(
 )
 
 @Serializable
+enum class TensionTreatment {
+    /** Default on decoding pre-F01 records; never reinterpret an accepted historical request. */
+    LEGACY_INDEPENDENT,
+    /** F01: Tension is a visual consequence of B, not an independent numeric input. */
+    FROM_BADASSNESS,
+}
+
+@Serializable
 @SerialName("theme")
 data class ThemeInput(
     override val direction: String = "",
@@ -261,8 +291,16 @@ data class ThemeInput(
     val keywords: List<String> = emptyList(),
     val frozenParents: List<ThemeDesign> = emptyList(),
     val operation: OriginalOperation = OriginalOperation.CREATE,
+    val tensionTreatment: TensionTreatment = TensionTreatment.LEGACY_INDEPENDENT,
+    // Legacy draft value preserved for traceability, not an operative target.
+    val historicalTension: ThemeIntensity? = null,
 ) : DesignInput {
     override val mode get() = Mode.THEME
+
+    init {
+        require(tensionTreatment != TensionTreatment.FROM_BADASSNESS || axes?.tension == null)
+        require(tensionTreatment != TensionTreatment.LEGACY_INDEPENDENT || historicalTension == null)
+    }
 }
 
 @Serializable
@@ -364,7 +402,11 @@ data class CreationRequest(
                 }
             }
             is OriginalInput -> when (mode) {
-                Mode.OUTFIT, Mode.EQUIPMENT, Mode.TRANSFORMATION, Mode.MUTATION,
+                // F04 supersedes the older character-frozen prerequisite for creation.
+                Mode.OUTFIT -> if (design.operation != OriginalOperation.CREATE) {
+                    require(has(RefRole.OUTFIT) || has(RefRole.SOURCE)) { "Choose the outfit to revise" }
+                } else Unit
+                Mode.EQUIPMENT, Mode.TRANSFORMATION, Mode.MUTATION,
                 Mode.ALTERNATE_UNIVERSE, Mode.FEMINISATION -> require(source()) { "Choose a source character" }
                 Mode.STYLE_CORRECTION -> require(has(RefRole.SOURCE) && has(RefRole.ART_STYLE)) {
                     "Choose the source artwork and target Art Style Sheet"

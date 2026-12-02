@@ -599,6 +599,12 @@ private fun CreationEditor(
             if (draft.mode == Mode.THEME) {
                 item {
                     Field("Keywords", draft.keywords, { change(draft.copy(keywords = it)) }, false)
+                    Field("B — Badassness", draft.badassness, { change(draft.copy(badassness = it)) }, keyboard = KeyboardType.Decimal)
+                    Field("E — Eroticism", draft.eroticism, { change(draft.copy(eroticism = it)) }, keyboard = KeyboardType.Decimal)
+                    if (draft.tension.isNotBlank()) {
+                        Text("Historical T: ${draft.tension} · retained, not an independent target for new Themes",
+                            style = MaterialTheme.typography.bodySmall)
+                    }
                     draft.theme?.let { Text(it.title) }
                 }
             }
@@ -626,6 +632,13 @@ private fun CreationEditor(
                         draft.count, { change(draft.copy(count = it)) },
                         keyboard = KeyboardType.Number, placeholder = placeholder,
                     )
+                }
+            }
+            OriginalScore.entries.filter { it.ownerMode == draft.mode }.forEach { score ->
+                item {
+                    Field(score.title, draft.originalScores[score].orEmpty(), {
+                        change(draft.copy(originalScores = draft.originalScores + (score to it)))
+                    }, keyboard = KeyboardType.Decimal, placeholder = "Automatic")
                 }
             }
             item {
@@ -739,11 +752,7 @@ private fun Options(draft: StudioDraft, change: (StudioDraft) -> Unit) {
                     if (it == ArtworkSelection.AUTOMATIC) "Automatic selection" else "Manual selection"
                 }) { change(draft.copy(artworkSelection = it)) }
             }
-            Mode.THEME -> {
-                Field("B — Badassness", draft.badassness, { change(draft.copy(badassness = it)) }, keyboard = KeyboardType.Decimal)
-                Field("E — Eroticism", draft.eroticism, { change(draft.copy(eroticism = it)) }, keyboard = KeyboardType.Decimal)
-                Field("T — Tension", draft.tension, { change(draft.copy(tension = it)) }, keyboard = KeyboardType.Decimal)
-            }
+            Mode.THEME -> Unit // Binding scores are part of the main creation form.
             Mode.CHARACTER -> Choice("Operation", CharacterOperation.entries, draft.characterOperation, { it.label() }) {
                 change(draft.copy(characterOperation = it))
             }
@@ -979,7 +988,10 @@ private fun Projects(
         items(run.themes, key = { it.id }) { theme ->
             // Recover request authority for historical Theme results without rewriting them.
             val authored = if (theme.requestedAxes == null) {
-                theme.copy(requestedAxes = (run.request.input as? ThemeInput)?.axes)
+                val original = run.request.input as? ThemeInput
+                theme.copy(requestedAxes = original?.axes,
+                    tensionTreatment = original?.tensionTreatment ?: theme.tensionTreatment,
+                    historicalTension = original?.historicalTension)
             } else theme
             ThemeCard(authored) { onTheme(run, authored) }
         }
@@ -1107,7 +1119,7 @@ private fun ThemeCard(theme: ThemeDesign, use: () -> Unit) {
                 val requested = listOfNotNull(
                     axes.badassness?.let { "B: ${it.exact}" },
                     axes.eroticism?.let { "E: ${it.exact}" },
-                    axes.tension?.let { "T: ${it.exact}" },
+                    axes.tension?.takeIf { theme.tensionTreatment == TensionTreatment.LEGACY_INDEPENDENT }?.let { "T: ${it.exact}" },
                 )
                 if (requested.isNotEmpty()) Text("Requested · " + requested.joinToString("  /  "), color = Lilac)
             }
@@ -1307,6 +1319,7 @@ private fun roles(mode: Mode): List<RefRole> = when (mode) {
     Mode.THEME -> listOf(RefRole.SOURCE, RefRole.POSE, RefRole.ELEMENT)
     Mode.CLIP, Mode.ANIMATION -> listOf(RefRole.KEYFRAME, RefRole.CHARACTER, RefRole.ART_STYLE, RefRole.AUDIO, RefRole.GEOMETRY)
     Mode.STYLE_CORRECTION -> listOf(RefRole.SOURCE, RefRole.ART_STYLE)
+    Mode.OUTFIT -> listOf(RefRole.OUTFIT, RefRole.SOURCE, RefRole.ART_STYLE, RefRole.ELEMENT, RefRole.CHARACTER)
     Mode.EQUIPMENT -> listOf(RefRole.CHARACTER, RefRole.OUTFIT, RefRole.SOURCE, RefRole.GEOMETRY)
     else -> listOf(RefRole.SOURCE, RefRole.CHARACTER, RefRole.POSE, RefRole.ART_STYLE)
 }

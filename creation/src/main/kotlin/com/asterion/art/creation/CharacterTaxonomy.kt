@@ -195,7 +195,7 @@ data class CharacterTaxonomy internal constructor(
     }
 
     companion object {
-        private val WILDCARD = Regex("x\\{([^{}]+)}", RegexOption.IGNORE_CASE)
+        private val WILDCARD = Regex("x\\{([^\\{\\}]+)\\}", RegexOption.IGNORE_CASE)
 
         fun load(): CharacterTaxonomy = checkNotNull(
             CharacterTaxonomy::class.java.getResourceAsStream("/character-taxonomy.json"),

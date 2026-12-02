@@ -324,6 +324,36 @@ class CreationExecutorTest {
         assertEquals(null, axes.tension)
     }
 
+    @Test
+    fun historicalThemeTensionRemainsIndependentWhileNewThemeControlsAreVersioned() {
+        val old = Json.decodeFromString<ThemeInput>("""{"axes":{"beauty":"2.2","tension":"4.1"}}""")
+        assertEquals(TensionTreatment.LEGACY_INDEPENDENT, old.tensionTreatment)
+        assertEquals("4.1", old.axes?.tension?.exact)
+        val next = ThemeInput(axes = ThemeAxes(ThemeIntensity("2.2")),
+            tensionTreatment = TensionTreatment.FROM_BADASSNESS, historicalTension = ThemeIntensity("4.1"))
+        assertEquals(next, Json.decodeFromString<ThemeInput>(Json.encodeToString(ThemeInput.serializer(), next)))
+        org.junit.Assert.assertThrows(IllegalArgumentException::class.java) {
+            next.copy(axes = old.axes)
+        }
+    }
+
+    @Test
+    fun creativeScoresCannotLeakIntoAnUnapprovedOriginal() {
+        val character = CharacterInput(listOf("Moth","Orchid"),
+            scores = mapOf(OriginalScore.CONCEPT_EXPRESSION to "3.125", OriginalScore.MORPHOLOGICAL_DIVERGENCE to "0"))
+        assertEquals("3.125", character.scores[OriginalScore.CONCEPT_EXPRESSION])
+        org.junit.Assert.assertThrows(IllegalArgumentException::class.java) {
+            OriginalInput(Mode.CREATURE, scores = mapOf(OriginalScore.MORPHOLOGICAL_DIVERGENCE to "2"))
+        }
+        org.junit.Assert.assertThrows(IllegalArgumentException::class.java) {
+            OriginalInput(Mode.OUTFIT, scores = mapOf(OriginalScore.OUTFIT_COVERAGE to "invalid"))
+        }
+        CreationRequest(OriginalInput(Mode.OUTFIT), seed = 12).validateForStart()
+        org.junit.Assert.assertThrows(IllegalArgumentException::class.java) {
+            CreationRequest(OriginalInput(Mode.OUTFIT, operation = OriginalOperation.ALTER), seed = 12).validateForStart()
+        }
+    }
+
     private fun reference(role: RefRole, id: String = role.name) =
         Reference(role, AssetRef(id, AssetSource.DOCUMENT, "content://references/$id", "$id.png"))
 }

@@ -415,7 +415,10 @@ class CreationExecutor(private val journal: RunJournal, private val taxonomy: Ch
         require(themes.all { it.atomIds.all(frozenIds::contains) && it.keywords == input.keywords })
         // Keep the exact owner-requested axes with each resulting visual specification.
         // This is provenance; actual visual realization requires learned evaluation.
-        val recorded = themes.map { it.copy(requestedAxes = input.axes) }
+        val recorded = themes.map { it.copy(
+            requestedAxes = input.axes, tensionTreatment = input.tensionTreatment,
+            historicalTension = input.historicalTension,
+        ) }
         return checkpoint(run.id) { it.copy(status = RunStatus.COMPLETE, themes = recorded) }
     }
 
