@@ -40,8 +40,8 @@ def screen(label: str) -> list[ElementTree.Element]:
 def shown(label: str, expected: str, *, contains: bool = False) -> ElementTree.Element:
     for _ in range(4):
         for node in screen(label):
-            text = node.get("text", "") or node.get("content-desc", "")
-            if text == expected or (contains and expected in text):
+            labels = [node.get("text", ""), node.get("content-desc", "")]
+            if any(text == expected or (contains and expected in text) for text in labels):
                 return node
         time.sleep(.5)
     raise AssertionError(f"{expected!r} was missing at {label}.")
@@ -74,6 +74,10 @@ def main() -> None:
     shown("writer-workspace", "New manuscript")
     screenshot("writer-workspace")
     tap("writer-return", "Astra")
+    tap("sound-navigation", "Sound", contains=True)
+    shown("sound-workspace", "Save creation draft")
+    screenshot("sound-workspace")
+    tap("sound-return", "Astra")
     tap("creation-modes", "Artwork", contains=True)
     shown("artwork-editor", "Start creation")
     tap("artwork-references", "Add reference")

@@ -154,14 +154,14 @@ class WriterService : Service() {
                 val findings = QualityGate().check(current.toString())
                 pass = pass.copy(state = PassState.COMPLETE, message = "Provisional prose · ${findings.size} structural review findings; literary acceptance not established")
                 data.save(pass)
-                getSystemService(NotificationManager::class.java).notify(621, notification("Provisional manuscript segment ready", false))
+                runCatching { getSystemService(NotificationManager::class.java).notify(621, notification("Provisional manuscript segment ready", false)) }
             }
         } catch (cancelled: CancellationException) {
             withContext(NonCancellable) {
                 if (!manuscript.approved) data.manuscripts.autosave(manuscript.id, current.toString())
                 data.save(pass.copy(state = PassState.PAUSED, message = "Paused; actual prose checkpoint retained"))
             }
-        } catch (failure: Exception) {
+        } catch (failure: Throwable) {
             withContext(NonCancellable) {
                 if (!manuscript.approved) data.manuscripts.autosave(manuscript.id, current.toString())
                 data.save(pass.copy(state = PassState.FAILED, message = failure.message ?: failure.javaClass.simpleName))

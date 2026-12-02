@@ -98,7 +98,9 @@ void show(String dest){
    weight.setMargins(dp(3),0,dp(3),0);nav.addView(target,weight);
    target.setOnClickListener(v->show(tab));
   }
-  root.addView(nav);setContentView(root);
+  root.addView(nav);
+  root.setOnApplyWindowInsetsListener((view,insets)->{android.graphics.Insets bars=insets.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());view.setPadding(bars.left,bars.top,bars.right,bars.bottom);return insets;});
+  setContentView(root);root.requestApplyInsets();
   try{
    switch(dest){
     case "Create":create();break;

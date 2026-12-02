@@ -363,6 +363,8 @@ private fun Studio(workspace: ArtWorkspace, incoming: SharedMedia?, incomingScen
                         context.startActivity(Intent(context, com.asterion.foundry.MainActivity::class.java).putExtra("astra.project", productionProjectId))
                     }, {
                         context.startActivity(Intent(context, com.asterion.astra.writer.WriterActivity::class.java).putExtra("astra.project", productionProjectId))
+                    }, {
+                        context.startActivity(Intent(context, com.asterion.astra.sound.SoundActivity::class.java).putExtra("astra.project", productionProjectId))
                     })
                     else key(current.id) {
                         CreationEditor(
@@ -522,7 +524,7 @@ private fun Studio(workspace: ArtWorkspace, incoming: SharedMedia?, incomingScen
 }
 
 @Composable
-private fun ModeLibrary(open: (Mode) -> Unit, openFoundry: () -> Unit, openWriter: () -> Unit) {
+private fun ModeLibrary(open: (Mode) -> Unit, openFoundry: () -> Unit, openWriter: () -> Unit, openSound: () -> Unit) {
     val originals = Mode.entries.filter {
         it == Mode.CHARACTER || it == Mode.THEME || it in OriginalInput.ORIGINALS
     }
@@ -556,6 +558,14 @@ private fun ModeLibrary(open: (Mode) -> Unit, openFoundry: () -> Unit, openWrite
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("Writer", style = MaterialTheme.typography.titleMedium)
                     Text("Fiction · worlds · manuscripts · revisions", color = Lilac, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+        item {
+            Surface(onClick = openSound, color = Panel, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Sound", style = MaterialTheme.typography.titleMedium)
+                    Text("Music · singing · voice · sound effects", color = Lilac, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
