@@ -21,22 +21,29 @@ Status: initial authority reconciliation; incomplete, not a replacement for orig
 - Control: private bridge README and actual completed pc_jobs, checkout receipts. Current Control-specific branches evolving separately.
 - NoWorld: independent runtime; recover current content admission contract with its separate development lane, not stale main alone.
 
-## Open owner questions — questionnaire A1 (unified experience / authority)
-| ID | Open decision | Status |
+## Owner questionnaire A1 — response 2026-12-02
+
+Source: owner's explicit A1 responses in the Astra development conversation. This revision preserves the owner’s qualifications rather than treating ambiguous selections as unconditional decisions.
+
+| ID | Owner decision / exact qualification | Status |
 | --- | --- | --- |
-| A1-01 | Initial workspace entry: project-first, create-first, or combined home with last-project continuation | OPEN |
-| A1-02 | Project/universe relationship: optional shared universe, explicit universe-first, or independent with links | OPEN |
-| A1-03 | Main navigation: common Create + Projects, direct specialist destinations, or adaptive project workspace | OPEN |
-| A1-04 | Shared character identity and authority: proposal/acceptance rules for changes across modules | OPEN |
-| A1-05 | Cross-universe reuse: reference vs independent fork vs explicit shared canon | OPEN |
-| A1-06 | Working manuscripts/project metadata vs Nexus published canon and how accepted revisions synchronize | OPEN |
-| A1-07 | Permanent Nexus publication: explicit publish, automatically publish approved finals, configurable by project | OPEN |
-| A1-08 | Integrated timeline: visual/media, narrative chronology and 3D relationships as separate linked views vs a common timeline interface | OPEN |
-| A1-09 | Cross-specialist handoffs: explicit actions, reviewed suggestions, or configurable automatic chain | OPEN |
-| A1-10 | When Nexus is unavailable: local working revision workflow and publication conflicts | OPEN |
-| A1-11 | Review and revision UX: shared review queue and/or context-specific approval surfaces | OPEN |
-| A1-12 | Shared job queue visibility and background completion notification preferences | OPEN |
-| A1-13 | Final visual direction for Astra; premium native style without copying Nexus or Control by default | OPEN |
+| A1-01 | Creation-first — immediate access to creative tools. | APPROVED |
+| A1-02 | Both independent projects and universe-first organization, with linked views. | APPROVED |
+| A1-03 | Adaptive project workspace with directly accessible specialist tools. | APPROVED |
+| A1-04 | "Everything won't specifically be part of projects, moreover, while some workflows could require a combination of art and writer to create a manhwa or sound to get the sound of a video, they are mostly independent." No mandatory shared character record or automatic cross-specialist authority synchronization approved. | APPROVED independence; specific optional shared-identity change rules OPEN where necessary |
+| A1-05 | "I don't understand your question, again, the merge doesn't mean all apps become intricated." No cross-universe reuse or shared-canon rule selected. Revisit only in a concrete Writer use case if necessary. | OPEN |
+| A1-06 | Synchronize selected checkpoints and accepted canon, while retaining local working state. | APPROVED |
+| A1-07 | Automatically publish approved final assets. | APPROVED |
+| A1-08 | Separate specialist timelines plus a shared production overview; owner adds "clarify, question unclear". Distinct specialist timelines retained; exact shared overview and timeline integration await clarification. No mandatory universal timeline approved. | PARTIAL / OPEN |
+| A1-09 | Configurable automatic production chains, with approval boundaries and independent tools. | APPROVED |
+| A1-10 | Continue locally and automatically synchronize when available, reviewing conflicts. | APPROVED |
+| A1-11 | Both contextual review and a central overview, preserving distinct criteria. | APPROVED |
+| A1-12 | Both, with configurable notification detail; owner adds "generation shouldn't take ages either so just a notification once generation ends." Default completion notification only; no routine progress notification requirement beyond OS-required foreground service notices. Efficient generation remains a target, not a fabricated measured latency or arbitrary cap. | APPROVED with qualification |
+| A1-13 | Develop a distinctive Astra visual identity through comparative mockups. No specific style selected. | APPROVED process; final design OPEN |
+
+### Controlling implications
+
+Creation-first, project membership optional, independent specialist work is the default. Shared infrastructure supports explicitly useful interactions (e.g. Art + Writer for manhwa, Sound + Art for video), not pervasive forced coupling or shared canon. Support project/universe views without requiring any creation to be assigned to them. Do not equate unity of the application with unity of every specialist model, workflow or data authority. Existing specialist requirements remain binding. Review any conflicts against current owner decisions and original sources before changes.
 
 ## Outstanding domains and defects
 - D-ART-001: CreationService.openSession() unconditionally reports RuntimeUnavailable. No validated production author/renderer/evaluator bundle. Native Anima study is a diagnostic path, not production reasoning. Real trained operators and matched weights required; no synthetic session or prompt compiler.
@@ -51,4 +58,5 @@ Status: initial authority reconciliation; incomplete, not a replacement for orig
 - D-EXEC-001: shared compute ownership; existing worker has other jobs. No concurrent phone installs or competing GPU/model jobs without coordination.
 
 ## Implementation record
+- CI receipt 2026-12-02: initial Astra integration run 46752510421 completed with failure. Compilation and regression gates remain open; diagnose actual failed steps before asserting source readiness.
 - ASTRA-008 IMPLEMENTED_UNTESTED: optional durable working project IDs, project-scoped Art runs and drafts, explicit native project selection/create and project inheritance on Art handoffs. Existing unassigned records remain accessible; no private data migration or permanent library copy. Source changes and host regression tests in same commit. This is initial integration substrate, not acceptance or final navigation approval. No claimed change to production model readiness.
