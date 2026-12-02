@@ -115,14 +115,16 @@ class CreationService : Service() {
             while (!finished) {
                 val queueItem = workspace.journal.next() ?: break
                 notifications.notify(NOTIFICATION, notification(queueItem.request.mode.title))
-                val result = executor.execute(
+                val result = com.asterion.astra.runtime.ProductionLease.acquire("Art", queueItem.id) {
+                    if (finished) throw InterruptedException()
+                }.use { executor.execute(
                     queueItem.id,
                     ExecutionSignal {
                         if (finished) throw InterruptedException()
                         budget.check()
                     },
                     ::openSession,
-                )
+                ) }
                 if (result.status == RunStatus.COMPLETE) notifyCompletion(result)
             }
         } finally {

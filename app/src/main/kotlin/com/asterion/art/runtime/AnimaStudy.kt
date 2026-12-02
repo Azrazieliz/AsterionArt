@@ -127,7 +127,12 @@ internal class AnimaStudy(context: Context, private val workspace: ArtWorkspace)
         }
     }
 
-    fun render(direction: String, references: List<Reference>, signal: ExecutionSignal): AnimaStudyResult {
+    fun render(direction: String, references: List<Reference>, signal: ExecutionSignal): AnimaStudyResult =
+        com.asterion.astra.runtime.ProductionLease.acquire("Art study", UUID.randomUUID().toString()) { signal.check() }.use {
+            renderStudy(direction, references, signal)
+        }
+
+    private fun renderStudy(direction: String, references: List<Reference>, signal: ExecutionSignal): AnimaStudyResult {
         if (!isStaged()) throw RuntimeUnavailable("Stage the Anima study kit first")
         val kit = codec.decodeFromString<AnimaStudyKit>(active.readText())
         val training = verifyTraining(kit)

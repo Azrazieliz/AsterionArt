@@ -23,9 +23,15 @@ def shell(*args: str) -> None:
 
 
 def screen(label: str) -> list[ElementTree.Element]:
-    response = adb("exec-out", "uiautomator", "dump", "/dev/tty", timeout=30)
-    match = re.search(rb"<hierarchy\b.*?</hierarchy>", response, re.DOTALL)
-    if match is None:
+    for attempt in range(5):
+        response = adb("exec-out", "uiautomator", "dump", "/dev/tty", timeout=30)
+        match = re.search(rb"<hierarchy\b.*?</hierarchy>", response, re.DOTALL)
+        if match is not None:
+            break
+        (EVIDENCE / f"{label}-dump-{attempt}.txt").write_bytes(response)
+        time.sleep(1)
+    else:
+        screenshot(label + "-unavailable")
         raise RuntimeError(response.decode(errors="replace"))
     (EVIDENCE / f"{label}.xml").write_bytes(match[0])
     return list(ElementTree.fromstring(match[0]).iter("node"))
@@ -58,6 +64,12 @@ def screenshot(label: str) -> None:
 
 def main() -> None:
     shell("am", "start", "-W", "-n", ACTIVITY)
+    shown("astra-home", "3D Foundry")
+    tap("foundry-navigation", "3D Foundry")
+    shown("foundry-creation", "From a description")
+    shown("foundry-development", "embedded reconstruction weights are absent", contains=True)
+    screenshot("foundry-creation")
+    tap("foundry-return", "Return to Astra creation")
     tap("creation-modes", "Artwork", contains=True)
     shown("artwork-editor", "Start creation")
     tap("artwork-references", "Add reference")

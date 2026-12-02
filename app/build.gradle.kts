@@ -9,6 +9,8 @@ val buildAnima = providers.gradleProperty("asterionNativeAnima").map(String::toB
 val studioEmulator = providers.gradleProperty("asterionStudioEmulator").map(String::toBoolean).orElse(false)
 
 android {
+    sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("foundry-model-assets"))
+    androidResources { noCompress += listOf("tflite", "foundrymodels") }
     namespace = "com.asterion.art"
     compileSdk = 36
 
@@ -92,5 +94,20 @@ dependencies {
     implementation("io.coil-kt:coil-compose:2.7.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1")
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.22.0")
+    implementation("com.google.ai.edge.litert:litert:1.4.2")
     testImplementation("junit:junit:4.13.2")
 }
+
+
+// Diagnostic debug builds may omit the large model pack. All release packaging must prepare it.
+val prepareFoundryAssets by tasks.registering(Exec::class) {
+    val source = rootProject.layout.projectDirectory.dir("foundry-assets")
+    inputs.dir(source)
+    inputs.property("configuredArchive", System.getenv("FOUNDRY_MODEL_ARCHIVE").orEmpty())
+    inputs.property("configuredModels", System.getenv("FOUNDRY_MODELS_DIR").orEmpty())
+    outputs.dir(layout.buildDirectory.dir("foundry-model-assets"))
+    outputs.upToDateWhen { false }
+    commandLine(providers.environmentVariable("ART_PYTHON").orElse(if (System.getProperty("os.name").startsWith("Windows")) "python" else "python3").get(),
+        source.file("scripts/stage_astra_assets.py").asFile, "--stage", layout.buildDirectory.dir("foundry-model-assets").get().asFile)
+}
+tasks.matching { it.name == "mergeReleaseAssets" || (providers.gradleProperty("asterionFoundryModels").orNull == "true" && it.name == "mergeDebugAssets") }.configureEach { dependsOn(prepareFoundryAssets) }

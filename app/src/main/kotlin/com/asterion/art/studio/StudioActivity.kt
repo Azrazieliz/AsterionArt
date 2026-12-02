@@ -359,7 +359,9 @@ private fun Studio(workspace: ArtWorkspace, incoming: SharedMedia?, incomingScen
             when (destination) {
                 Destination.CREATE -> {
                     val current = draft
-                    if (current == null) ModeLibrary(::select)
+                    if (current == null) ModeLibrary(::select) {
+                        context.startActivity(Intent(context, com.asterion.foundry.MainActivity::class.java).putExtra("astra.project", productionProjectId))
+                    }
                     else key(current.id) {
                         CreationEditor(
                             current, workspace.taxonomy, workspace, ::update,
@@ -518,7 +520,7 @@ private fun Studio(workspace: ArtWorkspace, incoming: SharedMedia?, incomingScen
 }
 
 @Composable
-private fun ModeLibrary(open: (Mode) -> Unit) {
+private fun ModeLibrary(open: (Mode) -> Unit, openFoundry: () -> Unit) {
     val originals = Mode.entries.filter {
         it == Mode.CHARACTER || it == Mode.THEME || it in OriginalInput.ORIGINALS
     }
@@ -527,7 +529,7 @@ private fun ModeLibrary(open: (Mode) -> Unit) {
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 28.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        item { Wordmark("Asterion Art") }
+        item { Wordmark("Asterion Astra") }
         item {
             Column(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))
@@ -537,6 +539,14 @@ private fun ModeLibrary(open: (Mode) -> Unit) {
             ) {
                 Text("Artwork", style = MaterialTheme.typography.headlineMedium, fontFamily = FontFamily.Serif)
                 Text("Open studio  ↗", color = Lilac, style = MaterialTheme.typography.labelLarge)
+            }
+        }
+        item {
+            Surface(onClick = openFoundry, color = Panel, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("3D Foundry", style = MaterialTheme.typography.titleMedium)
+                    Text("Reconstruct · refine · rig · animate · export", color = Lilac, style = MaterialTheme.typography.bodySmall)
+                }
             }
         }
         item { Section("Originals") }

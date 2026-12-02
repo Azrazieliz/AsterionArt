@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <queries>
         <provider android:authorities="com.asterion.nexus.library" />
@@ -9,6 +11,7 @@
         <provider android:authorities="com.openlocal.office.terabox.documents" />
         <provider android:authorities="com.ailm.android.asterionart.sheets" />
         <package android:name="com.asterion.control" />
+        <package android:name="com.asterion.kk.test" />
     </queries>
     <application
         android:allowBackup="true"
@@ -42,6 +45,8 @@
                 <data android:mimeType="text/markdown" />
             </intent-filter>
         </activity>
+        <activity android:name="com.asterion.foundry.MainActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <service android:name="com.asterion.foundry.ProductionService" android:exported="false" android:foregroundServiceType="dataSync" />
         <service
             android:name=".runtime.CreationService"
             android:exported="false"
