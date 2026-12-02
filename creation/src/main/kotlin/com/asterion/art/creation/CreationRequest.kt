@@ -8,6 +8,7 @@ import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.JsonDecoder
+import kotlinx.serialization.json.JsonNames
 import kotlinx.serialization.json.jsonPrimitive
 import kotlin.random.Random
 
@@ -241,8 +242,16 @@ object ThemeIntensitySerializer : KSerializer<ThemeIntensity> {
     )
 }
 
+/** Explicit visual creation controls; null is unspecified, not an implicit zero.
+ * The legacy "beauty" key was a mistaken label for B. Preserve its exact saved value.
+ */
+@OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
 @Serializable
-data class ThemeAxes(val beauty: ThemeIntensity, val eroticism: ThemeIntensity, val tension: ThemeIntensity)
+data class ThemeAxes(
+    @JsonNames("beauty") val badassness: ThemeIntensity? = null,
+    val eroticism: ThemeIntensity? = null,
+    val tension: ThemeIntensity? = null,
+)
 
 @Serializable
 @SerialName("theme")

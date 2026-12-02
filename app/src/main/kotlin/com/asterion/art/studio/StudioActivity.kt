@@ -740,9 +740,9 @@ private fun Options(draft: StudioDraft, change: (StudioDraft) -> Unit) {
                 }) { change(draft.copy(artworkSelection = it)) }
             }
             Mode.THEME -> {
-                Field("Beauty", draft.beauty, { change(draft.copy(beauty = it)) }, keyboard = KeyboardType.Decimal)
-                Field("Eroticism", draft.eroticism, { change(draft.copy(eroticism = it)) }, keyboard = KeyboardType.Decimal)
-                Field("Tension", draft.tension, { change(draft.copy(tension = it)) }, keyboard = KeyboardType.Decimal)
+                Field("B — Badassness", draft.badassness, { change(draft.copy(badassness = it)) }, keyboard = KeyboardType.Decimal)
+                Field("E — Eroticism", draft.eroticism, { change(draft.copy(eroticism = it)) }, keyboard = KeyboardType.Decimal)
+                Field("T — Tension", draft.tension, { change(draft.copy(tension = it)) }, keyboard = KeyboardType.Decimal)
             }
             Mode.CHARACTER -> Choice("Operation", CharacterOperation.entries, draft.characterOperation, { it.label() }) {
                 change(draft.copy(characterOperation = it))
@@ -976,7 +976,13 @@ private fun Projects(
                 PreparedCard(index, state) { onEdit(run.id, index, it) }
             }
         }
-        items(run.themes, key = { it.id }) { theme -> ThemeCard(theme) { onTheme(run, theme) } }
+        items(run.themes, key = { it.id }) { theme ->
+            // Recover request authority for historical Theme results without rewriting them.
+            val authored = if (theme.requestedAxes == null) {
+                theme.copy(requestedAxes = (run.request.input as? ThemeInput)?.axes)
+            } else theme
+            ThemeCard(authored) { onTheme(run, authored) }
+        }
         val finished = ((run.finalImage?.let(::listOf) ?: run.independentImages) + run.savedImages)
             .distinctBy { it.artifact.sha256 }
         items(finished.withIndex().toList(), key = { "${it.index}-${it.value.artifact.sha256}" }) { image ->
@@ -1097,6 +1103,14 @@ private fun ThemeCard(theme: ThemeDesign, use: () -> Unit) {
         Column(Modifier.fillMaxWidth().padding(15.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(theme.title, style = MaterialTheme.typography.titleMedium)
             Text(theme.introduction)
+            theme.requestedAxes?.let { axes ->
+                val requested = listOfNotNull(
+                    axes.badassness?.let { "B: ${it.exact}" },
+                    axes.eroticism?.let { "E: ${it.exact}" },
+                    axes.tension?.let { "T: ${it.exact}" },
+                )
+                if (requested.isNotEmpty()) Text("Requested · " + requested.joinToString("  /  "), color = Lilac)
+            }
             TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) "Hide specification" else "Show specification") }
             if (expanded) theme.visualSystems.forEach { (field, fact) ->
                 Text(field.label(), color = Lilac)

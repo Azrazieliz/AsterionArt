@@ -5,6 +5,7 @@ import com.asterion.art.creation.*
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonNames
 import java.util.UUID
 import kotlin.random.Random
 
@@ -22,6 +23,7 @@ internal data class ShotDraft(
 @Serializable
 internal data class AudioDraft(val assetId: String, val seconds: String = "0", val dialogue: Boolean = false)
 
+@OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
 @Serializable
 internal data class StudioDraft(
     val mode: Mode,
@@ -36,7 +38,7 @@ internal data class StudioDraft(
     val baseIdentityId: String? = null,
     val cast: ThemeCast? = null,
     val malePool: List<String> = emptyList(),
-    val beauty: String = "",
+    @JsonNames("beauty") val badassness: String = "",
     val eroticism: String = "",
     val tension: String = "",
     val creativeFreedom: String = "",
@@ -121,13 +123,9 @@ internal data class StudioDraft(
                 direction, count(if (characterOperation == CharacterOperation.CREATE) 5 else 1), characterOperation,
             )
             Mode.THEME -> {
-                val axes = if (listOf(beauty, eroticism, tension).any(String::isNotBlank)) {
-                    ThemeAxes(
-                        ThemeIntensity(beauty.ifBlank { "0" }),
-                        ThemeIntensity(eroticism.ifBlank { "0" }),
-                        ThemeIntensity(tension.ifBlank { "0" }),
-                    )
-                } else null
+                fun requested(value: String) = value.trim().takeIf(String::isNotEmpty)?.let(::ThemeIntensity)
+                val axes = ThemeAxes(requested(badassness), requested(eroticism), requested(tension))
+                    .takeIf { it.badassness != null || it.eroticism != null || it.tension != null }
                 ThemeInput(direction, axes, keywords.split('\n').map(String::trim).filter(String::isNotEmpty))
             }
             Mode.CHARACTER_SHEET, Mode.THEME_SHEET, Mode.STYLE_SHEET -> SheetInput(

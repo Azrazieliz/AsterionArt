@@ -413,7 +413,10 @@ class CreationExecutor(private val journal: RunJournal, private val taxonomy: Ch
             }
         }.distinct().size == 5) { "Theme synthesis did not produce five distinct visual situations" }
         require(themes.all { it.atomIds.all(frozenIds::contains) && it.keywords == input.keywords })
-        return checkpoint(run.id) { it.copy(status = RunStatus.COMPLETE, themes = themes) }
+        // Keep the exact owner-requested axes with each resulting visual specification.
+        // This is provenance; actual visual realization requires learned evaluation.
+        val recorded = themes.map { it.copy(requestedAxes = input.axes) }
+        return checkpoint(run.id) { it.copy(status = RunStatus.COMPLETE, themes = recorded) }
     }
 
     private fun video(run: CreationRun, session: CreationSession, signal: ExecutionSignal): CreationRun {

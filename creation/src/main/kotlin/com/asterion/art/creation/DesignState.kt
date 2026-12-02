@@ -112,6 +112,8 @@ data class ThemeDesign(
     val atomIds: List<String>,
     val keywords: List<String>,
     val cast: ThemeCast? = null,
+    // Request authority, not a model grade or evidence of achieved visual magnitude.
+    val requestedAxes: ThemeAxes? = null,
 ) {
     init {
         require(id.isNotBlank() && title.isNotBlank() && introduction.isNotBlank())

@@ -16,6 +16,10 @@ import com.asterion.art.creation.Region
 import com.asterion.art.creation.RunStatus
 import com.asterion.art.creation.SheetInput
 import com.asterion.art.creation.ThemeCast
+import com.asterion.art.creation.ThemeInput
+import kotlinx.serialization.json.Json
+import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import com.asterion.art.creation.ThemeDesign
 import com.asterion.art.creation.ThemeSubject
 import com.asterion.art.creation.VisualFact
@@ -27,6 +31,32 @@ import org.junit.Test
 class StudioDraftTest {
     private fun ref(role: RefRole, id: String, checksum: Char) =
         Reference(role, AssetRef(id, AssetSource.DOCUMENT, "content://documents/$id", id, checksum.toString().repeat(64)))
+
+    @Test
+    fun legacyThemeDraftRetainsExactValuesAndUsesCanonicalBadassnessName() {
+        val draft = Json.decodeFromString<StudioDraft>(
+            """{"mode":"THEME","beauty":"18.1234567890123456789","eroticism":"0","tension":""}""",
+        )
+        assertEquals("18.1234567890123456789", draft.badassness)
+        val axes = (draft.request().input as ThemeInput).axes!!
+        assertEquals("18.1234567890123456789", axes.badassness?.exact)
+        assertEquals("0", axes.eroticism?.exact)
+        assertNull(axes.tension)
+        val encoded = Json.encodeToString(StudioDraft.serializer(), draft)
+        assertTrue(encoded.contains("\"badassness\""))
+        assertFalse(encoded.contains("\"beauty\""))
+        assertEquals(draft, Json.decodeFromString<StudioDraft>(encoded))
+    }
+
+    @Test
+    fun omittedThemeScoresDoNotBecomeImplicitZeroes() {
+        val empty = StudioDraft(Mode.THEME)
+        assertNull((empty.request().input as ThemeInput).axes)
+        val explicitZero = (empty.copy(tension = "0").request().input as ThemeInput).axes!!
+        assertNull(explicitZero.badassness)
+        assertNull(explicitZero.eroticism)
+        assertEquals("0", explicitZero.tension?.exact)
+    }
 
     @Test
     fun reuseTheSameThemePreservesTheCastAndReplacingItClearsTheOldAuthority() {

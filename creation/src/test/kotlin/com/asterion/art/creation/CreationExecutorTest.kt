@@ -273,9 +273,55 @@ class CreationExecutorTest {
         val axes = Json.decodeFromString<ThemeAxes>(
             """{"beauty":180.1234567890123456789,"eroticism":0,"tension":"420.25"}""",
         )
-        assertEquals("180.1234567890123456789", axes.beauty.exact)
-        assertEquals("420.25", axes.tension.exact)
-        assertEquals(axes, Json.decodeFromString<ThemeAxes>(Json.encodeToString(ThemeAxes.serializer(), axes)))
+        assertEquals("180.1234567890123456789", axes.badassness?.exact)
+        assertEquals("0", axes.eroticism?.exact)
+        assertEquals("420.25", axes.tension?.exact)
+        val encoded = Json.encodeToString(ThemeAxes.serializer(), axes)
+        assertTrue(encoded.contains("\"badassness\""))
+        assertFalse(encoded.contains("\"beauty\""))
+        assertEquals(axes, Json.decodeFromString<ThemeAxes>(encoded))
+    }
+
+    @Test
+    fun themeControlsRemainExactAndTravelIntoEachThemeAndItsSheetRequest() {
+        val root = folder.newFolder()
+        val workspace = DurableWorkspace(root)
+        val axes = ThemeAxes(ThemeIntensity("12.34567890123456789"), ThemeIntensity("0"), null)
+        val input = ThemeInput(direction = "Visual theme", axes = axes, keywords = listOf("light"))
+        val run = workspace.create(CreationRequest(input, seed = 127))
+        var supplied: ThemeInput? = null
+        val fixture = object : CreationSession by RecordingSession() {
+            override fun themeUniverse() = ThemeUniverse(ThemeAtomPool("fixture", listOf(ThemeAtom("a", "stone"))), 1)
+            override fun fuseThemeAtoms(draw: AtomDraw, signal: ExecutionSignal) = emptyList<HeavyAtom>()
+            override fun synthesizeThemes(
+                input: ThemeInput, references: List<Reference>, draw: AtomDraw,
+                heavyAtoms: List<HeavyAtom>, signal: ExecutionSignal,
+            ): List<ThemeDesign> {
+                supplied = input
+                return List(5) { index ->
+                    ThemeDesign(
+                        "fixture-$index", "Theme $index", "Test specification $index",
+                        mapOf(
+                            DesignField.COMPOSITION to VisualFact("Composition $index"),
+                            DesignField.ENVIRONMENT to VisualFact("Environment $index"),
+                            DesignField.POSE to VisualFact("Pose $index"),
+                            DesignField.MATERIALS to VisualFact("Material $index"),
+                        ),
+                        draw.atoms.map { it.id }, input.keywords,
+                    )
+                }
+            }
+        }
+        val completed = CreationExecutor(workspace, taxonomy).execute(run.id, ExecutionSignal {}) { _, _ -> fixture }
+        assertEquals(RunStatus.COMPLETE, completed.status)
+        assertEquals(input, supplied)
+        val restored = DurableWorkspace(root).read(run.id)
+        assertEquals(5, restored.themes.size)
+        assertTrue(restored.themes.all { it.requestedAxes == axes })
+        val sheet = SheetInput(Mode.THEME_SHEET, theme = restored.themes.first())
+        val serialized = Json.encodeToString(SheetInput.serializer(), sheet)
+        assertEquals(axes, Json.decodeFromString<SheetInput>(serialized).theme?.requestedAxes)
+        assertEquals(null, axes.tension)
     }
 
     private fun reference(role: RefRole, id: String = role.name) =
