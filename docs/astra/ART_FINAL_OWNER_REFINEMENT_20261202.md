@@ -1,5 +1,8 @@
 # Asterion Astra — Art: controlling owner refinement, 2026-12-02
 
+
+> **Follow-up controlling source reconciliation:** [Character v3 invariant audit](ART_CHARACTER_V3_INVARIANT_AUDIT.md) restores explicit subordinate concepts, internal alternatives, four-pass refinement, separate macro-body differentiation floor and full native fidelity/identity gates. [NoWorld reference](ART_NOWORLD_FORM_REFERENCE_20261202.md) now includes recovered general Alter/Awakened/Berserker source on older Gate01 branch. [Pre-Pro readiness audit](ART_PREPRO_READINESS_AUDIT.md) documents actual selector inventory and first two hand-authored approved leaf records, plus remaining preparation obligations. Earlier unresolved NoWorld wording is superseded to the extent recovered; no claim complete registry or training qualification.
+
 **Status:** binding product decisions and approved directions, with separately identified engineering hypotheses and unresolved evidence. Documentation only; not a claim of implementation, model training, device acceptance, or a finished Pro directive. This record supersedes conflicting older Art clauses, not the untouched Sound, Writer and Foundry requirements. Preserve original methodology sources and historical decisions byte-for-byte.
 
 ## 0. Authority and development sequence

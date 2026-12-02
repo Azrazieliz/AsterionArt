@@ -1,5 +1,8 @@
 # Art — hand-authored taxonomy review and population contract, 2026-12-02
 
+
+> **Follow-up controlling source reconciliation:** [Character v3 invariant audit](ART_CHARACTER_V3_INVARIANT_AUDIT.md) restores explicit subordinate concepts, internal alternatives, four-pass refinement, separate macro-body differentiation floor and full native fidelity/identity gates. [NoWorld reference](ART_NOWORLD_FORM_REFERENCE_20261202.md) now includes recovered general Alter/Awakened/Berserker source on older Gate01 branch. [Pre-Pro readiness audit](ART_PREPRO_READINESS_AUDIT.md) documents actual selector inventory and first two hand-authored approved leaf records, plus remaining preparation obligations. Earlier unresolved NoWorld wording is superseded to the extent recovered; no claim complete registry or training qualification.
+
 Controlling [owner refinement](ART_FINAL_OWNER_REFINEMENT_20261202.md). Source [Character v3](../../spec/methodologies/Character%20Creation%20v3/characters_creation.md), [Concepts.md](../../spec/methodologies/concepts_full_v3.md), [original standalone methodologies](../../spec/methodologies), [canonical baseline](../architecture/CONCEPTS_TAXONOMY_OWNER_BASELINE_20261030.md). This records the substantive draft and the latest owner approval/corrections. Full hand-authored leaf records and audit remain to be implemented; no new canonical IDs assigned and no legacy registry modified by this record.
 
 ## Admission, navigation and independence
