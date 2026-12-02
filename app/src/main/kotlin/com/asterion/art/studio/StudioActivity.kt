@@ -61,7 +61,7 @@ private val Panel = Color(0xFF201E29)
 private val Lilac = Color(0xFFDABEFF)
 private val Outline = Color(0xFF3E3749)
 private val Violet = Color(0xFF34234A)
-private val Palette = darkColorScheme(
+internal val Palette = darkColorScheme(
     primary = Lilac, onPrimary = Color(0xFF2A173C), secondary = Color(0xFFD3BACB),
     surface = Foundation, surfaceContainer = Panel, background = Foundation,
     onSurface = Color(0xFFF4EDF8), onSurfaceVariant = Color(0xFFC5B9CB), outlineVariant = Outline,
@@ -359,9 +359,11 @@ private fun Studio(workspace: ArtWorkspace, incoming: SharedMedia?, incomingScen
             when (destination) {
                 Destination.CREATE -> {
                     val current = draft
-                    if (current == null) ModeLibrary(::select) {
+                    if (current == null) ModeLibrary(::select, {
                         context.startActivity(Intent(context, com.asterion.foundry.MainActivity::class.java).putExtra("astra.project", productionProjectId))
-                    }
+                    }, {
+                        context.startActivity(Intent(context, com.asterion.astra.writer.WriterActivity::class.java).putExtra("astra.project", productionProjectId))
+                    })
                     else key(current.id) {
                         CreationEditor(
                             current, workspace.taxonomy, workspace, ::update,
@@ -520,7 +522,7 @@ private fun Studio(workspace: ArtWorkspace, incoming: SharedMedia?, incomingScen
 }
 
 @Composable
-private fun ModeLibrary(open: (Mode) -> Unit, openFoundry: () -> Unit) {
+private fun ModeLibrary(open: (Mode) -> Unit, openFoundry: () -> Unit, openWriter: () -> Unit) {
     val originals = Mode.entries.filter {
         it == Mode.CHARACTER || it == Mode.THEME || it in OriginalInput.ORIGINALS
     }
@@ -546,6 +548,14 @@ private fun ModeLibrary(open: (Mode) -> Unit, openFoundry: () -> Unit) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("3D Foundry", style = MaterialTheme.typography.titleMedium)
                     Text("Reconstruct · refine · rig · animate · export", color = Lilac, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+        item {
+            Surface(onClick = openWriter, color = Panel, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Writer", style = MaterialTheme.typography.titleMedium)
+                    Text("Fiction · worlds · manuscripts · revisions", color = Lilac, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

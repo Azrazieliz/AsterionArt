@@ -6,10 +6,12 @@ plugins {
 }
 
 val buildAnima = providers.gradleProperty("asterionNativeAnima").map(String::toBoolean).orElse(false)
+val buildWriter = providers.gradleProperty("asterionNativeWriter").map(String::toBoolean).orElse(false)
 val studioEmulator = providers.gradleProperty("asterionStudioEmulator").map(String::toBoolean).orElse(false)
 
 android {
     sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("foundry-model-assets"))
+    sourceSets.getByName("main").java.srcDir(if (buildWriter.get()) "src/nativeWriter/kotlin" else "src/noNativeWriter/kotlin")
     androidResources { noCompress += listOf("tflite", "foundrymodels") }
     namespace = "com.asterion.art"
     compileSdk = 36
@@ -20,7 +22,7 @@ android {
         targetSdk = 36
         versionCode = 13
         versionName = "0.3.0-dev"
-        ndk { abiFilters += if (studioEmulator.get() && !buildAnima.get()) "x86_64" else "arm64-v8a" }
+        ndk { abiFilters += if (studioEmulator.get() && !buildAnima.get() && !buildWriter.get()) "x86_64" else "arm64-v8a" }
         if (buildAnima.get()) {
             externalNativeBuild.cmake {
                 arguments += "-DANDROID_STL=c++_shared"
@@ -83,6 +85,7 @@ kotlin {
 dependencies {
     implementation(project(":creation"))
     implementation(project(":writer-core"))
+    if (buildWriter.get()) implementation(project(":writer-native"))
     implementation(project(":sound-core"))
     implementation(project(":foundry-core"))
     implementation(platform("androidx.compose:compose-bom:2025.05.01"))

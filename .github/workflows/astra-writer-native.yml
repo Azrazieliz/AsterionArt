@@ -1,0 +1,52 @@
+name: Astra native Writer
+on:
+  push:
+    branches: [work/astra-unified-20261201]
+    paths:
+      - "app/src/nativeWriter/**"
+      - "app/src/main/kotlin/com/asterion/astra/writer/**"
+      - "app/src/main/java/com/asterion/writing/**"
+      - "scripts/patch_writer_brain.py"
+      - ".github/workflows/astra-writer-native.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Azrazieliz/AsterionArt
+          ref: 0a1129fd9a03d1e3059a26c0e42eefc3244511c3
+          path: writer-native-upstream
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-36 build-tools;36.0.0"
+      - name: Prepare the verified Writer native source
+        run: |
+          sdkmanager "ndk;27.2.12479018" "cmake;3.31.6"
+          git clone --quiet --depth 1 --branch v0.7.0 https://github.com/ggml-org/llama.cpp.git writer-native-upstream/native/llama.cpp
+          test "$(git -C writer-native-upstream/native/llama.cpp rev-parse HEAD)" = "620d2225cc436ab0b001e3200e590e3b286ef9ab"
+          python3 scripts/patch_writer_brain.py writer-native-upstream/brain
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compile real ARM64 native Writer with Astra
+        run: bash ./gradlew --no-daemon --max-workers=2 :app:assembleDebug -PasterionNativeWriter=true
+      - name: Verify the native libraries are present
+        run: |
+          unzip -l app/build/outputs/apk/debug/app-debug.apk > native-apk-contents.txt
+          grep -q 'lib/arm64-v8a/libai-chat.so' native-apk-contents.txt
+          grep -q 'lib/arm64-v8a/libllama.so' native-apk-contents.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Astra-native-writer-development
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            native-apk-contents.txt
+          retention-days: 7
