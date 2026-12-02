@@ -1,6 +1,9 @@
 # Asterion Art — clean reconstruction
 
 
+> **Latest Art owner authority (2026-12-03):** [final creative clarifications](docs/astra/ART_FINAL_CREATIVE_CLARIFICATIONS_20261203.md) supersede earlier conflicting Art requirements. Documentation only; taxonomy completion and technical model/training qualification remain outstanding.
+
+
 > **Follow-up source audit:** [Character v3 invariants](docs/astra/ART_CHARACTER_V3_INVARIANT_AUDIT.md), [general NoWorld profiles recovered](docs/astra/ART_NOWORLD_FORM_REFERENCE_20261202.md#recovered-general-transformation-authority--superseding-previous-retrieval-limitation), [pre-Pro readiness audit](docs/astra/ART_PREPRO_READINESS_AUDIT.md). Documentation only; full taxonomy population and qualified training specification remain incomplete.
 
 

@@ -1,4 +1,7 @@
 # NoWorld — Transformation reference authority (Art-only)
+
+
+> **LATEST OWNER OVERRIDE (2026-12-03):** [Final creative clarifications](ART_FINAL_CREATIVE_CLARIFICATIONS_20261203.md) control conflicting older text below. The two subordinate concepts are intentionally discontinued; ≥2 explicit primary slots (normally 2–4); differentiation across the whole related population/history; Coverage absolute endpoints and no fixed Mutation retention; Power means visual expressiveness of source ability, not actual strength; Grand Convergence requires Base/Alter/Awakened/Berserker; formal Sheets only as Artwork generation-specific authorities; owner sole artistic evaluator, technical conformity separate, automatic selection is prediction. This note preserves prior text as historical where superseded.
 Recovered 2026-12-02 for the approved local form presets Alter, Awakened, Berserker and Grand Convergence. No changes to NoWorld or cross-specialist/game integration. Exact accepted Luminous artwork descriptions, not invented generic traits.
 
 Source commit d3d2b89c4b455f952e92e383689c897cdfa9a5f1:
