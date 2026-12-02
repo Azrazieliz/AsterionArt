@@ -52,6 +52,77 @@ class CreationExecutorTest {
     }
 
     @Test
+    fun artworkManualSelectionPersistsEveryBatchAndUsesExactlyTheChosenSurvivor() {
+        val root = folder.newFolder()
+        var workspace = DurableWorkspace(root)
+        val theme = reference(RefRole.THEME)
+        val style = reference(RefRole.ART_STYLE)
+        val job = workspace.create(CreationRequest(
+            ArtworkInput(themeCast = ThemeCast(theme.asset.id, 0, emptyList()), selection = ArtworkSelection.MANUAL),
+            listOf(theme, style), seed = 41,
+        ))
+        val renderer = RecordingSession()
+        val chosen = mutableListOf<ContentArtifact>()
+        var explicitlySaved: ContentArtifact? = null
+        ArtworkPhase.entries.forEachIndexed { index, phase ->
+            val batch = CreationExecutor(workspace, taxonomy).execute(job.id, ExecutionSignal {}) { _, _ -> renderer }
+            assertEquals(RunStatus.AWAITING_PHASE_SELECTION, batch.status)
+            assertEquals(index, batch.phases.size)
+            assertEquals(3, batch.pendingPhase.size)
+            assertEquals((index + 1) * 3, renderer.rendered.size)
+            // Relaunch, recover, and try to run without user selection: no model opens.
+            workspace = DurableWorkspace(root)
+            workspace.recoverInterrupted()
+            assertEquals(batch, workspace.read(job.id))
+            assertEquals(null, workspace.next())
+            val untouched = CreationExecutor(workspace, taxonomy).execute(job.id, ExecutionSignal {}) { _, _ ->
+                error("Do not load models while waiting for an owner choice")
+            }
+            assertEquals(batch, untouched)
+            val candidate = batch.pendingPhase.first() // deliberately not automatic highest score
+            if (index == 0) {
+                explicitlySaved = batch.pendingPhase.last().artifact
+                workspace.retainCandidate(job.id, explicitlySaved!!.sha256)
+            }
+            if (index > 0) {
+                org.junit.Assert.assertThrows(IllegalArgumentException::class.java) {
+                    workspace.chooseArtworkWinner(job.id, ArtworkPhase.entries[index - 1], candidate.artifact.sha256)
+                }
+            }
+            org.junit.Assert.assertThrows(IllegalArgumentException::class.java) {
+                workspace.chooseArtworkWinner(job.id, phase, "0".repeat(64))
+            }
+            chosen += candidate.artifact
+            val queued = workspace.chooseArtworkWinner(job.id, phase, candidate.artifact.sha256)
+            assertEquals(RunStatus.QUEUED, queued.status)
+            assertEquals(candidate, queued.phases.last().winner)
+            assertTrue(queued.pendingPhase.isEmpty())
+            org.junit.Assert.assertThrows(IllegalArgumentException::class.java) {
+                workspace.chooseArtworkWinner(job.id, phase, candidate.artifact.sha256)
+            }
+            workspace = DurableWorkspace(root)
+        }
+        val completed = CreationExecutor(workspace, taxonomy).execute(job.id, ExecutionSignal {}) { _, _ -> renderer }
+        assertEquals(RunStatus.COMPLETE, completed.status)
+        assertEquals(chosen, completed.phases.map { it.winner.artifact })
+        assertEquals(chosen.last(), completed.finalImage?.artifact)
+        assertEquals(15, renderer.rendered.size)
+        assertEquals(1, renderer.prepared)
+        assertEquals(9, renderer.removed.size)
+        assertTrue(chosen.none { it in renderer.removed })
+        assertFalse(explicitlySaved in renderer.removed)
+        ArtworkPhase.entries.forEachIndexed { index, phase ->
+            assertEquals(setOf(chosen.getOrNull(index - 1)), renderer.rendered.filter { it.phase == phase }.map { it.parent }.toSet())
+        }
+    }
+
+    @Test
+    fun legacyArtworkRequestDefaultsToAutomaticSelection() {
+        val input = Json.decodeFromString<ArtworkInput>("""{"direction":"Legacy","candidatesPerPhase":3}""")
+        assertEquals(ArtworkSelection.AUTOMATIC, input.selection)
+    }
+
+    @Test
     fun artworkResumesEnhancementComparisonAndPreservesAnEarlierPhaseWinner() {
         val directory = folder.newFolder()
         val workspace = DurableWorkspace(directory)

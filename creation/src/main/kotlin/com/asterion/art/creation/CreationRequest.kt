@@ -136,12 +136,16 @@ sealed interface DesignInput {
 }
 
 @Serializable
+enum class ArtworkSelection { AUTOMATIC, MANUAL }
+
+@Serializable
 @SerialName("artwork")
 data class ArtworkInput(
     override val direction: String = "",
     val candidatesPerPhase: Int = 3,
     val themeCast: ThemeCast? = null,
     val randomMalePoolIds: List<String> = emptyList(),
+    val selection: ArtworkSelection = ArtworkSelection.AUTOMATIC,
 ) : DesignInput {
     override val mode get() = Mode.ARTWORK
 

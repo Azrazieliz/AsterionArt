@@ -106,6 +106,14 @@ class DurableWorkspace(
         )
     }
 
+    fun chooseArtworkWinner(id: String, phase: ArtworkPhase, sha256: String) = update(id) {
+        require(it.status == RunStatus.AWAITING_PHASE_SELECTION) { "This creation is not awaiting a phase choice" }
+        require((it.request.input as? ArtworkInput)?.selection == ArtworkSelection.MANUAL)
+        // The phase is part of the command identity, preventing delayed UI clicks
+        // from selecting an identically hashed image in a subsequent phase.
+        it.withArtworkWinner(phase, sha256).copy(status = RunStatus.QUEUED, reason = null)
+    }
+
     fun editDesign(id: String, index: Int, design: DesignState) = update(id) {
         require(it.status == RunStatus.AWAITING_DESIGN && index in it.designs.indices)
         design.checkReferences(it.request.references)

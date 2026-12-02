@@ -51,6 +51,7 @@ internal data class StudioDraft(
     val characterOperation: CharacterOperation = CharacterOperation.CREATE,
     val id: String = UUID.randomUUID().toString(),
     val projectId: String? = null,
+    val artworkSelection: ArtworkSelection = ArtworkSelection.AUTOMATIC,
 ) {
     fun attach(reference: Reference, sheetCast: ThemeCast? = null): StudioDraft {
         require(sheetCast == null || reference.role == RefRole.THEME)
@@ -114,7 +115,7 @@ internal data class StudioDraft(
     fun request(): CreationRequest {
         fun count(default: Int) = count.ifBlank { default.toString() }.toInt()
         val input: DesignInput = when (mode) {
-            Mode.ARTWORK -> ArtworkInput(direction, count(3), cast, malePool)
+            Mode.ARTWORK -> ArtworkInput(direction, count(3), cast, malePool, artworkSelection)
             Mode.CHARACTER -> CharacterInput(
                 slots.split(Regex("[×+\n]")).map(String::trim).filter(String::isNotEmpty),
                 direction, count(if (characterOperation == CharacterOperation.CREATE) 5 else 1), characterOperation,

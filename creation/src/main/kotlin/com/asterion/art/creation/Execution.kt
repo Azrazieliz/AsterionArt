@@ -11,7 +11,7 @@ enum class ArtworkPhase {
 
 @Serializable
 enum class RunStatus {
-    QUEUED, RUNNING, AWAITING_DESIGN, PAUSED, BLOCKED, FAILED, CANCELLED, COMPLETE,
+    QUEUED, RUNNING, AWAITING_DESIGN, PAUSED, BLOCKED, FAILED, CANCELLED, COMPLETE, AWAITING_PHASE_SELECTION,
 }
 
 @Serializable
@@ -167,6 +167,26 @@ interface CreationSession : AutoCloseable {
     fun removeUnretained(artifact: ContentArtifact)
 }
 
+/** Freeze exactly one survivor and schedule only unretained content for cleanup.
+ * Used by both the autonomous executor and the durable manual-selection transaction.
+ */
+internal fun CreationRun.withArtworkWinner(phase: ArtworkPhase, winnerSha256: String): CreationRun {
+    val input = request.input as? ArtworkInput ?: error("Not an Artwork creation")
+    require(ArtworkPhase.entries.getOrNull(phases.size) == phase) { "That phase has already advanced" }
+    require(pendingPhase.size == input.candidatesPerPhase) { "The candidate batch is incomplete" }
+    val winner = requireNotNull(pendingPhase.firstOrNull {
+        it.artifact.sha256 == winnerSha256 && it.assessment.valid
+    }) { "The candidate did not pass the phase requirements or is no longer available" }
+    val retained = phases.map { it.winner.artifact.sha256 }.toSet() + winnerSha256 +
+        preservedCandidates + savedImages.map { it.artifact.sha256 }
+    return copy(
+        phases = phases + PhaseProgress(phase, winner, pendingPhase.size),
+        pendingPhase = emptyList(),
+        pendingRemoval = (pendingRemoval + pendingPhase.map { it.artifact })
+            .distinctBy { it.sha256 }.filter { it.sha256 !in retained },
+    )
+}
+
 class CreationExecutor(private val journal: RunJournal, private val taxonomy: CharacterTaxonomy) {
     fun execute(
         id: String,
@@ -313,18 +333,14 @@ class CreationExecutor(private val journal: RunJournal, private val taxonomy: Ch
                     current = checkpoint(run.id) { it.copy(pendingPhase = it.pendingPhase + candidate) }
                 }
             }
-            val candidates = current.pendingPhase
-            val winner = candidates.filter { it.assessment.valid }.maxByOrNull { it.assessment.aesthetics }
+            val winner = current.pendingPhase.filter { it.assessment.valid }.maxByOrNull { it.assessment.aesthetics }
                 ?: error("No valid candidate passed ${phase.name.lowercase().replace('_', ' ')}")
-            current = checkpoint(run.id) { latest ->
-                val winnerIds = latest.phases.map { it.winner.artifact.sha256 }.toSet() + winner.artifact.sha256
-                latest.copy(
-                    phases = latest.phases + PhaseProgress(phase, winner, candidates.size),
-                    pendingPhase = emptyList(),
-                    pendingRemoval = candidates.map { it.artifact }.distinct()
-                        .filter { it.sha256 !in winnerIds && it.sha256 !in latest.preservedCandidates },
-                )
+            if (input.selection == ArtworkSelection.MANUAL) {
+                // Commit the completed batch before releasing the model/session.
+                // The queue does not run this job again until its phase choice is recorded.
+                return checkpoint(run.id) { it.copy(status = RunStatus.AWAITING_PHASE_SELECTION) }
             }
+            current = checkpoint(run.id) { it.withArtworkWinner(phase, winner.artifact.sha256) }
             current = clearDiscarded(current, session)
         }
         val raw = current.phases.last().winner

@@ -440,6 +440,14 @@ private fun Studio(workspace: ArtWorkspace, incoming: SharedMedia?, incomingScen
                                 .onFailure { messages.showSnackbar("This candidate has already been cleared") }
                         }
                     },
+                    onChooseWinner = { id, phase, sha ->
+                        scope.launch {
+                            runCatching {
+                                withContext(Dispatchers.IO) { workspace.journal.chooseArtworkWinner(id, phase, sha) }
+                                CreationService.wake(context)
+                            }.onFailure { messages.showSnackbar(it.message ?: "Open Projects to resume the saved creation.") }
+                        }
+                    },
                     onTheme = { run, theme -> openEditor(StudioDraft(Mode.THEME_SHEET, theme = theme, projectId = run.request.projectId)) },
                     onUseImage = { run, artifact, mode ->
                         val asset = outputReference(run, artifact)
@@ -722,10 +730,15 @@ private fun Options(draft: StudioDraft, change: (StudioDraft) -> Unit) {
             }
         }
         when (draft.mode) {
-            Mode.ARTWORK -> Field(
-                "Creative freedom", draft.creativeFreedom, { change(draft.copy(creativeFreedom = it)) },
-                keyboard = KeyboardType.Decimal, placeholder = "Automatic",
-            )
+            Mode.ARTWORK -> {
+                Field(
+                    "Creative freedom", draft.creativeFreedom, { change(draft.copy(creativeFreedom = it)) },
+                    keyboard = KeyboardType.Decimal, placeholder = "Automatic",
+                )
+                Choice("Phase winner", ArtworkSelection.entries, draft.artworkSelection, {
+                    if (it == ArtworkSelection.AUTOMATIC) "Automatic selection" else "Manual selection"
+                }) { change(draft.copy(artworkSelection = it)) }
+            }
             Mode.THEME -> {
                 Field("Beauty", draft.beauty, { change(draft.copy(beauty = it)) }, keyboard = KeyboardType.Decimal)
                 Field("Eroticism", draft.eroticism, { change(draft.copy(eroticism = it)) }, keyboard = KeyboardType.Decimal)
@@ -914,6 +927,7 @@ private fun Projects(
     onCancel: (String) -> Unit,
     onShare: (CreationRun, ContentArtifact) -> Unit,
     onSaveCandidate: (String, String) -> Unit,
+    onChooseWinner: (String, ArtworkPhase, String) -> Unit,
     onTheme: (CreationRun, ThemeDesign) -> Unit,
     onUseImage: (CreationRun, ContentArtifact, Mode) -> Unit,
     openDraft: (StudioDraft) -> Unit,
@@ -993,9 +1007,25 @@ private fun Projects(
                 Text(phase.phase.label(), modifier = Modifier.padding(8.dp))
             }
         }
-        items(run.pendingPhase.distinctBy { it.artifact.sha256 }, key = { it.artifact.sha256 }) { pending ->
+        val awaitingPhase = ArtworkPhase.entries.getOrNull(run.phases.size)
+            ?.takeIf { run.status == RunStatus.AWAITING_PHASE_SELECTION }
+        if (awaitingPhase != null) item {
+            Section("Choose the ${awaitingPhase.label()} winner")
+            Text("Only the selected passing image continues. Keep any other candidate you want to retain first.")
+        }
+        items(run.pendingPhase.sortedByDescending { it.assessment.valid }.distinctBy { it.artifact.sha256 }, key = { "pending-${it.artifact.sha256}" }) { pending ->
             OutputCard(run, pending.artifact, workspace) {
-                TextButton(onClick = { onSaveCandidate(run.id, pending.artifact.sha256) }) { Text("Keep candidate") }
+                Column {
+                    if (awaitingPhase != null) {
+                        Button(enabled = pending.assessment.valid, onClick = {
+                            onChooseWinner(run.id, awaitingPhase, pending.artifact.sha256)
+                        }) { Text("Choose winner") }
+                        if (!pending.assessment.valid) {
+                            Text("Does not pass the phase requirements", style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                    TextButton(onClick = { onSaveCandidate(run.id, pending.artifact.sha256) }) { Text("Keep candidate") }
+                }
             }
         }
         run.video?.let { video ->
@@ -1270,6 +1300,7 @@ private fun roles(mode: Mode): List<RefRole> = when (mode) {
 private fun Enum<*>.label() = name.lowercase().replace('_', ' ').replaceFirstChar(Char::titlecase)
 
 private fun runStatus(run: CreationRun): String {
+    if (run.status == RunStatus.AWAITING_PHASE_SELECTION) return "Phase ${run.phases.size + 1} of ${ArtworkPhase.entries.size} · Choose winner"
     if (run.status != RunStatus.RUNNING) return run.status.label()
     return when {
         run.request.mode == Mode.ARTWORK && run.phases.size < ArtworkPhase.entries.size ->
