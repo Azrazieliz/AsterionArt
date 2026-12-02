@@ -1,5 +1,8 @@
 # Final questionnaire — owner responses, 2026-12-02
 
+
+> **December 2 Art refinement supersession:** [Controlling Art owner specification](ART_FINAL_OWNER_REFINEMENT_20261202.md), [taxonomy review](ART_TAXONOMY_REVIEW_20261202.md), [engineering readiness](ART_ENGINEERING_READINESS_20261202.md), [NoWorld reference](ART_NOWORLD_FORM_REFERENCE_20261202.md). These later Art decisions supersede contradictory Art text below; preserve unaffected other specialists and historical provenance. No implementation claim.
+
 Source: owner message "ASTERION ASTRA — Consolidated final questionnaire responses". This is an append-only controlling correction to F01–F21 and earlier decisions. The original methods and historic records are retained; do not treat previous questionnaire recommendations as authority.
 
 | ID | Owner decision and engineering implication | Status |

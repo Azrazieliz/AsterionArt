@@ -1,0 +1,23 @@
+# NoWorld — Transformation reference authority (Art-only)
+Recovered 2026-12-02 for the approved local form presets Alter, Awakened, Berserker and Grand Convergence. No changes to NoWorld or cross-specialist/game integration. Exact accepted Luminous artwork descriptions, not invented generic traits.
+
+Source commit d3d2b89c4b455f952e92e383689c897cdfa9a5f1:
+- [Luminous five accepted 2D artworks](https://github.com/Azrazieliz/NoWorld-False-Horizon/blob/d3d2b89c4b455f952e92e383689c897cdfa9a5f1/Content/NoWorld/Characters/Luminous/Art/Accepted2D/06_LUMINOUS_FIVE_FORMS_ART_ACCEPTANCE_LOCK.md), direct owner visual acceptance October 20, 2026.
+- [Character identity](https://github.com/Azrazieliz/NoWorld-False-Horizon/blob/d3d2b89c4b455f952e92e383689c897cdfa9a5f1/docs/CHARACTER_IDENTITY.md), [progression and Grand Convergence](https://github.com/Azrazieliz/NoWorld-False-Horizon/blob/d3d2b89c4b455f952e92e383689c897cdfa9a5f1/docs/CHARACTER_PROGRESSION.md), [7-star authority](https://github.com/Azrazieliz/NoWorld-False-Horizon/blob/d3d2b89c4b455f952e92e383689c897cdfa9a5f1/docs/production/NOWORLD_7STAR_AUTHORITY.md).
+
+## Character-specific visual reference
+
+All five are versions/manifestations of ONE Luminous Valentine identity. Preserve red/blue heterochromia, exact approved individual visual identity, no arbitrary orientation swap, no stock face/outfit reuse. Locked source describes 941×1672 PNG each, paths below relative to original ACCEPTED_CHARACTER_ARTWORK/LUMINOUS_VALENTINE/FIVE_FORMS/. Source text and hashes read; actual binary PNG pixels not independently inspected in this turn, do not claim new visual acceptance or copy private assets.
+
+| Form | Accepted visual description (Luminous only) | Exact original file SHA-256 |
+|---|---|---|
+| Base | Silver-white long hair, black headband, red/blue heterochromia, short layered black gothic corseted dress, dark stockings and tall boots, no invented ceremonial jewellery | 01_BASE.png a1c52d137e24512528adc60556092727f0e37d38db35a470343eb3a429307272 |
+| Alter | Long dark brown/black hair, cobalt-blue rose, violet teardrop mark, same heterochromia, white fitted high-collar tunic/dress and dark lower garments/forearm wraps; not black gown | 02_ALTER.png 90a8d6f93b97cdd035fdbcf316975ca08efffd4615357c8b3abffcf05a28d759 |
+| Awakened | Long silver-white hair with bright-blue streaks/asymmetry, same heterochromia, black embellished gothic bodice/skirt, vivid red upper-stocking accents and dark stockings; no Grand wings | 03_AWAKENED.png 65184e18f3809dc85dd40e3f4af6fdda6d7b8266cfe59f46fdc60a8a4eede27b |
+| Berserker | Muted lavender-violet long hair, deep-red rose crown, same heterochromia, short black gothic dress with center lacing/chain, one bandage-wrapped leg, asymmetric bare feet where shown | 04_BERSERKER.png 84b394e8c433ade6fae0dbacd3d58ac2785b40784969220b2b46a5b7f75542e8 |
+| Grand Convergence | Muted violet-grey hair with red/blue highlights, dark facial mark, same heterochromia, layered black/white dress, purple waist rose, one wrapped leg, major dark feathered/light inner wing structures; preserve wing topology, no invented crystal replacements | 05_GRAND_CONVERGENCE.png 3f2d4aea44a2977ac675bbc2b036ebff8a15463d64b5eb7c3211e52e0e6d22e3 |
+
+Do not propagate roses, pendants, feathers, boots, corsets, jewels or other Luminous-specific features to unrelated characters. The five artwork outputs are not style references, generic silhouettes or independent Character Creation population; separate identity/form authority. Grand Convergence not called "exceptional form": identity-level synthesis of character-specific divergent fully reinforced lineages, preserves provenance, not sum of stats or compulsory universal number. Corruption/Alter-style route not automatically evil or debuff. NoWorld gameplay mechanics are not Art lore creation. In Art, use saved local profile and character-specific overrides; Power and Entropy separately supplied, no automatic score preset from form.
+
+## Evidence limitation
+NoWorld main, content/characters-visual, content/master-integration and recovered continuation source inspected, including visual art direction, character systems/progression and source excerpts. Exact universal visual rules for all four presets (beyond locked Luminous example and canonical identity/progression semantics) were not located. Do not invent them or treat this example as universal. Recover additional owner-defined visual profile source if present on another branch or from original transfer, otherwise keep this gap explicitly pending. Preserve approved original image identities without re-rendering. No NoWorld repository writes.

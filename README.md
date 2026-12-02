@@ -1,5 +1,8 @@
 # Asterion Art — clean reconstruction
 
+
+> **Current Art authority (December 2):** [owner refinement](docs/astra/ART_FINAL_OWNER_REFINEMENT_20261202.md), [taxonomy review](docs/astra/ART_TAXONOMY_REVIEW_20261202.md), [engineering readiness](docs/astra/ART_ENGINEERING_READINESS_20261202.md), [NoWorld profiles](docs/astra/ART_NOWORLD_FORM_REFERENCE_20261202.md). Develop Art independently within Astra; supersedes conflicting historic Art scope, scores, taxonomy and integration assumptions. Documentation only.
+
 The reconstruction branch contains the Android studio, recursive Character selector, persisted creation queue and workflow executor. It also contains the reference-projection experiment and the preferred-model comparison tools. Production creation requires a trained artistic author, renderer and evaluation bundle compatible with each workflow.
 
 ## What is retained

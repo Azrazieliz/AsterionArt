@@ -1,5 +1,8 @@
 # Asterion Art — preserved source authority
 
+
+> **Highest current Art authority:** [December 2 owner refinement](../astra/ART_FINAL_OWNER_REFINEMENT_20261202.md), with [taxonomy](../astra/ART_TAXONOMY_REVIEW_20261202.md), [engineering](../astra/ART_ENGINEERING_READINESS_20261202.md) and [NoWorld reference](../astra/ART_NOWORLD_FORM_REFERENCE_20261202.md). Older records below are historical where superseded.
+
 This index distinguishes binding owner sources from archived assistant/implementation experiments.
 
 0. **`docs/production/OWNER_RECONSTRUCTION_DECISIONS_20261128.md`** — latest 48-question owner response; controlling for Anime-first automation, individual design assets, sheet authority, Nexus/TeraBox, Sound/Writer/3D/NoWorld/Control and shared ratings. Explicit corrections supersede earlier conflicting text.

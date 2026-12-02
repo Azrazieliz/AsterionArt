@@ -1,5 +1,8 @@
 # Theme score authority — B1-02a and B1-04a
 
+
+> **December 2 Art refinement supersession:** [Controlling Art owner specification](ART_FINAL_OWNER_REFINEMENT_20261202.md), [taxonomy review](ART_TAXONOMY_REVIEW_20261202.md), [engineering readiness](ART_ENGINEERING_READINESS_20261202.md), [NoWorld reference](ART_NOWORLD_FORM_REFERENCE_20261202.md). These later Art decisions supersede contradictory Art text below; preserve unaffected other specialists and historical provenance. No implementation claim.
+
 Source recovered directly on 2026-12-02 from owner Library /Methodology.zip.
 Archive SHA-256: 14888597e24d3e39cb9ec6b665ed0f2a753321b8b12f7a4bb311f51134d9f2.
 Member: Methodology/Theme Sheet/Theme-Sheet-Workflow-v1.md.

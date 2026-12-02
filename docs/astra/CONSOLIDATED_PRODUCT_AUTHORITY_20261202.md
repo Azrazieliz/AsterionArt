@@ -1,5 +1,8 @@
 # Astra consolidated product authority — 2026-12-02
 
+
+> **December 2 Art refinement supersession:** [Controlling Art owner specification](ART_FINAL_OWNER_REFINEMENT_20261202.md), [taxonomy review](ART_TAXONOMY_REVIEW_20261202.md), [engineering readiness](ART_ENGINEERING_READINESS_20261202.md), [NoWorld reference](ART_NOWORLD_FORM_REFERENCE_20261202.md). These later Art decisions supersede contradictory Art text below; preserve unaffected other specialists and historical provenance. No implementation claim.
+
 Status: operative product reconciliation; not a new roadmap, replacement for original source clauses, or implementation claim. Latest explicit Astra owner decisions > later specific donor owner decisions > applicable original methods and canonical contracts > engineering proposals. Preserve all unaffected requirements. No owner approval inferred from unanswered questions.
 
 ## Recovered authority and audit boundaries
