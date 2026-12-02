@@ -20,4 +20,5 @@ public final class ImportedFoundryTest {
     @Test public void ReferenceViewAcceptance() throws Exception { com.asterion.foundry.ReferenceViewAcceptance.main(new String[0]); }
     @Test public void PoseEvidenceAcceptance() throws Exception { com.asterion.foundry.PoseEvidenceAcceptance.main(new String[0]); }
     @Test public void PartHullAcceptance() throws Exception { com.asterion.foundry.PartHullAcceptance.main(new String[0]); }
+    @Test public void UvOverlapAcceptance() throws Exception { com.asterion.foundry.UvOverlapAcceptance.main(new String[0]); }
 }
