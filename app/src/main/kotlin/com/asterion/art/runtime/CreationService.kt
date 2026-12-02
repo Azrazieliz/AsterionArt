@@ -19,6 +19,7 @@ import com.asterion.art.creation.DurableWorkspace
 import com.asterion.art.creation.ExecutionSignal
 import com.asterion.art.creation.Family
 import com.asterion.art.creation.RuntimeUnavailable
+import com.asterion.art.creation.RunStatus
 import com.asterion.art.studio.StudioActivity
 import java.io.File
 import java.util.UUID
@@ -81,6 +82,9 @@ class CreationService : Service() {
         notifications.createNotificationChannel(
             NotificationChannel(CHANNEL, getString(R.string.render_channel), NotificationManager.IMPORTANCE_LOW),
         )
+        notifications.createNotificationChannel(
+            NotificationChannel(COMPLETION_CHANNEL, "Creation completion", NotificationManager.IMPORTANCE_DEFAULT),
+        )
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -111,7 +115,7 @@ class CreationService : Service() {
             while (!finished) {
                 val queueItem = workspace.journal.next() ?: break
                 notifications.notify(NOTIFICATION, notification(queueItem.request.mode.title))
-                executor.execute(
+                val result = executor.execute(
                     queueItem.id,
                     ExecutionSignal {
                         if (finished) throw InterruptedException()
@@ -119,6 +123,7 @@ class CreationService : Service() {
                     },
                     ::openSession,
                 )
+                if (result.status == RunStatus.COMPLETE) notifyCompletion(result)
             }
         } finally {
             mainExecutor.execute {
@@ -136,6 +141,27 @@ class CreationService : Service() {
         signal.check()
         val family = familyName(run.request.family)
         throw RuntimeUnavailable("The production $family runtime for ${run.request.mode.title} is pending.")
+    }
+
+    // Android requires the ongoing foreground notice. A successful result
+    // produces one separate dismissible alert, never a false success on blockage.
+    private fun notifyCompletion(run: CreationRun) {
+        if (!notifications.areNotificationsEnabled()) return
+        val launch = Intent(this, StudioActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        val destination = PendingIntent.getActivity(this, 0, launch, PendingIntent.FLAG_IMMUTABLE)
+        val notice = Notification.Builder(this, COMPLETION_CHANNEL)
+            .setSmallIcon(android.R.drawable.ic_menu_gallery)
+            .setContentTitle("${run.request.mode.title} completed")
+            .setContentText("Your creation is available in Projects")
+            .setContentIntent(destination)
+            .setAutoCancel(true)
+            .setOnlyAlertOnce(true)
+            .build()
+        try {
+            notifications.notify(run.id, COMPLETION_NOTIFICATION, notice)
+        } catch (_: SecurityException) {
+            // The durable result remains available if permission changes.
+        }
     }
 
     private fun notification(title: String): Notification {
@@ -162,6 +188,8 @@ class CreationService : Service() {
 
     companion object {
         private const val CHANNEL = "art-creations"
+        private const val COMPLETION_CHANNEL = "astra-creation-completion"
+        private const val COMPLETION_NOTIFICATION = 602
         private const val NOTIFICATION = 601
         private val worker = Executors.newSingleThreadExecutor()
 

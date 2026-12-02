@@ -320,7 +320,7 @@ private fun Studio(workspace: ArtWorkspace, incoming: SharedMedia?, incomingScen
                     Box(Modifier.weight(1f)) {
                         Choice<String?>(
                             "Project", listOf<String?>(null) + productionProjects.map { it.id }, productionProjectId,
-                            { id -> if (id == null) "Unassigned" else productionProjects.firstOrNull { it.id == id }?.name ?: "Project" },
+                            { id -> if (id == null) "Independent creation" else productionProjects.firstOrNull { it.id == id }?.name ?: "Project" },
                             { id -> closeEditor(); openProject = null; productionProjectId = id },
                         )
                     }
