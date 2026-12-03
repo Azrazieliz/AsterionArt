@@ -1,6 +1,9 @@
 # Art taxonomy and model-training pre-Pro readiness — concrete follow-up audit
 
 
+> **Engineering decision update (2026-12-03):** [selected DINO-first engineering specification](ART_ENGINEERING_SPECIFICATION_20261203.md), [authored taxonomy populations](../../spec/taxonomies/README.md), [pilot recipe](../../experiments/recipes/art_methodology_v1.json), [Pro execution entry](ART_PRO_EXECUTION_DIRECTIVE_20261203.md). These replace prior broad candidate shortlist and sample-only taxonomy status where applicable. Latest owner requirements remain controlling. Actual data, model training and qualification are not completed by these specifications.
+
+
 > **LATEST OWNER OVERRIDE (2026-12-03):** [Final creative clarifications](ART_FINAL_CREATIVE_CLARIFICATIONS_20261203.md) control conflicting older text below. The two subordinate concepts are intentionally discontinued; ≥2 explicit primary slots (normally 2–4); differentiation across the whole related population/history; Coverage absolute endpoints and no fixed Mutation retention; Power means visual expressiveness of source ability, not actual strength; Grand Convergence requires Base/Alter/Awakened/Berserker; formal Sheets only as Artwork generation-specific authorities; owner sole artistic evaluator, technical conformity separate, automatic selection is prediction. This note preserves prior text as historical where superseded.
 
 Status: follow-up to [owner refinement](ART_FINAL_OWNER_REFINEMENT_20261202.md), [taxonomy review](ART_TAXONOMY_REVIEW_20261202.md), [engineering readiness](ART_ENGINEERING_READINESS_20261202.md). Do not confuse approved direction, hand-authored leaf record, admitted canonical registry, implemented picker, trained competency or accepted rendered output. Owner approved hand-authoring after sample review. Preparation must not be delegated wholesale to Pro as unspecified choices. This is an actual first inventory/audit, not a finished all-specialist population.

@@ -1,6 +1,9 @@
 # Asterion Art — clean reconstruction
 
 
+> **Art engineering entry (2026-12-03):** [selected engineering specification](docs/astra/ART_ENGINEERING_SPECIFICATION_20261203.md), [Pro execution directive](docs/astra/ART_PRO_EXECUTION_DIRECTIVE_20261203.md), [authored taxonomies](spec/taxonomies/README.md), [pilot training recipe](experiments/recipes/art_methodology_v1.json). DINO-first trained methodology operators; no model-generated prompt exchange or runtime methodology interpretation. Specifications authored, actual fit/device/artistic acceptance still gated by resources and evidence.
+
+
 > **Latest Art owner authority (2026-12-03):** [final creative clarifications](docs/astra/ART_FINAL_CREATIVE_CLARIFICATIONS_20261203.md) supersede earlier conflicting Art requirements. Documentation only; taxonomy completion and technical model/training qualification remain outstanding.
 
 

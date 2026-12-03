@@ -1,5 +1,8 @@
 # Astra Art — final creative clarification authority (2026-12-03)
 
+
+> **Engineering decision update (2026-12-03):** [selected DINO-first engineering specification](ART_ENGINEERING_SPECIFICATION_20261203.md), [authored taxonomy populations](../../spec/taxonomies/README.md), [pilot recipe](../../experiments/recipes/art_methodology_v1.json), [Pro execution entry](ART_PRO_EXECUTION_DIRECTIVE_20261203.md). These replace prior broad candidate shortlist and sample-only taxonomy status where applicable. Latest owner requirements remain controlling. Actual data, model training and qualification are not completed by these specifications.
+
 Status: direct owner answers after the Character v3 follow-up audit and final F01–F12 artistic questions. Highest current Art-specific authority where conflicting with earlier documents. This record is a specification clarification, not implementation, training or deployment evidence. No changes to original methodology files, other Astra specialists, NoWorld or user assets.
 
 ## 0. Intentional simplification of Character Creation

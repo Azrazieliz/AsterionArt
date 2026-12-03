@@ -1,0 +1,380 @@
+{
+  "schema": "asterion.art.training-qualification/1",
+  "status": "proposed initial pilot settings; not measured weights or final qualification",
+  "authority": "docs/astra/ART_ENGINEERING_SPECIFICATION_20261203.md",
+  "invariants": {
+    "noRuntimeMethodologyText": true,
+    "noGeneratedPromptExchange": true,
+    "typedTensorOnlyInternal": true,
+    "ownerSoleArtisticEvaluator": true,
+    "externalResourcesRequireExplicitAuthorization": true,
+    "privateTransferRequiresSeparateAuthorization": true,
+    "paidCompute": false,
+    "actualTrainingRequired": true
+  },
+  "architecture": {
+    "vision": {
+      "primary": "facebook/dinov2-small",
+      "patch": 14,
+      "width": 384,
+      "overview": 224,
+      "crops": [
+        336,
+        448
+      ],
+      "freezeInitially": true,
+      "comparators": [
+        "historical pinned CLIP vision",
+        "DINOv3 ViT-S/16 only on measured local failure and authorization"
+      ]
+    },
+    "literal": {
+      "primary": "sentence-transformers/all-MiniLM-L6-v2",
+      "width": 384,
+      "orderedExactOwnerTokenFeatures": true
+    },
+    "shared": {
+      "name": "AstraArtist-Rel512",
+      "layers": 4,
+      "width": 512,
+      "heads": 8,
+      "ffn": 2048,
+      "preNorm": true,
+      "dropout": 0.1,
+      "queryDecoderLayers": 2,
+      "adapterBottleneck": 64,
+      "conditionalLatentFlowLayers": 4,
+      "contextTargets": [
+        2048,
+        4096
+      ],
+      "scaleFallback": "8 layers once on demonstrated common relation failure; failing specialist block separately"
+    },
+    "receiver": {
+      "designWidth": 512,
+      "animaWidth": 1024,
+      "nativeOtherDimensionsFromPinnedCheckpoint": true,
+      "independentRoleBanks": true,
+      "artistGeneratedTextPositions": 0
+    },
+    "motion": {
+      "channels": [
+        64,
+        128,
+        192,
+        256
+      ],
+      "convGRU": true,
+      "flowVisibilityResidualHeads": true,
+      "pilotFrames": [
+        16,
+        32
+      ],
+      "durationCap": false
+    }
+  },
+  "data": {
+    "splitGroupFractions": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "heldOutPanels": [
+      "creator",
+      "identity",
+      "style",
+      "concept/combination",
+      "sequence",
+      "near-duplicate groups"
+    ],
+    "minimumPilotTargets": {
+      "roleAnnotatedImages": 4000,
+      "sharedTypedDesignTargets": 2000,
+      "receiverMatchedPairsPerFamily": 2000,
+      "multiAlternativeGroups": 250,
+      "ownerRatedPairsOrGroups": 200,
+      "temporalWindows": 500
+    },
+    "targetsMeaning": "planning targets, not verified populations or hard limits; smaller pilot diagnostic only if insufficient supervision, scale on actual learning",
+    "manifestFields": [
+      "source_id",
+      "original_sha256",
+      "authorized_use",
+      "consent_rights",
+      "family",
+      "competency",
+      "source_group",
+      "identity_group",
+      "style_group",
+      "sequence_group",
+      "near_duplicate_group",
+      "role_annotations",
+      "geometry",
+      "provenance",
+      "rating_origin",
+      "rating_revision",
+      "split"
+    ]
+  },
+  "common": {
+    "optimizer": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "gradientClip": 1,
+    "precision": "BF16 supported; FP32 accumulation/optimizer; CPU FP32 compact heads",
+    "seedPilots": [
+      1457,
+      2718,
+      4096
+    ],
+    "warmupFraction": 0.05,
+    "lrSchedule": "cosine after warmup",
+    "checkpoints": "exact optimizer/step/RNG/data cursor/source hashes every evaluation",
+    "earlyStop": "three held-out evaluations without useful progress or critical regression; extend successful stage with measured curve and budget",
+    "lossWeights": "initial normalized term coefficients over applicable labeled units; unknowns masked, no synthetic owner grades"
+  },
+  "stages": [
+    {
+      "id": "P0",
+      "name": "Inventory and baseline",
+      "train": false,
+      "gate": "actual eligible corpus and model/lineage/permission manifests, storage/RAM/GPU, native replay, real baseline comparison"
+    },
+    {
+      "id": "P1",
+      "name": "Frozen perception role heads",
+      "lr": 0.0003,
+      "weightDecay": 0.01,
+      "effectiveBatch": 32,
+      "initialMicrobatch": 4,
+      "pilotUpdates": 2000,
+      "evalEvery": 250,
+      "loss": {
+        "identityStyleContrastive": 1,
+        "localRegionFeature": 1,
+        "geometrySmoothL1": 0.5,
+        "paletteMaterial": 0.5,
+        "roleSwapInvariance": 1,
+        "uncertainty": 0.2
+      },
+      "fallback": "pixel/local residual or last block LR2e-5 then targeted DINOv3/CLIP if necessary",
+      "gate": "role/source retrieval >=90% pilot and no critical swaps"
+    },
+    {
+      "id": "P2a",
+      "name": "Typed design autoencoder and relation network",
+      "lr": 0.0002,
+      "weightDecay": 0.01,
+      "effectiveBatch": 16,
+      "initialMicrobatch": 2,
+      "pilotUpdates": 4000,
+      "evalEvery": 500,
+      "loss": {
+        "typedField": 1,
+        "setAndRelationEdge": 1,
+        "maskedRegionFeature": 1,
+        "geometry": 0.5,
+        "conceptAlignment": 1,
+        "authorityAndPreservation": 1,
+        "reconstruction": 0.5
+      },
+      "fallback": "deficient head or increase shared depth once",
+      "gate": "actual heldout typed state and independent role/anchor fidelity"
+    },
+    {
+      "id": "P2b",
+      "name": "Conditional design flow and specialist adapters",
+      "lr": 0.00015,
+      "weightDecay": 0.01,
+      "effectiveBatch": 16,
+      "initialMicrobatch": 2,
+      "pilotUpdates": 6000,
+      "evalEvery": 500,
+      "loss": {
+        "latentFlow": 1,
+        "typedDecode": 0.5,
+        "reciprocalRelation": 1,
+        "completeSetInteraction": 1,
+        "visualDiversityAndIdentity": 0.5,
+        "protectedCounterfactual": 1,
+        "scoreIntervention": 0.5
+      },
+      "fallback": "separate failing specialist block, selective shared unfreeze LR2e-5; no template",
+      "gate": "full fusion, diversity and identity, actual image validation downstream"
+    },
+    {
+      "id": "P2c",
+      "name": "Theme human-facing surface realization",
+      "lr": 0.0001,
+      "weightDecay": 0.01,
+      "effectiveBatch": 16,
+      "initialMicrobatch": 2,
+      "pilotUpdates": 2000,
+      "evalEvery": 250,
+      "loss": {
+        "surfaceTokenCE": 1,
+        "typedFactConsistency": 1,
+        "scoreAndSourcePreservation": 1
+      },
+      "gate": "distinct Theme mechanisms and exact binding facts; no prose enters renderer"
+    },
+    {
+      "id": "P3a",
+      "name": "Per-family direct receiver",
+      "lr": 0.0001,
+      "weightDecay": 0.01,
+      "effectiveBatch": 8,
+      "initialMicrobatch": 1,
+      "pilotUpdates": 3000,
+      "evalEvery": 250,
+      "loss": {
+        "nativePrediction": 1,
+        "spatialAttribution": 0.5,
+        "protectedFeature": 0.5,
+        "roleSwapInvariance": 0.5,
+        "decodedFeatureAttribution": 0.25
+      },
+      "nativeObjectives": {
+        "Anima": "flow matching exact pinned config",
+        "SDXL": "epsilon or v-pred exact checkpoint",
+        "FLUX": "native rectified flow if promoted"
+      },
+      "fallback": "selected K/V adapter",
+      "gate": "actual rendered uptake and late role/region evidence"
+    },
+    {
+      "id": "P3b",
+      "name": "Selected K/V adaptation",
+      "lr": 0.00002,
+      "weightDecay": 0.01,
+      "effectiveBatch": 8,
+      "initialMicrobatch": 1,
+      "pilotUpdates": 4000,
+      "evalEvery": 500,
+      "loraRank": 8,
+      "loraAlpha": 8,
+      "compareRankIfNeeded": 16,
+      "loss": {
+        "nativePrediction": 1,
+        "spatialAttribution": 0.5,
+        "protectedFeature": 0.5,
+        "roleSwapInvariance": 0.5,
+        "basePreservation": 0.25
+      },
+      "fallback": "additional selective blocks or alternate qualified foundation",
+      "gate": "matched actual images, no protected leakage"
+    },
+    {
+      "id": "P4",
+      "name": "Independent technical validation and owner prediction",
+      "lr": 0.0003,
+      "weightDecay": 0.01,
+      "effectiveBatch": 32,
+      "initialMicrobatch": 4,
+      "pilotUpdates": 2000,
+      "evalEvery": 250,
+      "loss": {
+        "defectBCE": 1,
+        "localizedMaskDice": 0.5,
+        "requiredFidelity": 1,
+        "ownerRatingOrdinal": 1,
+        "ownerPairBradleyTerry": 1
+      },
+      "separation": "technical vs prediction heads; owner terms ONLY verified owner labels",
+      "gate": "critical defect recall >=95% pilot, no accepted critical failures; owner calibration and actual comparison"
+    },
+    {
+      "id": "P5a",
+      "name": "Animated Artwork temporal field",
+      "lr": 0.0001,
+      "weightDecay": 0.01,
+      "effectiveBatch": 8,
+      "initialMicrobatch": 1,
+      "pilotUpdates": 4000,
+      "evalEvery": 500,
+      "loss": {
+        "flowCorrespondence": 1,
+        "warpReconstruction": 1,
+        "visibilityOcclusion": 0.5,
+        "staticPreservation": 1,
+        "identityAndLine": 1,
+        "loopEndpointAndVelocity": 0.5,
+        "residualAppearance": 0.5
+      },
+      "fallback": "learned local inpainting or qualified LTX if real complex gesture failure",
+      "gate": "actual motion, static protection, identity/style and loop/export timing"
+    },
+    {
+      "id": "P5b",
+      "name": "Full Animation temporal receiver",
+      "lr": 0.00002,
+      "weightDecay": 0.01,
+      "effectiveBatch": 4,
+      "initialMicrobatch": 1,
+      "pilotUpdates": 4000,
+      "evalEvery": 500,
+      "loraRank": 8,
+      "loss": {
+        "nativeTemporalPrediction": 1,
+        "identityAppearance": 0.75,
+        "trajectoryCamera": 0.5,
+        "occlusionCorrespondence": 0.5,
+        "continuity": 1,
+        "temporalTiming": 0.5
+      },
+      "fallback": "one targeted larger temporal challenger if qualified resources/quality",
+      "gate": "actual shots, continuity and intentional cuts; no unrelated clip concatenation"
+    },
+    {
+      "id": "P6",
+      "name": "Export and device",
+      "train": false,
+      "formats": [
+        "ONNX opset17 compact starting export",
+        "native renderer/QNN compatible SDK and HTP",
+        "qualified Vulkan alternative"
+      ],
+      "gate": "real signed Samsung offline, actual provider and visual parity, memory/thermal/cancel/resume"
+    }
+  ],
+  "gates": {
+    "perAcceptedOutput": "all applicable mandatory visual/technical/role/protection/method requirements pass independently",
+    "criticalAcceptedFailures": 0,
+    "pilotFirstPassYieldTarget": 0.9,
+    "pilotRoleAttributionTarget": 0.9,
+    "pilotCriticalDefectRecallTarget": 0.95,
+    "context": {
+      "minimum": 2048,
+      "preferred": 4096,
+      "actualLateVisualObligations": true
+    },
+    "character": {
+      "minPrimarySlots": 2,
+      "typicalSlots": [
+        2,
+        4
+      ],
+      "internalAlternativesMin": 3,
+      "prepRefinements": 4,
+      "subConcepts": 0,
+      "macroAxesMin": 4,
+      "macroAxesTotal": 10,
+      "fusionAxesMin": 3,
+      "fusionAxesTotal": 6,
+      "historyTest": 45,
+      "pairComparisons": 990
+    },
+    "ownerComparison": {
+      "initialMatchedPairs": 30,
+      "extendTo": 50,
+      "actualOwnerLabelsOnly": true,
+      "tiesSeparate": true,
+      "criterion": "report paired preference and two-sided 95% binomial confidence; no superiority claim unless lower bound for non-tied owner choices >0.5 and technical gates pass; insufficient owner evidence unqualified"
+    },
+    "native": "actual artifact/provider/peak memory/thermal/latency, no ANR/OOM, actual 2048 preferred and 4096 when feasible, durable recovery",
+    "temporal": "actual samples and playback, identity, motion, occlusion, frame/timing, continuity and cuts"
+  }
+}
