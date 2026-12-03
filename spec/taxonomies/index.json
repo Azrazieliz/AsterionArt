@@ -1,0 +1,92 @@
+{
+  "schema": "asterion.art.taxonomy-index/1",
+  "character": {
+    "path": "spec/taxonomies/character_v4_authored_overlay.json",
+    "legacy": 455,
+    "new": 31,
+    "active": 470,
+    "variantMappings": 16
+  },
+  "specialists": {
+    "path": "spec/taxonomies/specialist_v1_authored.json",
+    "populations": [
+      {
+        "code": "OT",
+        "name": "Clothing types",
+        "records": 54
+      },
+      {
+        "code": "OE",
+        "name": "Clothing elements",
+        "records": 56
+      },
+      {
+        "code": "MAT",
+        "name": "Shared visual material identities",
+        "records": 46
+      },
+      {
+        "code": "CIV",
+        "name": "Shared civilizations and visual systems",
+        "records": 42
+      },
+      {
+        "code": "WT",
+        "name": "Weapon types",
+        "records": 29
+      },
+      {
+        "code": "WE",
+        "name": "Weapon visual elements",
+        "records": 15
+      },
+      {
+        "code": "OC",
+        "name": "Outfit creative concepts",
+        "records": 34
+      },
+      {
+        "code": "WC",
+        "name": "Weapon creative concepts",
+        "records": 19
+      },
+      {
+        "code": "CR",
+        "name": "Creature concepts",
+        "records": 77
+      },
+      {
+        "code": "TC",
+        "name": "Transformation concepts",
+        "records": 32
+      },
+      {
+        "code": "MV",
+        "name": "Mutation vectors",
+        "records": 39
+      },
+      {
+        "code": "WS",
+        "name": "AU world systems",
+        "records": 31
+      },
+      {
+        "code": "AR",
+        "name": "Optional AU roles",
+        "records": 29
+      },
+      {
+        "code": "TA",
+        "name": "Theme visual atoms (conditional mechanism)",
+        "records": 64
+      },
+      {
+        "code": "TF",
+        "name": "Transformation form profiles",
+        "records": 5
+      }
+    ],
+    "total": 572
+  },
+  "status": "authored population, not deployed or rendered-validated"
+}

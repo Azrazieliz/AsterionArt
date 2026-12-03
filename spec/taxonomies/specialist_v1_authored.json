@@ -1,0 +1,5796 @@
+{
+  "schema": "asterion.art.specialist-taxonomies/1",
+  "status": "initial individually authored population specification; implementation and visual qualification pending",
+  "global": {
+    "xFirst": true,
+    "scoreIndependent": true,
+    "branchPerCandidate": true,
+    "multiplicativeFusion": true,
+    "explicitCustom": true,
+    "stableIDs": "IDs assigned in this initial version and never reused. Retired entries remain resolvable in historic state.",
+    "branchSemantics": "Path prefixes are selectors over deduplicated descendant identities, never additional primary concepts. No branch or wildcard score bias.",
+    "newAdmissions": "Author evidence/visual routes/reciprocal interactions and reject visually redundant entries. Shared concept links consume full canonical Character contract plus specialist-specific record; not automatic admission into all modes."
+  },
+  "populations": [
+    {
+      "code": "OT",
+      "name": "Clothing types",
+      "mode": "Outfit",
+      "selection": "X first; branch resolves one descendant per slot per candidate; explicit leaves bind; combinations multiply; scores do not select leaves",
+      "records": [
+        {
+          "id": "OT001",
+          "path": [
+            "Whole body",
+            "Dresses"
+          ],
+          "name": "Sheath dress",
+          "visualIdentity": "Continuous fitted dress with controlled vertical seams and contour.",
+          "applicationAndBoundary": "Different from slip and wrap by formed structure; length and coverage remain scores/variants."
+        },
+        {
+          "id": "OT002",
+          "path": [
+            "Whole body",
+            "Dresses"
+          ],
+          "name": "Wrap dress",
+          "visualIdentity": "Overlapping crossed panels and adjustable drape geometry.",
+          "applicationAndBoundary": "Actual wrapping relationship, not printed diagonal."
+        },
+        {
+          "id": "OT003",
+          "path": [
+            "Whole body",
+            "Dresses"
+          ],
+          "name": "Slip dress",
+          "visualIdentity": "Suspended lightweight draping garment organized by minimal support.",
+          "applicationAndBoundary": "Distinct from fitted structured dress; material and coverage independent."
+        },
+        {
+          "id": "OT004",
+          "path": [
+            "Whole body",
+            "Dresses"
+          ],
+          "name": "Ball gown",
+          "visualIdentity": "Fitted or structured upper volume contrasted with expansive skirt architecture.",
+          "applicationAndBoundary": "Volume distribution, not a required era or coverage."
+        },
+        {
+          "id": "OT005",
+          "path": [
+            "Whole body",
+            "Dresses"
+          ],
+          "name": "Draped dress",
+          "visualIdentity": "Continuous cloth mass arranged through folds, anchoring and suspension.",
+          "applicationAndBoundary": "Avoid duplicate of wrap when actual overlap is defining."
+        },
+        {
+          "id": "OT006",
+          "path": [
+            "Whole body",
+            "Bodysuits"
+          ],
+          "name": "Leotard",
+          "visualIdentity": "Continuous torso garment with independent leg openings.",
+          "applicationAndBoundary": "Not automatically revealing; coverage determined separately."
+        },
+        {
+          "id": "OT007",
+          "path": [
+            "Whole body",
+            "Bodysuits"
+          ],
+          "name": "Catsuit",
+          "visualIdentity": "Integrated torso-limb clothing architecture.",
+          "applicationAndBoundary": "Construction identity, not predetermined material/coverage."
+        },
+        {
+          "id": "OT008",
+          "path": [
+            "Whole body",
+            "Bodysuits"
+          ],
+          "name": "Unitard",
+          "visualIdentity": "Continuous articulated body garment oriented around stretch/movement.",
+          "applicationAndBoundary": "Consolidate minor catsuit-like variants if indistinguishable in context."
+        },
+        {
+          "id": "OT009",
+          "path": [
+            "Whole body"
+          ],
+          "name": "Jumpsuit",
+          "visualIdentity": "Joined top and trousers with garment seams and waist transition.",
+          "applicationAndBoundary": "Separate from stretch bodysuits by construction."
+        },
+        {
+          "id": "OT010",
+          "path": [
+            "Whole body",
+            "Robes"
+          ],
+          "name": "Kimono",
+          "visualIdentity": "Rectilinear overlapping wrap panels with distinctive sleeve and belt organization.",
+          "applicationAndBoundary": "Use culturally grounded construction, not mandatory motifs."
+        },
+        {
+          "id": "OT011",
+          "path": [
+            "Whole body",
+            "Robes"
+          ],
+          "name": "Caftan",
+          "visualIdentity": "Long loose continuous garment with broad suspended volume.",
+          "applicationAndBoundary": "Not generic long dress; characteristic drape."
+        },
+        {
+          "id": "OT012",
+          "path": [
+            "Whole body",
+            "Robes"
+          ],
+          "name": "Ceremonial robe",
+          "visualIdentity": "Layered formal enveloping construction and hierarchical panels.",
+          "applicationAndBoundary": "No automatic religious lore or emblem."
+        },
+        {
+          "id": "OT013",
+          "path": [
+            "Upper body",
+            "Shirts"
+          ],
+          "name": "Shirt",
+          "visualIdentity": "Collar/placket and independently articulated upper garment construction.",
+          "applicationAndBoundary": "Variants include dress shirt; sleeves and coverage separate."
+        },
+        {
+          "id": "OT014",
+          "path": [
+            "Upper body",
+            "Shirts"
+          ],
+          "name": "Blouse",
+          "visualIdentity": "Soft gathered or structured draped upper garment.",
+          "applicationAndBoundary": "Not every blouse shape a separate leaf."
+        },
+        {
+          "id": "OT015",
+          "path": [
+            "Upper body",
+            "Tops"
+          ],
+          "name": "Tank top",
+          "visualIdentity": "Shoulder-supported sleeveless upper garment.",
+          "applicationAndBoundary": "Length and coverage remain independent."
+        },
+        {
+          "id": "OT016",
+          "path": [
+            "Upper body",
+            "Tops"
+          ],
+          "name": "Crop top",
+          "visualIdentity": "Short upper garment identity with separate lower edge.",
+          "applicationAndBoundary": "Does not automatically set whole outfit coverage."
+        },
+        {
+          "id": "OT017",
+          "path": [
+            "Upper body",
+            "Tops"
+          ],
+          "name": "Halter top",
+          "visualIdentity": "Neck-supported upper garment geometry.",
+          "applicationAndBoundary": "Use actual support not a generic strap motif."
+        },
+        {
+          "id": "OT018",
+          "path": [
+            "Upper body",
+            "Tops"
+          ],
+          "name": "Bandeau",
+          "visualIdentity": "Continuous horizontal torso band construction.",
+          "applicationAndBoundary": "Coverage score applies to whole outfit, not cancellation of specified structure."
+        },
+        {
+          "id": "OT019",
+          "path": [
+            "Upper body",
+            "Knitwear"
+          ],
+          "name": "Sweater",
+          "visualIdentity": "Knitted upper garment with coherent cuffs and body mass.",
+          "applicationAndBoundary": "Rib/knit type materials separate."
+        },
+        {
+          "id": "OT020",
+          "path": [
+            "Upper body",
+            "Knitwear"
+          ],
+          "name": "Cardigan",
+          "visualIdentity": "Open-front layered knit garment.",
+          "applicationAndBoundary": "Distinct from closed sweater."
+        },
+        {
+          "id": "OT021",
+          "path": [
+            "Upper body",
+            "Knitwear"
+          ],
+          "name": "Turtleneck",
+          "visualIdentity": "Neck-enclosing knit/garment collar architecture.",
+          "applicationAndBoundary": "Link collar element; no duplicate sampling within facet."
+        },
+        {
+          "id": "OT022",
+          "path": [
+            "Upper body"
+          ],
+          "name": "Corset",
+          "visualIdentity": "Structured torso garment with load-bearing panel/seam appearance.",
+          "applicationAndBoundary": "Visual design only; no imposed body alteration."
+        },
+        {
+          "id": "OT023",
+          "path": [
+            "Upper body"
+          ],
+          "name": "Bustier",
+          "visualIdentity": "Structured upper torso garment with discrete support panels.",
+          "applicationAndBoundary": "No mandatory body type or degree of coverage."
+        },
+        {
+          "id": "OT024",
+          "path": [
+            "Upper body"
+          ],
+          "name": "Vest",
+          "visualIdentity": "Sleeveless independent upper layer.",
+          "applicationAndBoundary": "Material and opening separate."
+        },
+        {
+          "id": "OT025",
+          "path": [
+            "Lower body",
+            "Trousers"
+          ],
+          "name": "Jeans",
+          "visualIdentity": "Denim-associated trouser seam/pocket construction.",
+          "applicationAndBoundary": "Denim may be a material, exact trouser identity remains."
+        },
+        {
+          "id": "OT026",
+          "path": [
+            "Lower body",
+            "Trousers"
+          ],
+          "name": "Cargo trousers",
+          "visualIdentity": "Utility pocket and segmented trouser volume.",
+          "applicationAndBoundary": "Not a role or camouflage preset."
+        },
+        {
+          "id": "OT027",
+          "path": [
+            "Lower body",
+            "Trousers"
+          ],
+          "name": "Palazzo trousers",
+          "visualIdentity": "Broad flowing trouser legs.",
+          "applicationAndBoundary": "Distinct silhouette, not simply longer trousers."
+        },
+        {
+          "id": "OT028",
+          "path": [
+            "Lower body",
+            "Trousers"
+          ],
+          "name": "Harem trousers",
+          "visualIdentity": "Gathered volume tapering to narrow lower attachments.",
+          "applicationAndBoundary": "No cultural stereotype."
+        },
+        {
+          "id": "OT029",
+          "path": [
+            "Lower body"
+          ],
+          "name": "Leggings",
+          "visualIdentity": "Close-fitting continuous leg garment.",
+          "applicationAndBoundary": "Material opacity/coverage separate."
+        },
+        {
+          "id": "OT030",
+          "path": [
+            "Lower body"
+          ],
+          "name": "Shorts",
+          "visualIdentity": "Distinct shortened trouser construction.",
+          "applicationAndBoundary": "Exact length as variant."
+        },
+        {
+          "id": "OT031",
+          "path": [
+            "Lower body",
+            "Skirts"
+          ],
+          "name": "Pleated skirt",
+          "visualIdentity": "Repeated structural folded skirt panels.",
+          "applicationAndBoundary": "Pleats affect real construction."
+        },
+        {
+          "id": "OT032",
+          "path": [
+            "Lower body",
+            "Skirts"
+          ],
+          "name": "Pencil skirt",
+          "visualIdentity": "Narrow shaped skirt silhouette and controlled seam structure.",
+          "applicationAndBoundary": "Not a color or length category."
+        },
+        {
+          "id": "OT033",
+          "path": [
+            "Lower body",
+            "Skirts"
+          ],
+          "name": "Circle skirt",
+          "visualIdentity": "Continuous circular flare and radial drape.",
+          "applicationAndBoundary": "Not generic broad skirt."
+        },
+        {
+          "id": "OT034",
+          "path": [
+            "Lower body",
+            "Skirts"
+          ],
+          "name": "Wrap skirt",
+          "visualIdentity": "Overlapping independently anchored skirt panels.",
+          "applicationAndBoundary": "Actual overlap."
+        },
+        {
+          "id": "OT035",
+          "path": [
+            "Lower body",
+            "Skirts"
+          ],
+          "name": "Tiered skirt",
+          "visualIdentity": "Layered tiers with coherent vertical attachments.",
+          "applicationAndBoundary": "No repeated decorative bands only."
+        },
+        {
+          "id": "OT036",
+          "path": [
+            "Outer"
+          ],
+          "name": "Jacket",
+          "visualIdentity": "Short or medium outer upper layer with shaped openings and closures.",
+          "applicationAndBoundary": "Minor collar lengths and finishes are elements/variants."
+        },
+        {
+          "id": "OT037",
+          "path": [
+            "Outer",
+            "Coats"
+          ],
+          "name": "Trench coat",
+          "visualIdentity": "Belted layered outerwear with characteristic panel/closure grammar.",
+          "applicationAndBoundary": "Avoid mandatory detective stereotype."
+        },
+        {
+          "id": "OT038",
+          "path": [
+            "Outer",
+            "Coats"
+          ],
+          "name": "Long coat",
+          "visualIdentity": "Long independent structured or flowing outer garment.",
+          "applicationAndBoundary": "No separate leaf for every length."
+        },
+        {
+          "id": "OT039",
+          "path": [
+            "Outer",
+            "Coats"
+          ],
+          "name": "Overcoat",
+          "visualIdentity": "Outer protective volume over underlayers.",
+          "applicationAndBoundary": "Fit and materials contextual."
+        },
+        {
+          "id": "OT040",
+          "path": [
+            "Outer"
+          ],
+          "name": "Cape",
+          "visualIdentity": "Shoulder-supported open suspended outer plane.",
+          "applicationAndBoundary": "Not attached to body as anatomy."
+        },
+        {
+          "id": "OT041",
+          "path": [
+            "Outer"
+          ],
+          "name": "Cloak",
+          "visualIdentity": "Enveloping suspended outerwear, potentially hooded.",
+          "applicationAndBoundary": "Distinct from short cape by enveloping construction."
+        },
+        {
+          "id": "OT042",
+          "path": [
+            "Outer"
+          ],
+          "name": "Mantle",
+          "visualIdentity": "Compact shoulder-centered overlayer with independent silhouette.",
+          "applicationAndBoundary": "Not interchangeable generic cape."
+        },
+        {
+          "id": "OT043",
+          "path": [
+            "Outer"
+          ],
+          "name": "Shawl",
+          "visualIdentity": "Wrapped or draped independent cloth layer.",
+          "applicationAndBoundary": "Actual fabric support and folds."
+        },
+        {
+          "id": "OT044",
+          "path": [
+            "Armor"
+          ],
+          "name": "Plate armor",
+          "visualIdentity": "Distinct rigid plates with articulated junctions.",
+          "applicationAndBoundary": "Fictional garment visual design; no mandatory full coverage."
+        },
+        {
+          "id": "OT045",
+          "path": [
+            "Armor"
+          ],
+          "name": "Scale armor",
+          "visualIdentity": "Overlapping small rigid panels with directed organization.",
+          "applicationAndBoundary": "Distinguish chainmail and lamellar."
+        },
+        {
+          "id": "OT046",
+          "path": [
+            "Armor"
+          ],
+          "name": "Lamellar armor",
+          "visualIdentity": "Rows of independently joined rigid lamellae.",
+          "applicationAndBoundary": "Visible joining rhythm, not generic scale print."
+        },
+        {
+          "id": "OT047",
+          "path": [
+            "Armor"
+          ],
+          "name": "Chainmail",
+          "visualIdentity": "Flexible linked metallic ring garment structure.",
+          "applicationAndBoundary": "No fabrication instructions."
+        },
+        {
+          "id": "OT048",
+          "path": [
+            "Armor"
+          ],
+          "name": "Textile armor",
+          "visualIdentity": "Layered/quilted protective textile structure.",
+          "applicationAndBoundary": "Not mandatory armor plates."
+        },
+        {
+          "id": "OT049",
+          "path": [
+            "Armor"
+          ],
+          "name": "Composite armor",
+          "visualIdentity": "Coherent mixed flexible and rigid garment organization.",
+          "applicationAndBoundary": "Not simple pile of separate materials."
+        },
+        {
+          "id": "OT050",
+          "path": [
+            "Specialized"
+          ],
+          "name": "Swimwear",
+          "visualIdentity": "Movement/water-oriented garment construction.",
+          "applicationAndBoundary": "No preset coverage score; avoid duplicate specific shapes."
+        },
+        {
+          "id": "OT051",
+          "path": [
+            "Specialized"
+          ],
+          "name": "Sportswear",
+          "visualIdentity": "Movement-aware seams, flexible zones and supporting construction.",
+          "applicationAndBoundary": "Actual visual garment, not athlete lore."
+        },
+        {
+          "id": "OT052",
+          "path": [
+            "Specialized"
+          ],
+          "name": "Dancewear",
+          "visualIdentity": "Garment movement, panel swing and coherent support.",
+          "applicationAndBoundary": "Not mandatory pose or dance scene."
+        },
+        {
+          "id": "OT053",
+          "path": [
+            "Specialized"
+          ],
+          "name": "Uniform",
+          "visualIdentity": "Consistent formal component grammar and identifiable construction.",
+          "applicationAndBoundary": "Explicit institutional system separately selectable."
+        },
+        {
+          "id": "OT054",
+          "path": [
+            "Specialized"
+          ],
+          "name": "Fantastical wearable",
+          "visualIdentity": "Coherent unconventional wearable architecture with plausible attachment or fictional material support.",
+          "applicationAndBoundary": "No generic object glued to wearer."
+        }
+      ]
+    },
+    {
+      "code": "OE",
+      "name": "Clothing elements",
+      "mode": "Outfit",
+      "selection": "X first; branch resolves one descendant per slot per candidate; explicit leaves bind; combinations multiply; scores do not select leaves",
+      "records": [
+        {
+          "id": "OE001",
+          "path": [
+            "Neck and collar"
+          ],
+          "name": "High collar",
+          "visualIdentity": "Raised neck enclosure framing the face.",
+          "applicationAndBoundary": "Height/style independently resolved."
+        },
+        {
+          "id": "OE002",
+          "path": [
+            "Neck and collar"
+          ],
+          "name": "Sailor collar",
+          "visualIdentity": "Broad flat collar with recognizable rear flap geometry.",
+          "applicationAndBoundary": "No preset role."
+        },
+        {
+          "id": "OE003",
+          "path": [
+            "Neck and collar"
+          ],
+          "name": "Choker collar",
+          "visualIdentity": "Close narrow neck band integrated into garment.",
+          "applicationAndBoundary": "No redundant separate necklace concept."
+        },
+        {
+          "id": "OE004",
+          "path": [
+            "Neck and collar"
+          ],
+          "name": "Plunging neckline",
+          "visualIdentity": "Descending neckline opening integrated with garment structure.",
+          "applicationAndBoundary": "Does not set global coverage."
+        },
+        {
+          "id": "OE005",
+          "path": [
+            "Neck and collar"
+          ],
+          "name": "Keyhole neckline",
+          "visualIdentity": "Bounded opening separated from neckline edge.",
+          "applicationAndBoundary": "Actual cutout."
+        },
+        {
+          "id": "OE006",
+          "path": [
+            "Shoulder"
+          ],
+          "name": "Bare shoulders",
+          "visualIdentity": "Garment leaves shoulders visible.",
+          "applicationAndBoundary": "Whole-outfit coverage independent."
+        },
+        {
+          "id": "OE007",
+          "path": [
+            "Shoulder"
+          ],
+          "name": "One-shoulder",
+          "visualIdentity": "Asymmetric single shoulder support.",
+          "applicationAndBoundary": "Does not predetermine Entropy."
+        },
+        {
+          "id": "OE008",
+          "path": [
+            "Shoulder"
+          ],
+          "name": "Epaulettes",
+          "visualIdentity": "Distinct attached shoulder overlays.",
+          "applicationAndBoundary": "No automatic military role."
+        },
+        {
+          "id": "OE009",
+          "path": [
+            "Shoulder"
+          ],
+          "name": "Sculptural shoulders",
+          "visualIdentity": "Volume-defining shoulder structures.",
+          "applicationAndBoundary": "Integrated silhouette, not decorative block."
+        },
+        {
+          "id": "OE010",
+          "path": [
+            "Torso openings"
+          ],
+          "name": "Midriff",
+          "visualIdentity": "Visible separation exposing abdominal region of outfit display.",
+          "applicationAndBoundary": "No forced degree elsewhere."
+        },
+        {
+          "id": "OE011",
+          "path": [
+            "Torso openings"
+          ],
+          "name": "Open back",
+          "visualIdentity": "Back opening defined by structural borders.",
+          "applicationAndBoundary": "Must remain visible in relevant view."
+        },
+        {
+          "id": "OE012",
+          "path": [
+            "Torso openings"
+          ],
+          "name": "Side cutouts",
+          "visualIdentity": "Bounded side openings in garment.",
+          "applicationAndBoundary": "Actual openings, not dark-colored panels."
+        },
+        {
+          "id": "OE013",
+          "path": [
+            "Torso openings"
+          ],
+          "name": "Keyhole opening",
+          "visualIdentity": "Interior bounded garment aperture.",
+          "applicationAndBoundary": "Link neckline-specific variant where relevant."
+        },
+        {
+          "id": "OE014",
+          "path": [
+            "Torso openings"
+          ],
+          "name": "Underbust opening",
+          "visualIdentity": "Garment opening below bust line as visual cut geometry.",
+          "applicationAndBoundary": "Nonsexual garment construction specification; no global coverage preset."
+        },
+        {
+          "id": "OE015",
+          "path": [
+            "Arms"
+          ],
+          "name": "Detached sleeves",
+          "visualIdentity": "Sleeves with independent attachment/support.",
+          "applicationAndBoundary": "No duplicate anatomical appendages."
+        },
+        {
+          "id": "OE016",
+          "path": [
+            "Arms"
+          ],
+          "name": "Bell sleeves",
+          "visualIdentity": "Flared sleeve mass widening toward cuff.",
+          "applicationAndBoundary": "Material/drape determine shape."
+        },
+        {
+          "id": "OE017",
+          "path": [
+            "Arms"
+          ],
+          "name": "Puff sleeves",
+          "visualIdentity": "Gathered inflated sleeve volume.",
+          "applicationAndBoundary": "Not minor sleeve length category."
+        },
+        {
+          "id": "OE018",
+          "path": [
+            "Arms"
+          ],
+          "name": "Split sleeves",
+          "visualIdentity": "Open divided sleeve planes.",
+          "applicationAndBoundary": "Visible split and support."
+        },
+        {
+          "id": "OE019",
+          "path": [
+            "Arms"
+          ],
+          "name": "Draped sleeves",
+          "visualIdentity": "Suspended folds around arms with coherent support.",
+          "applicationAndBoundary": "Not generic loose sleeve."
+        },
+        {
+          "id": "OE020",
+          "path": [
+            "Waist and hips"
+          ],
+          "name": "Hip panels",
+          "visualIdentity": "Defined lateral attached garment panels.",
+          "applicationAndBoundary": "Placement follows fit."
+        },
+        {
+          "id": "OE021",
+          "path": [
+            "Waist and hips"
+          ],
+          "name": "Peplum",
+          "visualIdentity": "Flared short overlayer at waist/hips.",
+          "applicationAndBoundary": "Independent volume system."
+        },
+        {
+          "id": "OE022",
+          "path": [
+            "Waist and hips"
+          ],
+          "name": "Waist sash",
+          "visualIdentity": "Wrapped or tied waist cloth band.",
+          "applicationAndBoundary": "Drape/attachment actual."
+        },
+        {
+          "id": "OE023",
+          "path": [
+            "Waist and hips"
+          ],
+          "name": "Corseted waist",
+          "visualIdentity": "Structured waist panel system.",
+          "applicationAndBoundary": "No automatic anatomical deformation."
+        },
+        {
+          "id": "OE024",
+          "path": [
+            "Waist and hips"
+          ],
+          "name": "Suspended hip structures",
+          "visualIdentity": "Garment volumes hanging from coherent hip/waist attachments.",
+          "applicationAndBoundary": "No disconnected decoration."
+        },
+        {
+          "id": "OE025",
+          "path": [
+            "Hem"
+          ],
+          "name": "Front slit",
+          "visualIdentity": "Front opening from hem.",
+          "applicationAndBoundary": "Visible garment geometry."
+        },
+        {
+          "id": "OE026",
+          "path": [
+            "Hem"
+          ],
+          "name": "Side slit",
+          "visualIdentity": "Side hem opening.",
+          "applicationAndBoundary": "Not generic cutout."
+        },
+        {
+          "id": "OE027",
+          "path": [
+            "Hem"
+          ],
+          "name": "Divided hem",
+          "visualIdentity": "Multiple organized hem planes or separated segments.",
+          "applicationAndBoundary": "Actual edge construction."
+        },
+        {
+          "id": "OE028",
+          "path": [
+            "Hem"
+          ],
+          "name": "Open panels",
+          "visualIdentity": "Separated panels with meaningful gaps.",
+          "applicationAndBoundary": "Coverage independent."
+        },
+        {
+          "id": "OE029",
+          "path": [
+            "Leg"
+          ],
+          "name": "Stirrup",
+          "visualIdentity": "Garment extension wrapping under foot.",
+          "applicationAndBoundary": "Distinct leg-support construction."
+        },
+        {
+          "id": "OE030",
+          "path": [
+            "Leg"
+          ],
+          "name": "Separated leg sections",
+          "visualIdentity": "Independent garment segments around legs.",
+          "applicationAndBoundary": "No disconnected anatomy."
+        },
+        {
+          "id": "OE031",
+          "path": [
+            "Leg"
+          ],
+          "name": "Boot-integrated",
+          "visualIdentity": "Clothing lower section coherently joins boot-like element.",
+          "applicationAndBoundary": "Not general equipment design."
+        },
+        {
+          "id": "OE032",
+          "path": [
+            "Layering"
+          ],
+          "name": "Overlapping panels",
+          "visualIdentity": "Layers partially cover each other and share support.",
+          "applicationAndBoundary": "No repeated identical sheets."
+        },
+        {
+          "id": "OE033",
+          "path": [
+            "Layering"
+          ],
+          "name": "Transparent overlay",
+          "visualIdentity": "Visible translucent layer over other garment material.",
+          "applicationAndBoundary": "Opacity not equivalent to coverage."
+        },
+        {
+          "id": "OE034",
+          "path": [
+            "Layering"
+          ],
+          "name": "Underlayer",
+          "visualIdentity": "Independent lower garment layer visible by design.",
+          "applicationAndBoundary": "Distinct material/order."
+        },
+        {
+          "id": "OE035",
+          "path": [
+            "Layering"
+          ],
+          "name": "Detachable layer",
+          "visualIdentity": "Removable-looking independently supported garment component.",
+          "applicationAndBoundary": "Not mandatory actual mechanism."
+        },
+        {
+          "id": "OE036",
+          "path": [
+            "Attachment"
+          ],
+          "name": "Straps",
+          "visualIdentity": "Narrow support bands with meaningful anchor points.",
+          "applicationAndBoundary": "No arbitrary dangling lines."
+        },
+        {
+          "id": "OE037",
+          "path": [
+            "Attachment"
+          ],
+          "name": "Lacing",
+          "visualIdentity": "Joined garment edges with rhythmic crossing ties.",
+          "applicationAndBoundary": "Visual construction not practical fitting instructions."
+        },
+        {
+          "id": "OE038",
+          "path": [
+            "Attachment"
+          ],
+          "name": "Clasps",
+          "visualIdentity": "Localized joining shapes between garment components.",
+          "applicationAndBoundary": "No redundant hardware catalog."
+        },
+        {
+          "id": "OE039",
+          "path": [
+            "Attachment"
+          ],
+          "name": "Harness structure",
+          "visualIdentity": "Interconnected support bands across garment.",
+          "applicationAndBoundary": "Fictional fashion visual system."
+        },
+        {
+          "id": "OE040",
+          "path": [
+            "Attachment"
+          ],
+          "name": "Suspended fabric",
+          "visualIdentity": "Fabric weight and drape originate at meaningful supports.",
+          "applicationAndBoundary": "No floating disconnected cloth."
+        },
+        {
+          "id": "OE041",
+          "path": [
+            "Fabric construction"
+          ],
+          "name": "Pleating",
+          "visualIdentity": "Ordered folded planes and edge rhythm.",
+          "applicationAndBoundary": "Actual folds, not drawn stripe."
+        },
+        {
+          "id": "OE042",
+          "path": [
+            "Fabric construction"
+          ],
+          "name": "Gathering",
+          "visualIdentity": "Multiple folds converging at attachment.",
+          "applicationAndBoundary": "Different from geometric pleats."
+        },
+        {
+          "id": "OE043",
+          "path": [
+            "Fabric construction"
+          ],
+          "name": "Ruching",
+          "visualIdentity": "Localized gathered fabric relief.",
+          "applicationAndBoundary": "Distinct surface construction."
+        },
+        {
+          "id": "OE044",
+          "path": [
+            "Fabric construction"
+          ],
+          "name": "Wrapping",
+          "visualIdentity": "Cloth continues around body/other panel.",
+          "applicationAndBoundary": "No duplicate wrap garment leaf within this facet."
+        },
+        {
+          "id": "OE045",
+          "path": [
+            "Fabric construction"
+          ],
+          "name": "Drapery",
+          "visualIdentity": "Gravity/material-organized folds and hanging mass.",
+          "applicationAndBoundary": "No fixed silhouette."
+        },
+        {
+          "id": "OE046",
+          "path": [
+            "Fabric construction"
+          ],
+          "name": "Quilting",
+          "visualIdentity": "Layered stitched relief construction.",
+          "applicationAndBoundary": "Not surface print."
+        },
+        {
+          "id": "OE047",
+          "path": [
+            "Decoration"
+          ],
+          "name": "Embroidery",
+          "visualIdentity": "Thread-based localized surface pattern following cloth.",
+          "applicationAndBoundary": "Subordinate to structure."
+        },
+        {
+          "id": "OE048",
+          "path": [
+            "Decoration"
+          ],
+          "name": "Appliqué",
+          "visualIdentity": "Attached distinct material shapes integrated on surface.",
+          "applicationAndBoundary": "Not printed motif only."
+        },
+        {
+          "id": "OE049",
+          "path": [
+            "Decoration"
+          ],
+          "name": "Fringe",
+          "visualIdentity": "Edge-attached fine hanging components.",
+          "applicationAndBoundary": "Root and material visible."
+        },
+        {
+          "id": "OE050",
+          "path": [
+            "Decoration"
+          ],
+          "name": "Tassels",
+          "visualIdentity": "Grouped end-hanging fiber masses.",
+          "applicationAndBoundary": "No arbitrary ornament quota."
+        },
+        {
+          "id": "OE051",
+          "path": [
+            "Decoration"
+          ],
+          "name": "Beadwork",
+          "visualIdentity": "Joined small reflective or matte elements on cloth.",
+          "applicationAndBoundary": "Scale and density coherent."
+        },
+        {
+          "id": "OE052",
+          "path": [
+            "Decoration"
+          ],
+          "name": "Inlays",
+          "visualIdentity": "Material set within another surface with defined boundary.",
+          "applicationAndBoundary": "Not colored decal."
+        },
+        {
+          "id": "OE053",
+          "path": [
+            "Rigid elements"
+          ],
+          "name": "Articulated plates",
+          "visualIdentity": "Independent rigid garment pieces joined across movement regions.",
+          "applicationAndBoundary": "Actual silhouette/material identity."
+        },
+        {
+          "id": "OE054",
+          "path": [
+            "Rigid elements"
+          ],
+          "name": "Sculptural shells",
+          "visualIdentity": "Enclosing rigid garment volumes.",
+          "applicationAndBoundary": "Do not confuse with body anatomy."
+        },
+        {
+          "id": "OE055",
+          "path": [
+            "Rigid elements"
+          ],
+          "name": "Segmented panels",
+          "visualIdentity": "Repeated separated structural panels.",
+          "applicationAndBoundary": "Different support/shape from quilting."
+        },
+        {
+          "id": "OE056",
+          "path": [
+            "Rigid elements"
+          ],
+          "name": "Flexible-rigid junctions",
+          "visualIdentity": "Visible coherent transition between garment material states.",
+          "applicationAndBoundary": "No default complexity score."
+        }
+      ]
+    },
+    {
+      "code": "MAT",
+      "name": "Shared visual material identities",
+      "mode": "Shared",
+      "selection": "Shared semantic registry. Each specialist selects admitted materials through its own faceted view; exact variants via custom input. X first. Scores independent.",
+      "records": [
+        {
+          "id": "MAT001",
+          "path": [
+            "Textile",
+            "Fiber"
+          ],
+          "name": "Silk",
+          "visualIdentity": "Fine continuous filament surface with smooth fluid drape and drawn sheen.",
+          "applicationAndBoundary": "Silk may use several weaves; no fixed satin finish.",
+          "sharedConcept": "SC076"
+        },
+        {
+          "id": "MAT002",
+          "path": [
+            "Textile",
+            "Fiber"
+          ],
+          "name": "Cotton",
+          "visualIdentity": "Soft matte fiber with coherent thicker folds and woven texture.",
+          "applicationAndBoundary": "Not universal matte substitute.",
+          "sharedConcept": "SC223"
+        },
+        {
+          "id": "MAT003",
+          "path": [
+            "Textile",
+            "Fiber"
+          ],
+          "name": "Linen",
+          "visualIdentity": "Dry crisp irregular fiber, angular creases and subtle slub.",
+          "applicationAndBoundary": "Distinguish from soft cotton."
+        },
+        {
+          "id": "MAT004",
+          "path": [
+            "Textile",
+            "Fiber"
+          ],
+          "name": "Wool",
+          "visualIdentity": "Dense soft or fuzzy fiber mass and springy fold behavior.",
+          "applicationAndBoundary": "Fleece variant as appropriate.",
+          "sharedConcept": "SC222"
+        },
+        {
+          "id": "MAT005",
+          "path": [
+            "Textile",
+            "Fiber"
+          ],
+          "name": "Hemp",
+          "visualIdentity": "Coarser dry fiber and structured rustic drape.",
+          "applicationAndBoundary": "Avoid redundant fiber variants."
+        },
+        {
+          "id": "MAT006",
+          "path": [
+            "Textile",
+            "Construction"
+          ],
+          "name": "Denim",
+          "visualIdentity": "Dense diagonal twill, edge/seam behavior and sturdy folds.",
+          "applicationAndBoundary": "Material not Jeans type."
+        },
+        {
+          "id": "MAT007",
+          "path": [
+            "Textile",
+            "Construction"
+          ],
+          "name": "Satin",
+          "visualIdentity": "Smooth directional high-sheen weave with flowing surface highlights.",
+          "applicationAndBoundary": "Fiber can be silk or another."
+        },
+        {
+          "id": "MAT008",
+          "path": [
+            "Textile",
+            "Construction"
+          ],
+          "name": "Velvet",
+          "visualIdentity": "Dense pile, directional dark-light shifts and soft thick folds.",
+          "applicationAndBoundary": "Distinct from metallic gloss.",
+          "sharedConcept": "SC078"
+        },
+        {
+          "id": "MAT009",
+          "path": [
+            "Textile",
+            "Construction"
+          ],
+          "name": "Chiffon",
+          "visualIdentity": "Very thin translucent flowing textile.",
+          "applicationAndBoundary": "Opacity/coverage separate.",
+          "sharedConcept": "SC225"
+        },
+        {
+          "id": "MAT010",
+          "path": [
+            "Textile",
+            "Construction"
+          ],
+          "name": "Organza",
+          "visualIdentity": "Thin translucent yet crisp structured folds.",
+          "applicationAndBoundary": "Distinct from soft chiffon.",
+          "sharedConcept": "SC226"
+        },
+        {
+          "id": "MAT011",
+          "path": [
+            "Textile",
+            "Construction"
+          ],
+          "name": "Lace",
+          "visualIdentity": "Open interconnected patterned fabric architecture.",
+          "applicationAndBoundary": "Actual holes and threads.",
+          "sharedConcept": "SC077"
+        },
+        {
+          "id": "MAT012",
+          "path": [
+            "Textile",
+            "Construction"
+          ],
+          "name": "Mesh",
+          "visualIdentity": "Open repeated network, flexible support and visibility.",
+          "applicationAndBoundary": "Distinct from motif lace and chainmail.",
+          "sharedConcept": "SC081"
+        },
+        {
+          "id": "MAT013",
+          "path": [
+            "Textile",
+            "Construction"
+          ],
+          "name": "Brocade",
+          "visualIdentity": "Raised woven pattern integrated into rich textile construction.",
+          "applicationAndBoundary": "No automatic historical motif."
+        },
+        {
+          "id": "MAT014",
+          "path": [
+            "Textile",
+            "Construction"
+          ],
+          "name": "Felt",
+          "visualIdentity": "Dense nonwoven matte fiber mass with soft edges.",
+          "applicationAndBoundary": "Distinct from fur and woven wool."
+        },
+        {
+          "id": "MAT015",
+          "path": [
+            "Organic"
+          ],
+          "name": "Leather",
+          "visualIdentity": "Flexible skin-derived material, grain, crease and edge thickness.",
+          "applicationAndBoundary": "Finish variants retained.",
+          "sharedConcept": "SC079"
+        },
+        {
+          "id": "MAT016",
+          "path": [
+            "Organic"
+          ],
+          "name": "Fur",
+          "visualIdentity": "Dense directional hair pile and volumetric silhouette.",
+          "applicationAndBoundary": "Not a color texture."
+        },
+        {
+          "id": "MAT017",
+          "path": [
+            "Organic"
+          ],
+          "name": "Feather",
+          "visualIdentity": "Layered feather forms with shaft/barb rhythm.",
+          "applicationAndBoundary": "Not generic fuzzy fabric.",
+          "sharedConcept": "SC080"
+        },
+        {
+          "id": "MAT018",
+          "path": [
+            "Organic"
+          ],
+          "name": "Wood",
+          "visualIdentity": "Fibrous grain and directional rigid mass.",
+          "applicationAndBoundary": "Structural surface, not printed texture.",
+          "sharedConcept": "SC074"
+        },
+        {
+          "id": "MAT019",
+          "path": [
+            "Organic"
+          ],
+          "name": "Bone",
+          "visualIdentity": "Opaque hard organic architecture and porous/fracture distinctions.",
+          "applicationAndBoundary": "No real construction instructions.",
+          "sharedConcept": "SC060"
+        },
+        {
+          "id": "MAT020",
+          "path": [
+            "Organic"
+          ],
+          "name": "Shell",
+          "visualIdentity": "Curved protective laminated organic material.",
+          "applicationAndBoundary": "Mother-of-pearl as inner optical variant."
+        },
+        {
+          "id": "MAT021",
+          "path": [
+            "Organic"
+          ],
+          "name": "Horn",
+          "visualIdentity": "Dense curved keratin-like solid with graded striation.",
+          "applicationAndBoundary": "Distinct from porous bone."
+        },
+        {
+          "id": "MAT022",
+          "path": [
+            "Synthetic"
+          ],
+          "name": "Rubber",
+          "visualIdentity": "Flexible elastic opaque material with rounded tension/crease behavior.",
+          "applicationAndBoundary": "Not vinyl shine by default.",
+          "sharedConcept": "SC075"
+        },
+        {
+          "id": "MAT023",
+          "path": [
+            "Synthetic"
+          ],
+          "name": "Latex",
+          "visualIdentity": "Thin smooth highly elastic membrane, strong surface tension cues.",
+          "applicationAndBoundary": "Use only appropriate garment material context."
+        },
+        {
+          "id": "MAT024",
+          "path": [
+            "Synthetic"
+          ],
+          "name": "Vinyl",
+          "visualIdentity": "Coherent synthetic glossy sheet with sharper folds/edges.",
+          "applicationAndBoundary": "Distinct from rubber elasticity."
+        },
+        {
+          "id": "MAT025",
+          "path": [
+            "Synthetic"
+          ],
+          "name": "Synthetic membrane",
+          "visualIdentity": "Continuous thin engineered flexible sheet with controllable translucency.",
+          "applicationAndBoundary": "Do not multiply chemical variants."
+        },
+        {
+          "id": "MAT026",
+          "path": [
+            "Metal"
+          ],
+          "name": "Solid metal",
+          "visualIdentity": "Continuous solid opaque metallic mass, reflective/forged/brushed variants.",
+          "applicationAndBoundary": "Exact alloy and finish may be specified separately.",
+          "sharedConcept": "SC713"
+        },
+        {
+          "id": "MAT027",
+          "path": [
+            "Metal"
+          ],
+          "name": "Metallic foil",
+          "visualIdentity": "Thin flexible reflective sheet with crisp crease highlights.",
+          "applicationAndBoundary": "Not generic thick plates."
+        },
+        {
+          "id": "MAT028",
+          "path": [
+            "Metal"
+          ],
+          "name": "Metal mesh",
+          "visualIdentity": "Interconnected flexible metallic grid/rings.",
+          "applicationAndBoundary": "Distinguish fabric mesh by metallic weight/highlights."
+        },
+        {
+          "id": "MAT029",
+          "path": [
+            "Metal"
+          ],
+          "name": "Liquid metal",
+          "visualIdentity": "Cohesive reflective fluid, rounded droplets and merge/split morphology.",
+          "applicationAndBoundary": "No solid metal assumption.",
+          "sharedConcept": "SC045"
+        },
+        {
+          "id": "MAT030",
+          "path": [
+            "Metal"
+          ],
+          "name": "Stepped metallic crystal",
+          "visualIdentity": "Blocky stepped iridescent solid geometry.",
+          "applicationAndBoundary": "Bismuth identity.",
+          "sharedConcept": "SC205"
+        },
+        {
+          "id": "MAT031",
+          "path": [
+            "Mineral and ceramic"
+          ],
+          "name": "Stone",
+          "visualIdentity": "Dense granular or layered rigid mass with fracture and matte edges.",
+          "applicationAndBoundary": "Variants from canon.",
+          "sharedConcept": "SC072"
+        },
+        {
+          "id": "MAT032",
+          "path": [
+            "Mineral and ceramic"
+          ],
+          "name": "Obsidian",
+          "visualIdentity": "Dark glassy curved fracture and sharp reflective edges.",
+          "applicationAndBoundary": "Different from ordinary stone.",
+          "sharedConcept": "SC049"
+        },
+        {
+          "id": "MAT033",
+          "path": [
+            "Mineral and ceramic"
+          ],
+          "name": "Porcelain",
+          "visualIdentity": "Thin fired ceramic, glaze/crazing, opaque/translucent thickness cues.",
+          "applicationAndBoundary": "Not plain white metal.",
+          "sharedConcept": "SC047"
+        },
+        {
+          "id": "MAT034",
+          "path": [
+            "Mineral and ceramic"
+          ],
+          "name": "Glass",
+          "visualIdentity": "Transparent/translucent rigid surfaces with edge and internal reflection.",
+          "applicationAndBoundary": "Not emitted glow.",
+          "sharedConcept": "SC046"
+        },
+        {
+          "id": "MAT035",
+          "path": [
+            "Mineral and ceramic"
+          ],
+          "name": "Stained glass",
+          "visualIdentity": "Joined colored translucent panels with coherent boundaries.",
+          "applicationAndBoundary": "Not printed pattern.",
+          "sharedConcept": "SC728"
+        },
+        {
+          "id": "MAT036",
+          "path": [
+            "Mineral and ceramic"
+          ],
+          "name": "Crystal",
+          "visualIdentity": "Ordered lattice/faceted growth architecture.",
+          "applicationAndBoundary": "Distinct from cut gemstone.",
+          "sharedConcept": "SC050"
+        },
+        {
+          "id": "MAT037",
+          "path": [
+            "Mineral and ceramic"
+          ],
+          "name": "Gemstone",
+          "visualIdentity": "Compact polished/faceted optical depth and refraction.",
+          "applicationAndBoundary": "Ordinary mineral colors variants.",
+          "sharedConcept": "SC711"
+        },
+        {
+          "id": "MAT038",
+          "path": [
+            "Mineral and ceramic"
+          ],
+          "name": "Opal",
+          "visualIdentity": "Rounded milky spectral internal play of color.",
+          "applicationAndBoundary": "Distinct from faceted gems.",
+          "sharedConcept": "SC052"
+        },
+        {
+          "id": "MAT039",
+          "path": [
+            "Mineral and ceramic"
+          ],
+          "name": "Mother-of-pearl",
+          "visualIdentity": "Layered shell lamina with directional iridescence.",
+          "applicationAndBoundary": "Distinct from opal."
+        },
+        {
+          "id": "MAT040",
+          "path": [
+            "Responsive and fictional"
+          ],
+          "name": "Living textile",
+          "visualIdentity": "Coherent responsive organic fiber or membrane with visible growth organization.",
+          "applicationAndBoundary": "No implied independent lore."
+        },
+        {
+          "id": "MAT041",
+          "path": [
+            "Responsive and fictional"
+          ],
+          "name": "Shape-changing material",
+          "visualIdentity": "Material with visible alternate coherent configurations and support transitions.",
+          "applicationAndBoundary": "No automatic intensity."
+        },
+        {
+          "id": "MAT042",
+          "path": [
+            "Responsive and fictional"
+          ],
+          "name": "Solidified light",
+          "visualIdentity": "Bounded luminous matter with identifiable geometry and structural boundary.",
+          "applicationAndBoundary": "Not background glow."
+        },
+        {
+          "id": "MAT043",
+          "path": [
+            "Responsive and fictional"
+          ],
+          "name": "Bounded shadow",
+          "visualIdentity": "Defined dark visual substrate with recognizable continuity and edges.",
+          "applicationAndBoundary": "Not lighting-only absence."
+        },
+        {
+          "id": "MAT044",
+          "path": [
+            "Responsive and fictional"
+          ],
+          "name": "Liquid textile",
+          "visualIdentity": "Cohesive flowing cloth-like material with meaningful support.",
+          "applicationAndBoundary": "No disconnected water decoration."
+        },
+        {
+          "id": "MAT045",
+          "path": [
+            "Responsive and fictional"
+          ],
+          "name": "Crystalline textile",
+          "visualIdentity": "Interconnected thin crystalline lamina/fibers with cloth behavior.",
+          "applicationAndBoundary": "Not gemstone ornament only."
+        },
+        {
+          "id": "MAT046",
+          "path": [
+            "Responsive and fictional"
+          ],
+          "name": "Suspended particulate matter",
+          "visualIdentity": "Coherent organized small matter forming a bounded visual system.",
+          "applicationAndBoundary": "No background noise or arbitrary effect."
+        }
+      ]
+    },
+    {
+      "code": "CIV",
+      "name": "Shared civilizations and visual systems",
+      "mode": "Shared",
+      "selection": "Shared semantic identities; admitted specialist views below. Cultural source evidence required when exact reference requested. X first.",
+      "records": [
+        {
+          "id": "CIV001",
+          "path": [
+            "Historical",
+            "Ancient"
+          ],
+          "name": "Ancient Egyptian",
+          "visualIdentity": "Recognizable layered linen, broad jewelry/collar shapes, geometric architecture and controlled material grammar.",
+          "applicationAndBoundary": "Use period-relevant visual evidence, not stereotype or invented lore."
+        },
+        {
+          "id": "CIV002",
+          "path": [
+            "Historical",
+            "Ancient"
+          ],
+          "name": "Greco-Roman",
+          "visualIdentity": "Draped garment geometry, classical structural forms, bronze/stone visual grammar.",
+          "applicationAndBoundary": "Allow period-specific variants."
+        },
+        {
+          "id": "CIV003",
+          "path": [
+            "Historical",
+            "Ancient"
+          ],
+          "name": "Persian",
+          "visualIdentity": "Layered textiles, patterned panel geometry and courtly material traditions.",
+          "applicationAndBoundary": "Ground to specified period rather than universal template."
+        },
+        {
+          "id": "CIV004",
+          "path": [
+            "Historical",
+            "Ancient"
+          ],
+          "name": "Mesoamerican",
+          "visualIdentity": "Distinct regional textile, feather, stone and geometric visual systems.",
+          "applicationAndBoundary": "Do not collapse different cultures into one stereotype; exact culture via variant."
+        },
+        {
+          "id": "CIV005",
+          "path": [
+            "Historical",
+            "Medieval"
+          ],
+          "name": "Byzantine",
+          "visualIdentity": "Layered formal garments, mosaic-like hierarchy and richly constructed textile panels.",
+          "applicationAndBoundary": "No compulsory religion."
+        },
+        {
+          "id": "CIV006",
+          "path": [
+            "Historical",
+            "Medieval"
+          ],
+          "name": "Norse",
+          "visualIdentity": "Layered utilitarian garments, woven trim and distinct metal/textile material relationships.",
+          "applicationAndBoundary": "No horned-helmet stereotype."
+        },
+        {
+          "id": "CIV007",
+          "path": [
+            "Historical",
+            "Medieval"
+          ],
+          "name": "Medieval European",
+          "visualIdentity": "Layered tailored/draped garment systems and period-relevant material construction.",
+          "applicationAndBoundary": "Specific time/region as variant."
+        },
+        {
+          "id": "CIV008",
+          "path": [
+            "Historical",
+            "Early modern"
+          ],
+          "name": "Renaissance",
+          "visualIdentity": "Structured tailoring, layered volume and richly organized fabric surfaces.",
+          "applicationAndBoundary": "Avoid generic royal costume."
+        },
+        {
+          "id": "CIV009",
+          "path": [
+            "Historical",
+            "Early modern"
+          ],
+          "name": "Ottoman",
+          "visualIdentity": "Distinct layered garment silhouette and textile pattern/material organization.",
+          "applicationAndBoundary": "Use actual reference, not generic Orientalism."
+        },
+        {
+          "id": "CIV010",
+          "path": [
+            "Historical",
+            "Early modern"
+          ],
+          "name": "Mughal",
+          "visualIdentity": "Tailored/draped layers, patterned textiles and formal material hierarchy.",
+          "applicationAndBoundary": "Specific period evidence."
+        },
+        {
+          "id": "CIV011",
+          "path": [
+            "Historical",
+            "East Asian"
+          ],
+          "name": "Heian Japanese",
+          "visualIdentity": "Layered rectilinear drape, sleeve architecture and controlled color relationships.",
+          "applicationAndBoundary": "Not generic kimono stereotype."
+        },
+        {
+          "id": "CIV012",
+          "path": [
+            "Historical",
+            "East Asian"
+          ],
+          "name": "Tang Chinese",
+          "visualIdentity": "Distinct high-waisted layered silhouettes and flowing textile organization.",
+          "applicationAndBoundary": "Not all Chinese dress one system."
+        },
+        {
+          "id": "CIV013",
+          "path": [
+            "Historical",
+            "East Asian"
+          ],
+          "name": "Wuxia / Xianxia",
+          "visualIdentity": "Fictional martial/cultivation visual conventions with layered flowing and structural forms.",
+          "applicationAndBoundary": "Visual genre, not lore or style renderer."
+        },
+        {
+          "id": "CIV014",
+          "path": [
+            "Modern"
+          ],
+          "name": "Industrial",
+          "visualIdentity": "Machined structures, workwear-like tailoring and material economy.",
+          "applicationAndBoundary": "Not compulsory grime."
+        },
+        {
+          "id": "CIV015",
+          "path": [
+            "Modern"
+          ],
+          "name": "Contemporary urban",
+          "visualIdentity": "Modern everyday layering, contemporary fabrics and functional visual construction.",
+          "applicationAndBoundary": "No role assumption."
+        },
+        {
+          "id": "CIV016",
+          "path": [
+            "Modern"
+          ],
+          "name": "Contemporary formal",
+          "visualIdentity": "Structured tailoring and formal material hierarchy.",
+          "applicationAndBoundary": "Not identical suit template."
+        },
+        {
+          "id": "CIV017",
+          "path": [
+            "Modern"
+          ],
+          "name": "Utilitarian",
+          "visualIdentity": "Visible functional grouping, pockets, practical material transitions.",
+          "applicationAndBoundary": "No automatic role."
+        },
+        {
+          "id": "CIV018",
+          "path": [
+            "Modern"
+          ],
+          "name": "Avant-garde",
+          "visualIdentity": "Unconventional but coherent silhouette and construction logic.",
+          "applicationAndBoundary": "Not arbitrary entropy preset."
+        },
+        {
+          "id": "CIV019",
+          "path": [
+            "Technological"
+          ],
+          "name": "Steampunk",
+          "visualIdentity": "Mechanical/industrial-era visual systems and layered metal/textile construction.",
+          "applicationAndBoundary": "No mandatory gears glued on."
+        },
+        {
+          "id": "CIV020",
+          "path": [
+            "Technological"
+          ],
+          "name": "Cyberpunk",
+          "visualIdentity": "Dense electronic/urban technology, synthetic materials and integrated interfaces.",
+          "applicationAndBoundary": "No black-neon universal palette."
+        },
+        {
+          "id": "CIV021",
+          "path": [
+            "Technological"
+          ],
+          "name": "Biopunk",
+          "visualIdentity": "Visible biological technology and engineered organic structures.",
+          "applicationAndBoundary": "No forced mutation intensity."
+        },
+        {
+          "id": "CIV022",
+          "path": [
+            "Technological"
+          ],
+          "name": "Solarpunk",
+          "visualIdentity": "Integrated ecological/renewable technology and light-aware materials.",
+          "applicationAndBoundary": "Not green color stereotype."
+        },
+        {
+          "id": "CIV023",
+          "path": [
+            "Technological"
+          ],
+          "name": "Orbital civilization",
+          "visualIdentity": "Space-habitat visual/material systems, modular environmental support.",
+          "applicationAndBoundary": "No fixed spacesuit."
+        },
+        {
+          "id": "CIV024",
+          "path": [
+            "Technological"
+          ],
+          "name": "Posthuman civilization",
+          "visualIdentity": "Nonconventional human/technological embodiment and constructed visual interfaces.",
+          "applicationAndBoundary": "Do not invent lore."
+        },
+        {
+          "id": "CIV025",
+          "path": [
+            "Fantastical"
+          ],
+          "name": "Magocratic civilization",
+          "visualIdentity": "Coherent visible magical technology and material/architectural grammar.",
+          "applicationAndBoundary": "No invented spells or politics."
+        },
+        {
+          "id": "CIV026",
+          "path": [
+            "Fantastical"
+          ],
+          "name": "Divine civilization",
+          "visualIdentity": "Character-specific transcendent material and visual organization.",
+          "applicationAndBoundary": "No compulsory gold/wings."
+        },
+        {
+          "id": "CIV027",
+          "path": [
+            "Fantastical"
+          ],
+          "name": "Underworld civilization",
+          "visualIdentity": "Coherent alternate subterranean/spectral material and formal systems.",
+          "applicationAndBoundary": "Not mandatory evil."
+        },
+        {
+          "id": "CIV028",
+          "path": [
+            "Fantastical"
+          ],
+          "name": "Faerie civilization",
+          "visualIdentity": "Unusual organic/lightweight visual systems and nonconventional material joins.",
+          "applicationAndBoundary": "No mandatory cute fairy template."
+        },
+        {
+          "id": "CIV029",
+          "path": [
+            "Environmental"
+          ],
+          "name": "Aquatic civilization",
+          "visualIdentity": "Water-conditioned form, materials and movement-supporting visual construction.",
+          "applicationAndBoundary": "Not just fish motifs."
+        },
+        {
+          "id": "CIV030",
+          "path": [
+            "Environmental"
+          ],
+          "name": "Aerial civilization",
+          "visualIdentity": "Lightweight suspended structures and wind-aware silhouettes.",
+          "applicationAndBoundary": "No obligatory wings."
+        },
+        {
+          "id": "CIV031",
+          "path": [
+            "Environmental"
+          ],
+          "name": "Subterranean civilization",
+          "visualIdentity": "Enclosed-volume and mineral/light-aware construction traditions.",
+          "applicationAndBoundary": "Not generic darkness."
+        },
+        {
+          "id": "CIV032",
+          "path": [
+            "Environmental"
+          ],
+          "name": "Desert civilization",
+          "visualIdentity": "Heat, sand and layered protective material logic.",
+          "applicationAndBoundary": "Distinct material behavior, no stereotyped costume."
+        },
+        {
+          "id": "CIV033",
+          "path": [
+            "Environmental"
+          ],
+          "name": "Glacial civilization",
+          "visualIdentity": "Cold-conditioned layered and insulating material organization.",
+          "applicationAndBoundary": "No compulsory ice powers."
+        },
+        {
+          "id": "CIV034",
+          "path": [
+            "Catastrophic"
+          ],
+          "name": "Post-collapse civilization",
+          "visualIdentity": "Reused, adapted and repaired material systems.",
+          "applicationAndBoundary": "Not compulsory torn clothing."
+        },
+        {
+          "id": "CIV035",
+          "path": [
+            "Catastrophic"
+          ],
+          "name": "Reconstructed civilization",
+          "visualIdentity": "New coherent structures built from inherited/repurposed visual grammar.",
+          "applicationAndBoundary": "Not identical to post-collapse ruins."
+        },
+        {
+          "id": "CIV036",
+          "path": [
+            "Catastrophic"
+          ],
+          "name": "Migratory civilization",
+          "visualIdentity": "Portable or adaptable construction systems and material organization.",
+          "applicationAndBoundary": "No required narrative."
+        },
+        {
+          "id": "CIV037",
+          "path": [
+            "Institutional"
+          ],
+          "name": "Imperial court",
+          "visualIdentity": "Formal ceremonial hierarchy and refined constructed visual markers.",
+          "applicationAndBoundary": "Visual system, not character rank assignment."
+        },
+        {
+          "id": "CIV038",
+          "path": [
+            "Institutional"
+          ],
+          "name": "Religious order",
+          "visualIdentity": "Coherent ritual garment/material language where requested.",
+          "applicationAndBoundary": "No inferred religion or belief."
+        },
+        {
+          "id": "CIV039",
+          "path": [
+            "Institutional"
+          ],
+          "name": "Academic order",
+          "visualIdentity": "Structured scholastic visual tradition and relevant attire elements.",
+          "applicationAndBoundary": "Not compulsory books/props."
+        },
+        {
+          "id": "CIV040",
+          "path": [
+            "Institutional"
+          ],
+          "name": "Military order",
+          "visualIdentity": "Consistent organizational garment/visual identity and purposeful structure.",
+          "applicationAndBoundary": "No combat engineering."
+        },
+        {
+          "id": "CIV041",
+          "path": [
+            "Institutional"
+          ],
+          "name": "Ceremonial order",
+          "visualIdentity": "Formal occasion-specific construction, layered symbolic visual hierarchy.",
+          "applicationAndBoundary": "No invented lore."
+        },
+        {
+          "id": "CIV042",
+          "path": [
+            "Institutional"
+          ],
+          "name": "Artisan guild",
+          "visualIdentity": "Craft/material-specific visual construction and coherent finishing.",
+          "applicationAndBoundary": "Not a narrative profession assignment."
+        }
+      ]
+    },
+    {
+      "code": "WT",
+      "name": "Weapon types",
+      "mode": "Weapon",
+      "selection": "X first; branch resolves one descendant per slot per candidate; explicit leaves bind; combinations multiply; scores do not select leaves",
+      "records": [
+        {
+          "id": "WT001",
+          "path": [
+            "Bladed",
+            "Swords"
+          ],
+          "name": "Longsword",
+          "visualIdentity": "Recognizable elongated straight blade visual category.",
+          "applicationAndBoundary": "Fictional visual silhouette, no fabrication dimensions."
+        },
+        {
+          "id": "WT002",
+          "path": [
+            "Bladed",
+            "Swords"
+          ],
+          "name": "Greatsword",
+          "visualIdentity": "Large broad elongated weapon mass with distinctive visual weight.",
+          "applicationAndBoundary": "Scale remains artistic, no use guidance."
+        },
+        {
+          "id": "WT003",
+          "path": [
+            "Bladed",
+            "Swords"
+          ],
+          "name": "Katana",
+          "visualIdentity": "Recognizable curved Japanese sword silhouette and visual grammar.",
+          "applicationAndBoundary": "No functional construction advice."
+        },
+        {
+          "id": "WT004",
+          "path": [
+            "Bladed",
+            "Swords"
+          ],
+          "name": "Rapier",
+          "visualIdentity": "Slender elongated blade silhouette with refined guard visual mass.",
+          "applicationAndBoundary": "Not generic slim sword recolor."
+        },
+        {
+          "id": "WT005",
+          "path": [
+            "Bladed",
+            "Swords"
+          ],
+          "name": "Sabre",
+          "visualIdentity": "Curved blade with distinct sweeping silhouette.",
+          "applicationAndBoundary": "Visual category only."
+        },
+        {
+          "id": "WT006",
+          "path": [
+            "Bladed",
+            "Swords"
+          ],
+          "name": "Cleaver-like sword",
+          "visualIdentity": "Broad blade mass with asymmetric dominant edge profile.",
+          "applicationAndBoundary": "Fictional art, not real design optimization."
+        },
+        {
+          "id": "WT007",
+          "path": [
+            "Bladed"
+          ],
+          "name": "Dagger",
+          "visualIdentity": "Compact blade visual archetype.",
+          "applicationAndBoundary": "Scale/detail independent."
+        },
+        {
+          "id": "WT008",
+          "path": [
+            "Bladed"
+          ],
+          "name": "Curved sickle-like blade",
+          "visualIdentity": "Hooked/crescent blade silhouette.",
+          "applicationAndBoundary": "No manufacturing or injury guidance."
+        },
+        {
+          "id": "WT009",
+          "path": [
+            "Pole"
+          ],
+          "name": "Spear",
+          "visualIdentity": "Elongated shaft and visually concentrated head.",
+          "applicationAndBoundary": "Fantasy illustration only."
+        },
+        {
+          "id": "WT010",
+          "path": [
+            "Pole"
+          ],
+          "name": "Lance",
+          "visualIdentity": "Long tapered dominant forward silhouette.",
+          "applicationAndBoundary": "Distinction is visual mass/shape."
+        },
+        {
+          "id": "WT011",
+          "path": [
+            "Pole"
+          ],
+          "name": "Glaive",
+          "visualIdentity": "Long shaft with elongated blade-like head mass.",
+          "applicationAndBoundary": "Visual structure only."
+        },
+        {
+          "id": "WT012",
+          "path": [
+            "Pole"
+          ],
+          "name": "Halberd",
+          "visualIdentity": "Compound head silhouette with multiple distinguishable visual masses.",
+          "applicationAndBoundary": "No functional optimization."
+        },
+        {
+          "id": "WT013",
+          "path": [
+            "Pole"
+          ],
+          "name": "Scythe",
+          "visualIdentity": "Long handle and curved offset blade silhouette.",
+          "applicationAndBoundary": "Fantasy visual design only."
+        },
+        {
+          "id": "WT014",
+          "path": [
+            "Impact"
+          ],
+          "name": "Hammer",
+          "visualIdentity": "Compact broad head and shaft visual archetype.",
+          "applicationAndBoundary": "No functional construction guidance."
+        },
+        {
+          "id": "WT015",
+          "path": [
+            "Impact"
+          ],
+          "name": "Mace",
+          "visualIdentity": "Central rounded or sculpted head on elongated support.",
+          "applicationAndBoundary": "Artistic identity."
+        },
+        {
+          "id": "WT016",
+          "path": [
+            "Impact"
+          ],
+          "name": "Club",
+          "visualIdentity": "Simple solid tapered or irregular impact silhouette.",
+          "applicationAndBoundary": "No actual weapon design instructions."
+        },
+        {
+          "id": "WT017",
+          "path": [
+            "Impact"
+          ],
+          "name": "Staff",
+          "visualIdentity": "Long continuous elongated visual identity.",
+          "applicationAndBoundary": "Magical/structural variants only."
+        },
+        {
+          "id": "WT018",
+          "path": [
+            "Flexible"
+          ],
+          "name": "Whip",
+          "visualIdentity": "Long flexible tapering line silhouette.",
+          "applicationAndBoundary": "Fictional depiction only."
+        },
+        {
+          "id": "WT019",
+          "path": [
+            "Flexible"
+          ],
+          "name": "Chain weapon",
+          "visualIdentity": "Linked flexible segments as recognizable visual archetype.",
+          "applicationAndBoundary": "No practical engineering."
+        },
+        {
+          "id": "WT020",
+          "path": [
+            "Projectile"
+          ],
+          "name": "Bow",
+          "visualIdentity": "Curved symmetric or asymmetric tension-like silhouette.",
+          "applicationAndBoundary": "Fictional visual design, no functional instructions."
+        },
+        {
+          "id": "WT021",
+          "path": [
+            "Projectile"
+          ],
+          "name": "Fantasy crossbow",
+          "visualIdentity": "Recognizable cross-oriented fictional ranged archetype.",
+          "applicationAndBoundary": "Do not provide real fabrication or operating details."
+        },
+        {
+          "id": "WT022",
+          "path": [
+            "Projectile"
+          ],
+          "name": "Fictional ranged weapon",
+          "visualIdentity": "Distinct invented visual form with ranged identity.",
+          "applicationAndBoundary": "No real weapon makes, models or functional mechanics."
+        },
+        {
+          "id": "WT023",
+          "path": [
+            "Unconventional"
+          ],
+          "name": "Ring weapon",
+          "visualIdentity": "Circular/open center primary visual silhouette.",
+          "applicationAndBoundary": "No practical use design."
+        },
+        {
+          "id": "WT024",
+          "path": [
+            "Unconventional"
+          ],
+          "name": "Bladed fan",
+          "visualIdentity": "Radial fan-like weapon silhouette.",
+          "applicationAndBoundary": "Fantasy illustration only."
+        },
+        {
+          "id": "WT025",
+          "path": [
+            "Unconventional"
+          ],
+          "name": "Magical wand",
+          "visualIdentity": "Compact elongated magical visual archetype.",
+          "applicationAndBoundary": "No props expansion; used as fictional weapon."
+        },
+        {
+          "id": "WT026",
+          "path": [
+            "Unconventional"
+          ],
+          "name": "Combat shield",
+          "visualIdentity": "Protective/weapon-associated broad shaped visual mass.",
+          "applicationAndBoundary": "Fantasy visual design only."
+        },
+        {
+          "id": "WT027",
+          "path": [
+            "Unconventional"
+          ],
+          "name": "Floating weapon system",
+          "visualIdentity": "Coherent distributed suspended weapon visual identity.",
+          "applicationAndBoundary": "No character body replacement."
+        },
+        {
+          "id": "WT028",
+          "path": [
+            "Unconventional"
+          ],
+          "name": "Energy weapon",
+          "visualIdentity": "Bounded fictional luminous weapon geometry.",
+          "applicationAndBoundary": "No emitted background spectacle replacing object."
+        },
+        {
+          "id": "WT029",
+          "path": [
+            "Unconventional"
+          ],
+          "name": "Transforming fictional weapon",
+          "visualIdentity": "Distinct visibly related alternative fictional silhouettes.",
+          "applicationAndBoundary": "No engineering mechanism specification."
+        }
+      ]
+    },
+    {
+      "code": "WE",
+      "name": "Weapon visual elements",
+      "mode": "Weapon",
+      "selection": "X first; branch resolves one descendant per slot per candidate; explicit leaves bind; combinations multiply; scores do not select leaves",
+      "records": [
+        {
+          "id": "WE001",
+          "path": [
+            "Silhouette"
+          ],
+          "name": "Crescent",
+          "visualIdentity": "Curved offset visual mass and negative space.",
+          "applicationAndBoundary": "Changes main shape, not painted symbol."
+        },
+        {
+          "id": "WE002",
+          "path": [
+            "Silhouette"
+          ],
+          "name": "Bifurcation",
+          "visualIdentity": "Two visually integrated diverging branches.",
+          "applicationAndBoundary": "Distinct complete structure."
+        },
+        {
+          "id": "WE003",
+          "path": [
+            "Silhouette"
+          ],
+          "name": "Hollow opening",
+          "visualIdentity": "Bounded cut-through visual void.",
+          "applicationAndBoundary": "Not dark painted patch."
+        },
+        {
+          "id": "WE004",
+          "path": [
+            "Silhouette"
+          ],
+          "name": "Concentric structures",
+          "visualIdentity": "Nested coherent rings/planes around central mass.",
+          "applicationAndBoundary": "No fixed detail score."
+        },
+        {
+          "id": "WE005",
+          "path": [
+            "Construction appearance"
+          ],
+          "name": "Segmented volumes",
+          "visualIdentity": "Visually differentiated connected segments.",
+          "applicationAndBoundary": "Actual shape relationship."
+        },
+        {
+          "id": "WE006",
+          "path": [
+            "Construction appearance"
+          ],
+          "name": "Suspended components",
+          "visualIdentity": "Coherent floating elements related to main identity.",
+          "applicationAndBoundary": "Not arbitrary effects."
+        },
+        {
+          "id": "WE007",
+          "path": [
+            "Construction appearance"
+          ],
+          "name": "Interlocking elements",
+          "visualIdentity": "Overlapping visually linked structures.",
+          "applicationAndBoundary": "Artistic relationships only, not fabrication."
+        },
+        {
+          "id": "WE008",
+          "path": [
+            "Construction appearance"
+          ],
+          "name": "Decorative guard",
+          "visualIdentity": "Distinct visual division around handle region.",
+          "applicationAndBoundary": "No optimization for use."
+        },
+        {
+          "id": "WE009",
+          "path": [
+            "Construction appearance"
+          ],
+          "name": "Surface divisions",
+          "visualIdentity": "Deliberate planes/sections and material transitions.",
+          "applicationAndBoundary": "No repetitive noise."
+        },
+        {
+          "id": "WE010",
+          "path": [
+            "Surface"
+          ],
+          "name": "Inlays",
+          "visualIdentity": "Distinct visible material within another surface.",
+          "applicationAndBoundary": "Not flat color decal."
+        },
+        {
+          "id": "WE011",
+          "path": [
+            "Surface"
+          ],
+          "name": "Engraved pattern",
+          "visualIdentity": "Controlled subordinate drawn surface motif.",
+          "applicationAndBoundary": "No decoration substituting for shape."
+        },
+        {
+          "id": "WE012",
+          "path": [
+            "Surface"
+          ],
+          "name": "Layered laminae",
+          "visualIdentity": "Visible thin successive surfaces and edge hierarchy.",
+          "applicationAndBoundary": "Material role independent."
+        },
+        {
+          "id": "WE013",
+          "path": [
+            "Fantastical"
+          ],
+          "name": "Integrated luminous matter",
+          "visualIdentity": "Bounded light-like visual material participating in object shape.",
+          "applicationAndBoundary": "Not background aura."
+        },
+        {
+          "id": "WE014",
+          "path": [
+            "Fantastical"
+          ],
+          "name": "Negative-space body",
+          "visualIdentity": "Meaningful absent volume organizes the object.",
+          "applicationAndBoundary": "Not generic hollow decoration."
+        },
+        {
+          "id": "WE015",
+          "path": [
+            "Fantastical"
+          ],
+          "name": "Distributed visual mass",
+          "visualIdentity": "Multiple coherent parts with deliberate common identity.",
+          "applicationAndBoundary": "Not miscellaneous equipment."
+        }
+      ]
+    },
+    {
+      "code": "OC",
+      "name": "Outfit creative concepts",
+      "mode": "Outfit",
+      "selection": "X first; branch resolves one descendant per slot per candidate; explicit leaves bind; combinations multiply; scores do not select leaves",
+      "records": [
+        {
+          "id": "OC001",
+          "path": [
+            "Botanical"
+          ],
+          "name": "Iris",
+          "visualIdentity": "Upright and falling laminae can determine distinct panel families.",
+          "applicationAndBoundary": "Real cut/drape and transitions, not floral print.",
+          "sharedConcept": "SC240"
+        },
+        {
+          "id": "OC002",
+          "path": [
+            "Botanical"
+          ],
+          "name": "Wisteria",
+          "visualIdentity": "Cascading cluster organization creates hanging panel and density rhythms.",
+          "applicationAndBoundary": "Integrate support and weight.",
+          "sharedConcept": "SC090"
+        },
+        {
+          "id": "OC003",
+          "path": [
+            "Botanical"
+          ],
+          "name": "Lotus",
+          "visualIdentity": "Nested cupped petal structures shape overlapping garment volumes.",
+          "applicationAndBoundary": "Not flower emblem.",
+          "sharedConcept": "SC085"
+        },
+        {
+          "id": "OC004",
+          "path": [
+            "Botanical"
+          ],
+          "name": "Orchid",
+          "visualIdentity": "Distinct bilateral floral planes and focal lip-like structure inform layered silhouette.",
+          "applicationAndBoundary": "Not generic petals.",
+          "sharedConcept": "SC086"
+        },
+        {
+          "id": "OC005",
+          "path": [
+            "Botanical"
+          ],
+          "name": "Physalis",
+          "visualIdentity": "Enclosing ribbed calyx geometry informs nested drape and supports.",
+          "applicationAndBoundary": "Not lantern accessory.",
+          "sharedConcept": "SC712"
+        },
+        {
+          "id": "OC006",
+          "path": [
+            "Botanical"
+          ],
+          "name": "Vine",
+          "visualIdentity": "Connected winding growth authors wrapping and attachment routes.",
+          "applicationAndBoundary": "Not scattered vine decals.",
+          "sharedConcept": "SC092"
+        },
+        {
+          "id": "OC007",
+          "path": [
+            "Botanical"
+          ],
+          "name": "Passionflower",
+          "visualIdentity": "Radial corona filaments and layered center organize panel/fold rhythm.",
+          "applicationAndBoundary": "Real garment construction.",
+          "sharedConcept": "SC714"
+        },
+        {
+          "id": "OC008",
+          "path": [
+            "Animal"
+          ],
+          "name": "Butterfly",
+          "visualIdentity": "Paired differentiated wing planes influence drape and openings.",
+          "applicationAndBoundary": "Not wings as unrelated prop.",
+          "sharedConcept": "SC020"
+        },
+        {
+          "id": "OC009",
+          "path": [
+            "Animal"
+          ],
+          "name": "Mantis",
+          "visualIdentity": "Angular folded joint-like silhouettes inform articulated garment lines.",
+          "applicationAndBoundary": "No literal animal costume.",
+          "sharedConcept": "SC018"
+        },
+        {
+          "id": "OC010",
+          "path": [
+            "Animal"
+          ],
+          "name": "Jellyfish",
+          "visualIdentity": "Translucent suspended bell and trailing structure inform drape.",
+          "applicationAndBoundary": "No scene water.",
+          "sharedConcept": "SC718"
+        },
+        {
+          "id": "OC011",
+          "path": [
+            "Animal"
+          ],
+          "name": "Peacock",
+          "visualIdentity": "Radiating layered feather mass and focal optical rhythm.",
+          "applicationAndBoundary": "Distinct garment architecture.",
+          "sharedConcept": "SC690"
+        },
+        {
+          "id": "OC012",
+          "path": [
+            "Animal"
+          ],
+          "name": "Nautilus",
+          "visualIdentity": "Spiral partitioned structure authors curved seams and nested volumes.",
+          "applicationAndBoundary": "Not printed spiral.",
+          "sharedConcept": "SC726"
+        },
+        {
+          "id": "OC013",
+          "path": [
+            "Animal"
+          ],
+          "name": "Pangolin",
+          "visualIdentity": "Overlapping directional laminae and flexible junctions.",
+          "applicationAndBoundary": "Not generic scales.",
+          "sharedConcept": "SC724"
+        },
+        {
+          "id": "OC014",
+          "path": [
+            "Animal"
+          ],
+          "name": "Feather Star",
+          "visualIdentity": "Radial branching arrays support layered garment silhouette.",
+          "applicationAndBoundary": "No background creature.",
+          "sharedConcept": "SC720"
+        },
+        {
+          "id": "OC015",
+          "path": [
+            "Material"
+          ],
+          "name": "Porcelain",
+          "visualIdentity": "Rigid fired laminae, glaze and articulation shape cloth/solid interaction.",
+          "applicationAndBoundary": "Not white color only.",
+          "sharedConcept": "SC047"
+        },
+        {
+          "id": "OC016",
+          "path": [
+            "Material"
+          ],
+          "name": "Obsidian",
+          "visualIdentity": "Curved fracture planes and controlled glossy contrast inform panel shapes.",
+          "applicationAndBoundary": "No unsafe material construction.",
+          "sharedConcept": "SC049"
+        },
+        {
+          "id": "OC017",
+          "path": [
+            "Material"
+          ],
+          "name": "Stained Glass",
+          "visualIdentity": "Joined transmitted color panels determine garment structure.",
+          "applicationAndBoundary": "Not window motif.",
+          "sharedConcept": "SC728"
+        },
+        {
+          "id": "OC018",
+          "path": [
+            "Material"
+          ],
+          "name": "Crystal",
+          "visualIdentity": "Growth direction and faceted masses reorganize textile geometry.",
+          "applicationAndBoundary": "Not gemstone ornaments.",
+          "sharedConcept": "SC050"
+        },
+        {
+          "id": "OC019",
+          "path": [
+            "Material"
+          ],
+          "name": "Lace",
+          "visualIdentity": "Open structural network informs cut and support.",
+          "applicationAndBoundary": "Not only an overlay motif.",
+          "sharedConcept": "SC077"
+        },
+        {
+          "id": "OC020",
+          "path": [
+            "Environment"
+          ],
+          "name": "Waterfall",
+          "visualIdentity": "Cascading sheets and supports determine flow and silhouette.",
+          "applicationAndBoundary": "No external water effect.",
+          "sharedConcept": "SC734"
+        },
+        {
+          "id": "OC021",
+          "path": [
+            "Environment"
+          ],
+          "name": "Aurora",
+          "visualIdentity": "Layered luminous curtain-like organization shapes colored translucent panels.",
+          "applicationAndBoundary": "No background spectacle.",
+          "sharedConcept": "SC132"
+        },
+        {
+          "id": "OC022",
+          "path": [
+            "Environment"
+          ],
+          "name": "Frost",
+          "visualIdentity": "Surface-bound crystalline growth changes borders and material distribution.",
+          "applicationAndBoundary": "Not snowflake print."
+        },
+        {
+          "id": "OC023",
+          "path": [
+            "Environment"
+          ],
+          "name": "Wind",
+          "visualIdentity": "Directional tension and suspended planes shape garment organization.",
+          "applicationAndBoundary": "No posed scene required.",
+          "sharedConcept": "SC511"
+        },
+        {
+          "id": "OC024",
+          "path": [
+            "Environment"
+          ],
+          "name": "Ocean",
+          "visualIdentity": "Layered moving masses and wave-like connected boundaries shape drape.",
+          "applicationAndBoundary": "No beach scene.",
+          "sharedConcept": "SC106"
+        },
+        {
+          "id": "OC025",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Möbius Strip",
+          "visualIdentity": "Continuous twist authors actual connected garment surface.",
+          "applicationAndBoundary": "Not loop jewelry.",
+          "sharedConcept": "SC735"
+        },
+        {
+          "id": "OC026",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Labyrinth",
+          "visualIdentity": "Partitioned routes determine panel paths and openings.",
+          "applicationAndBoundary": "Not printed maze.",
+          "sharedConcept": "SC736"
+        },
+        {
+          "id": "OC027",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Void",
+          "visualIdentity": "Absence/cavity determines garment geometry and negative spaces.",
+          "applicationAndBoundary": "Coverage independently controlled.",
+          "sharedConcept": "SC116"
+        },
+        {
+          "id": "OC028",
+          "path": [
+            "Constructed"
+          ],
+          "name": "Origami",
+          "visualIdentity": "Fold relationships create connected angular structures.",
+          "applicationAndBoundary": "Actual folding language.",
+          "sharedConcept": "SC269"
+        },
+        {
+          "id": "OC029",
+          "path": [
+            "Constructed"
+          ],
+          "name": "Cathedral",
+          "visualIdentity": "Arches, ribs and hanging volumes organize whole garment.",
+          "applicationAndBoundary": "No religious costume default.",
+          "sharedConcept": "SC740"
+        },
+        {
+          "id": "OC030",
+          "path": [
+            "Constructed"
+          ],
+          "name": "Clockwork",
+          "visualIdentity": "Articulated repeated connected structural rhythms.",
+          "applicationAndBoundary": "No decorative gear spam.",
+          "sharedConcept": "SC266"
+        },
+        {
+          "id": "OC031",
+          "path": [
+            "Constructed"
+          ],
+          "name": "Orrery",
+          "visualIdentity": "Concentric supported/suspended masses organize layered silhouette.",
+          "applicationAndBoundary": "Not planets printed on cloth.",
+          "sharedConcept": "SC737"
+        },
+        {
+          "id": "OC032",
+          "path": [
+            "Mythic"
+          ],
+          "name": "Phoenix",
+          "visualIdentity": "Distinct layered avian/flame-like material structure informs garment panels.",
+          "applicationAndBoundary": "No external flames.",
+          "sharedConcept": "SC014"
+        },
+        {
+          "id": "OC033",
+          "path": [
+            "Mythic"
+          ],
+          "name": "Seraphim",
+          "visualIdentity": "Layered wing-like organization and clear hierarchy.",
+          "applicationAndBoundary": "No imposed religion or aura.",
+          "sharedConcept": "SC302"
+        },
+        {
+          "id": "OC034",
+          "path": [
+            "Mythic"
+          ],
+          "name": "Dragon",
+          "visualIdentity": "Draconic shape and material relationships determine garment construction.",
+          "applicationAndBoundary": "No stock dragon embroidery.",
+          "sharedConcept": "SC001"
+        }
+      ]
+    },
+    {
+      "code": "WC",
+      "name": "Weapon creative concepts",
+      "mode": "Weapon",
+      "selection": "X first; branch resolves one descendant per slot per candidate; explicit leaves bind; combinations multiply; scores do not select leaves",
+      "records": [
+        {
+          "id": "WC001",
+          "path": [
+            "Botanical"
+          ],
+          "name": "Iris",
+          "visualIdentity": "Upright/falling laminae organize differentiated fictional weapon masses.",
+          "applicationAndBoundary": "No added flower on stock silhouette.",
+          "sharedConcept": "SC240"
+        },
+        {
+          "id": "WC002",
+          "path": [
+            "Botanical"
+          ],
+          "name": "Rose",
+          "visualIdentity": "Layered petal curvature and protective outer/interior structure influence shape.",
+          "applicationAndBoundary": "No rose emblem only.",
+          "sharedConcept": "SC084"
+        },
+        {
+          "id": "WC003",
+          "path": [
+            "Botanical"
+          ],
+          "name": "Lotus",
+          "visualIdentity": "Nested radial cupping and layered silhouette.",
+          "applicationAndBoundary": "Meaningful main construction.",
+          "sharedConcept": "SC085"
+        },
+        {
+          "id": "WC004",
+          "path": [
+            "Animal"
+          ],
+          "name": "Serpent",
+          "visualIdentity": "Long continuous axial curvature and segmented organic rhythm.",
+          "applicationAndBoundary": "No literal animal on handle.",
+          "sharedConcept": "SC028"
+        },
+        {
+          "id": "WC005",
+          "path": [
+            "Animal"
+          ],
+          "name": "Mantis",
+          "visualIdentity": "Angular folded silhouettes and articulated visual planes.",
+          "applicationAndBoundary": "No functional mechanism design.",
+          "sharedConcept": "SC018"
+        },
+        {
+          "id": "WC006",
+          "path": [
+            "Animal"
+          ],
+          "name": "Nautilus",
+          "visualIdentity": "Chambered spiral partitioning and curved visual masses.",
+          "applicationAndBoundary": "Not simple swirl decal.",
+          "sharedConcept": "SC726"
+        },
+        {
+          "id": "WC007",
+          "path": [
+            "Material"
+          ],
+          "name": "Porcelain",
+          "visualIdentity": "Fired rigid surfaces, delicate thickness and distinct edge/glaze treatment.",
+          "applicationAndBoundary": "Artistic visual material only.",
+          "sharedConcept": "SC047"
+        },
+        {
+          "id": "WC008",
+          "path": [
+            "Material"
+          ],
+          "name": "Obsidian",
+          "visualIdentity": "Curved dark fractured shapes and highlights.",
+          "applicationAndBoundary": "No functional sharpness instructions.",
+          "sharedConcept": "SC049"
+        },
+        {
+          "id": "WC009",
+          "path": [
+            "Material"
+          ],
+          "name": "Crystal",
+          "visualIdentity": "Facet organization and visible growth directions.",
+          "applicationAndBoundary": "Not gemstones pasted on stock weapon.",
+          "sharedConcept": "SC050"
+        },
+        {
+          "id": "WC010",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Eclipse",
+          "visualIdentity": "Central occlusion and rim contrasts organize visual mass.",
+          "applicationAndBoundary": "Not background event.",
+          "sharedConcept": "SC127"
+        },
+        {
+          "id": "WC011",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Lightning",
+          "visualIdentity": "Branching directional visual geometry integrated into fictional weapon.",
+          "applicationAndBoundary": "No detached electrical effect substitution.",
+          "sharedConcept": "SC104"
+        },
+        {
+          "id": "WC012",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Frost",
+          "visualIdentity": "Surface growth boundaries and laminar crystalline organization.",
+          "applicationAndBoundary": "Not generic blue glow."
+        },
+        {
+          "id": "WC013",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Void",
+          "visualIdentity": "Actual negative spaces define silhouette and interconnections.",
+          "applicationAndBoundary": "Not black painted decoration.",
+          "sharedConcept": "SC116"
+        },
+        {
+          "id": "WC014",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Möbius Strip",
+          "visualIdentity": "Continuous twisted surface defines fictional weapon form.",
+          "applicationAndBoundary": "No real fabrication.",
+          "sharedConcept": "SC735"
+        },
+        {
+          "id": "WC015",
+          "path": [
+            "Constructed"
+          ],
+          "name": "Cathedral",
+          "visualIdentity": "Ribs and arched openings organize visual form.",
+          "applicationAndBoundary": "No cathedral backdrop.",
+          "sharedConcept": "SC740"
+        },
+        {
+          "id": "WC016",
+          "path": [
+            "Constructed"
+          ],
+          "name": "Origami",
+          "visualIdentity": "Connected fold geometry authors angular silhouette.",
+          "applicationAndBoundary": "Actual shape, not pattern.",
+          "sharedConcept": "SC269"
+        },
+        {
+          "id": "WC017",
+          "path": [
+            "Constructed"
+          ],
+          "name": "Clockwork",
+          "visualIdentity": "Coherent articulated visual components and rhythm.",
+          "applicationAndBoundary": "No real mechanism instructions.",
+          "sharedConcept": "SC266"
+        },
+        {
+          "id": "WC018",
+          "path": [
+            "Mythic"
+          ],
+          "name": "Phoenix",
+          "visualIdentity": "Layered avian/flame-derived visual organization.",
+          "applicationAndBoundary": "No aura substitution.",
+          "sharedConcept": "SC014"
+        },
+        {
+          "id": "WC019",
+          "path": [
+            "Mythic"
+          ],
+          "name": "Dragon",
+          "visualIdentity": "Draconic structural language incorporated into weapon identity.",
+          "applicationAndBoundary": "No token dragon-head ornament.",
+          "sharedConcept": "SC001"
+        }
+      ]
+    },
+    {
+      "code": "CR",
+      "name": "Creature concepts",
+      "mode": "Creature",
+      "selection": "X first; branch resolves one descendant per slot per candidate; explicit leaves bind; combinations multiply; scores do not select leaves",
+      "records": [
+        {
+          "id": "CR001",
+          "path": [
+            "Animal",
+            "Mammals"
+          ],
+          "name": "Wolf",
+          "visualIdentity": "Elongated powerful canid organization and brush tail.",
+          "applicationAndBoundary": "Varied original creature construction; not fixed wolf chassis.",
+          "sharedConcept": "SC031"
+        },
+        {
+          "id": "CR002",
+          "path": [
+            "Animal",
+            "Mammals"
+          ],
+          "name": "Lion",
+          "visualIdentity": "Broad forequarter mass and mane-like head/neck organization.",
+          "applicationAndBoundary": "No stock lion head template.",
+          "sharedConcept": "SC143"
+        },
+        {
+          "id": "CR003",
+          "path": [
+            "Animal",
+            "Mammals"
+          ],
+          "name": "Cheetah",
+          "visualIdentity": "Long limbs and light narrow-waisted locomotion geometry.",
+          "applicationAndBoundary": "Distinct body not merely spots.",
+          "sharedConcept": "SC146"
+        },
+        {
+          "id": "CR004",
+          "path": [
+            "Animal",
+            "Mammals"
+          ],
+          "name": "Bat",
+          "visualIdentity": "Membranous wing/limb relationship and suspended support.",
+          "applicationAndBoundary": "May use unconventional body plan.",
+          "sharedConcept": "SC032"
+        },
+        {
+          "id": "CR005",
+          "path": [
+            "Animal",
+            "Mammals"
+          ],
+          "name": "Pangolin",
+          "visualIdentity": "Overlapping flexible protective scale architecture.",
+          "applicationAndBoundary": "Not generic reptile scales.",
+          "sharedConcept": "SC724"
+        },
+        {
+          "id": "CR006",
+          "path": [
+            "Animal",
+            "Mammals"
+          ],
+          "name": "Rhinoceros",
+          "visualIdentity": "Heavy body and prominent cranial structure.",
+          "applicationAndBoundary": "No size score implied.",
+          "sharedConcept": "SC346"
+        },
+        {
+          "id": "CR007",
+          "path": [
+            "Animal",
+            "Mammals"
+          ],
+          "name": "Kangaroo",
+          "visualIdentity": "Hindquarter-dominant support and tail balance.",
+          "applicationAndBoundary": "No role assumption.",
+          "sharedConcept": "SC347"
+        },
+        {
+          "id": "CR008",
+          "path": [
+            "Animal",
+            "Mammals"
+          ],
+          "name": "Narwhal",
+          "visualIdentity": "Streamlined marine mass and distinctive axial cranial projection.",
+          "applicationAndBoundary": "Not generic whale with decoration.",
+          "sharedConcept": "SC386"
+        },
+        {
+          "id": "CR009",
+          "path": [
+            "Animal",
+            "Birds"
+          ],
+          "name": "Owl",
+          "visualIdentity": "Broad face disc, compact head and feathered silent-flight-like organization.",
+          "applicationAndBoundary": "No predator role preset.",
+          "sharedConcept": "SC158"
+        },
+        {
+          "id": "CR010",
+          "path": [
+            "Animal",
+            "Birds"
+          ],
+          "name": "Raven",
+          "visualIdentity": "Distinct beak, layered dark feather silhouette and wing geometry.",
+          "applicationAndBoundary": "Color variable.",
+          "sharedConcept": "SC033"
+        },
+        {
+          "id": "CR011",
+          "path": [
+            "Animal",
+            "Birds"
+          ],
+          "name": "Peacock",
+          "visualIdentity": "Expansive radial layered tail and optical rhythms.",
+          "applicationAndBoundary": "No mandatory literal bird.",
+          "sharedConcept": "SC690"
+        },
+        {
+          "id": "CR012",
+          "path": [
+            "Animal",
+            "Birds"
+          ],
+          "name": "Hummingbird",
+          "visualIdentity": "Compact body and high-aspect wing/long beak relationship.",
+          "applicationAndBoundary": "No size assumption.",
+          "sharedConcept": "SC162"
+        },
+        {
+          "id": "CR013",
+          "path": [
+            "Animal",
+            "Birds"
+          ],
+          "name": "Penguin",
+          "visualIdentity": "Dense streamlined body, flipper and upright support relationship.",
+          "applicationAndBoundary": "Not generic bird."
+        },
+        {
+          "id": "CR014",
+          "path": [
+            "Animal",
+            "Reptiles"
+          ],
+          "name": "Crocodile",
+          "visualIdentity": "Long low axial armored morphology and robust head.",
+          "applicationAndBoundary": "Actual organization not teeth decoration.",
+          "sharedConcept": "SC163"
+        },
+        {
+          "id": "CR015",
+          "path": [
+            "Animal",
+            "Reptiles"
+          ],
+          "name": "Chameleon",
+          "visualIdentity": "Grasping appendages, cranial silhouette and coiled tail possibilities.",
+          "applicationAndBoundary": "No forced color-changing score.",
+          "sharedConcept": "SC165"
+        },
+        {
+          "id": "CR016",
+          "path": [
+            "Animal",
+            "Reptiles"
+          ],
+          "name": "Cobra",
+          "visualIdentity": "Distinct axial body and expanded hood structure.",
+          "applicationAndBoundary": "No hostile role.",
+          "sharedConcept": "SC166"
+        },
+        {
+          "id": "CR017",
+          "path": [
+            "Animal",
+            "Reptiles"
+          ],
+          "name": "Turtle",
+          "visualIdentity": "Enclosing shell and limb-root relationship.",
+          "applicationAndBoundary": "No generic round armor.",
+          "sharedConcept": "SC164"
+        },
+        {
+          "id": "CR018",
+          "path": [
+            "Animal",
+            "Reptiles"
+          ],
+          "name": "Dinosaur",
+          "visualIdentity": "Distinct prehistoric body regimes with meaningful silhouette variations.",
+          "applicationAndBoundary": "Specific species only if artistically distinct.",
+          "sharedConcept": "SC597"
+        },
+        {
+          "id": "CR019",
+          "path": [
+            "Animal",
+            "Aquatic"
+          ],
+          "name": "Shark",
+          "visualIdentity": "Streamlined axial body and fin-root organization.",
+          "applicationAndBoundary": "No predator role preset.",
+          "sharedConcept": "SC024"
+        },
+        {
+          "id": "CR020",
+          "path": [
+            "Animal",
+            "Aquatic"
+          ],
+          "name": "Manta Ray",
+          "visualIdentity": "Broad lateral wing-like body planes and tapering rear axis.",
+          "applicationAndBoundary": "Not stock ray body with decorations.",
+          "sharedConcept": "SC037"
+        },
+        {
+          "id": "CR021",
+          "path": [
+            "Animal",
+            "Aquatic"
+          ],
+          "name": "Seahorse",
+          "visualIdentity": "Curved vertical body, segmented surface and prehensile tail.",
+          "applicationAndBoundary": "Distinct axial construction.",
+          "sharedConcept": "SC695"
+        },
+        {
+          "id": "CR022",
+          "path": [
+            "Animal",
+            "Aquatic"
+          ],
+          "name": "Lionfish",
+          "visualIdentity": "Radiating structured fin architecture and long projections.",
+          "applicationAndBoundary": "No arbitrary spikes.",
+          "sharedConcept": "SC170"
+        },
+        {
+          "id": "CR023",
+          "path": [
+            "Animal",
+            "Aquatic"
+          ],
+          "name": "Oarfish",
+          "visualIdentity": "Long ribbon-like body and continuous fin rhythm.",
+          "applicationAndBoundary": "Not generic snake.",
+          "sharedConcept": "SC700"
+        },
+        {
+          "id": "CR024",
+          "path": [
+            "Animal",
+            "Arthropods"
+          ],
+          "name": "Mantis",
+          "visualIdentity": "Angular limb articulation and distinct head/torso relationships.",
+          "applicationAndBoundary": "Do not force humanoid.",
+          "sharedConcept": "SC018"
+        },
+        {
+          "id": "CR025",
+          "path": [
+            "Animal",
+            "Arthropods"
+          ],
+          "name": "Spider",
+          "visualIdentity": "Multiple rooted limbs and differentiated body mass.",
+          "applicationAndBoundary": "No stock horror presentation.",
+          "sharedConcept": "SC016"
+        },
+        {
+          "id": "CR026",
+          "path": [
+            "Animal",
+            "Arthropods"
+          ],
+          "name": "Scorpion",
+          "visualIdentity": "Segmented rear arc and articulated support structures.",
+          "applicationAndBoundary": "No automatic menace.",
+          "sharedConcept": "SC017"
+        },
+        {
+          "id": "CR027",
+          "path": [
+            "Animal",
+            "Arthropods"
+          ],
+          "name": "Beetle",
+          "visualIdentity": "Hard enclosing wing-case and articulated anatomy.",
+          "applicationAndBoundary": "Not generic insect shell.",
+          "sharedConcept": "SC022"
+        },
+        {
+          "id": "CR028",
+          "path": [
+            "Animal",
+            "Arthropods"
+          ],
+          "name": "Centipede",
+          "visualIdentity": "Repeated axial segment/limb relationship and coherent directional support.",
+          "applicationAndBoundary": "No arbitrary limb duplication."
+        },
+        {
+          "id": "CR029",
+          "path": [
+            "Animal",
+            "Arthropods"
+          ],
+          "name": "Horseshoe Crab",
+          "visualIdentity": "Broad shield, articulated rear and long axial tail.",
+          "applicationAndBoundary": "Not generic crab claws.",
+          "sharedConcept": "SC723"
+        },
+        {
+          "id": "CR030",
+          "path": [
+            "Animal",
+            "Marine invertebrates"
+          ],
+          "name": "Octopus",
+          "visualIdentity": "Central body with multiple flexible rooted arms.",
+          "applicationAndBoundary": "Distinguish squid and jellyfish.",
+          "sharedConcept": "SC027"
+        },
+        {
+          "id": "CR031",
+          "path": [
+            "Animal",
+            "Marine invertebrates"
+          ],
+          "name": "Jellyfish",
+          "visualIdentity": "Suspended bell and radial channels, trailing root structures.",
+          "applicationAndBoundary": "No background water.",
+          "sharedConcept": "SC718"
+        },
+        {
+          "id": "CR032",
+          "path": [
+            "Animal",
+            "Marine invertebrates"
+          ],
+          "name": "Portuguese Man o' War",
+          "visualIdentity": "Asymmetric inflated sail and suspended differentiated colony.",
+          "applicationAndBoundary": "No literal boat prop.",
+          "sharedConcept": "SC719"
+        },
+        {
+          "id": "CR033",
+          "path": [
+            "Animal",
+            "Marine invertebrates"
+          ],
+          "name": "Nautilus",
+          "visualIdentity": "Spiral chambered growth and differentiated occupied volume.",
+          "applicationAndBoundary": "No generic snail shell.",
+          "sharedConcept": "SC726"
+        },
+        {
+          "id": "CR034",
+          "path": [
+            "Animal",
+            "Marine invertebrates"
+          ],
+          "name": "Nudibranch",
+          "visualIdentity": "Soft axial body and distinctive dorsal sensory/appendage structures.",
+          "applicationAndBoundary": "Use existing concept knowledge.",
+          "sharedConcept": "SC691"
+        },
+        {
+          "id": "CR035",
+          "path": [
+            "Animal",
+            "Marine invertebrates"
+          ],
+          "name": "Feather Star",
+          "visualIdentity": "Radial articulated branching fan organization.",
+          "applicationAndBoundary": "Not ordinary feather pattern.",
+          "sharedConcept": "SC720"
+        },
+        {
+          "id": "CR036",
+          "path": [
+            "Animal",
+            "Marine invertebrates"
+          ],
+          "name": "Sea Urchin",
+          "visualIdentity": "Radial shell and anchored spine organization.",
+          "applicationAndBoundary": "No arbitrary spikes.",
+          "sharedConcept": "SC721"
+        },
+        {
+          "id": "CR037",
+          "path": [
+            "Plant and fungi"
+          ],
+          "name": "Vine",
+          "visualIdentity": "Connected winding growth and anchored support.",
+          "applicationAndBoundary": "No scene foliage.",
+          "sharedConcept": "SC092"
+        },
+        {
+          "id": "CR038",
+          "path": [
+            "Plant and fungi"
+          ],
+          "name": "Carnivorous plant",
+          "visualIdentity": "Recognizable closing/trapping or enclosing botanical structures.",
+          "applicationAndBoundary": "No encyclopedic species listing."
+        },
+        {
+          "id": "CR039",
+          "path": [
+            "Plant and fungi"
+          ],
+          "name": "Banyan",
+          "visualIdentity": "Connected aerial-root and multi-column support.",
+          "applicationAndBoundary": "Body construction not background tree.",
+          "sharedConcept": "SC716"
+        },
+        {
+          "id": "CR040",
+          "path": [
+            "Plant and fungi"
+          ],
+          "name": "Flower",
+          "visualIdentity": "Radial, bilateral or nested botanical structures chosen for visible identity.",
+          "applicationAndBoundary": "Exact distinct floral leaf when requested."
+        },
+        {
+          "id": "CR041",
+          "path": [
+            "Plant and fungi"
+          ],
+          "name": "Mushroom",
+          "visualIdentity": "Differentiated cap/stem/gill-like structures and coherent growth.",
+          "applicationAndBoundary": "Not generic fungus texture.",
+          "sharedConcept": "SC094"
+        },
+        {
+          "id": "CR042",
+          "path": [
+            "Plant and fungi"
+          ],
+          "name": "Mycelium",
+          "visualIdentity": "Interconnected filamentary organization shaping body or colony.",
+          "applicationAndBoundary": "No Symbiosis score preset.",
+          "sharedConcept": "SC596"
+        },
+        {
+          "id": "CR043",
+          "path": [
+            "Mythic"
+          ],
+          "name": "Dragon",
+          "visualIdentity": "Draconic body regimes and source-specific morphology.",
+          "applicationAndBoundary": "Variant may resolve distinct draconic leaf.",
+          "sharedConcept": "SC001"
+        },
+        {
+          "id": "CR044",
+          "path": [
+            "Mythic"
+          ],
+          "name": "Hydra",
+          "visualIdentity": "Multiple linked head/axial organization.",
+          "applicationAndBoundary": "Not arbitrary duplication.",
+          "sharedConcept": "SC195"
+        },
+        {
+          "id": "CR045",
+          "path": [
+            "Mythic"
+          ],
+          "name": "Griffin",
+          "visualIdentity": "Distinct avian/feline composite construction.",
+          "applicationAndBoundary": "Do not merely attach wings.",
+          "sharedConcept": "SC191"
+        },
+        {
+          "id": "CR046",
+          "path": [
+            "Mythic"
+          ],
+          "name": "Chimera",
+          "visualIdentity": "Interdependent multi-organism body identity.",
+          "applicationAndBoundary": "All selected primary inputs still bind.",
+          "sharedConcept": "SC193"
+        },
+        {
+          "id": "CR047",
+          "path": [
+            "Mythic"
+          ],
+          "name": "Leviathan",
+          "visualIdentity": "Monumental marine/axial mythical organization.",
+          "applicationAndBoundary": "Scale and Presence independent.",
+          "sharedConcept": "SC562"
+        },
+        {
+          "id": "CR048",
+          "path": [
+            "Mythic"
+          ],
+          "name": "Qilin",
+          "visualIdentity": "Distinct mythical quadruped and structural iconography.",
+          "applicationAndBoundary": "No lore requirement.",
+          "sharedConcept": "SC194"
+        },
+        {
+          "id": "CR049",
+          "path": [
+            "Mythic"
+          ],
+          "name": "Sphinx",
+          "visualIdentity": "Coherent mythical head/body composite identity.",
+          "applicationAndBoundary": "Do not impose human anatomy.",
+          "sharedConcept": "SC192"
+        },
+        {
+          "id": "CR050",
+          "path": [
+            "Supernatural"
+          ],
+          "name": "Golem",
+          "visualIdentity": "Connected constructed animate substrate and coherent joints.",
+          "applicationAndBoundary": "No generic stone giant.",
+          "sharedConcept": "SC310"
+        },
+        {
+          "id": "CR051",
+          "path": [
+            "Supernatural"
+          ],
+          "name": "Elemental",
+          "visualIdentity": "Coherent body-owned material/phenomenal embodiment.",
+          "applicationAndBoundary": "No emitted-effect-only result.",
+          "sharedConcept": "SC626"
+        },
+        {
+          "id": "CR052",
+          "path": [
+            "Supernatural"
+          ],
+          "name": "Phantom",
+          "visualIdentity": "Distinct bounded spectral body organization and material transitions.",
+          "applicationAndBoundary": "Not background mist.",
+          "sharedConcept": "SC015"
+        },
+        {
+          "id": "CR053",
+          "path": [
+            "Supernatural"
+          ],
+          "name": "Mimic",
+          "visualIdentity": "Coherent dual structural interpretation in same body.",
+          "applicationAndBoundary": "Not arbitrary prop collection.",
+          "sharedConcept": "SC570"
+        },
+        {
+          "id": "CR054",
+          "path": [
+            "Supernatural"
+          ],
+          "name": "Eldritch",
+          "visualIdentity": "Unconventional topology and morphology with distinctive identity.",
+          "applicationAndBoundary": "No random entropy/noise.",
+          "sharedConcept": "SC573"
+        },
+        {
+          "id": "CR055",
+          "path": [
+            "Material"
+          ],
+          "name": "Porcelain",
+          "visualIdentity": "Rigid fired surfaces, articulation and differentiated thickness.",
+          "applicationAndBoundary": "Actual creature construction.",
+          "sharedConcept": "SC047"
+        },
+        {
+          "id": "CR056",
+          "path": [
+            "Material"
+          ],
+          "name": "Crystal",
+          "visualIdentity": "Directional faceted growth shaping body plan.",
+          "applicationAndBoundary": "Not crystals attached to stock animal.",
+          "sharedConcept": "SC050"
+        },
+        {
+          "id": "CR057",
+          "path": [
+            "Material"
+          ],
+          "name": "Obsidian",
+          "visualIdentity": "Dark curved fractured visual matter.",
+          "applicationAndBoundary": "No forced color-only treatment.",
+          "sharedConcept": "SC049"
+        },
+        {
+          "id": "CR058",
+          "path": [
+            "Material"
+          ],
+          "name": "Mercury",
+          "visualIdentity": "Cohesive liquid metallic body organization.",
+          "applicationAndBoundary": "Connected moving masses.",
+          "sharedConcept": "SC045"
+        },
+        {
+          "id": "CR059",
+          "path": [
+            "Material"
+          ],
+          "name": "Ferrofluid",
+          "visualIdentity": "Responsive spiking/flowing bounded material masses.",
+          "applicationAndBoundary": "No arbitrary particles.",
+          "sharedConcept": "SC694"
+        },
+        {
+          "id": "CR060",
+          "path": [
+            "Material"
+          ],
+          "name": "Glass",
+          "visualIdentity": "Transparent/translucent rigid anatomy and interior structure.",
+          "applicationAndBoundary": "No whole-body generic gloss.",
+          "sharedConcept": "SC046"
+        },
+        {
+          "id": "CR061",
+          "path": [
+            "Material"
+          ],
+          "name": "Bone",
+          "visualIdentity": "Distinct organic structural mass and texture.",
+          "applicationAndBoundary": "No mandatory skeletal monster.",
+          "sharedConcept": "SC060"
+        },
+        {
+          "id": "CR062",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Storm",
+          "visualIdentity": "Bounded material/flow organization defining creature body.",
+          "applicationAndBoundary": "No background weather substitution.",
+          "sharedConcept": "SC105"
+        },
+        {
+          "id": "CR063",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Fire",
+          "visualIdentity": "Coherent intrinsically luminous/flowing body structure.",
+          "applicationAndBoundary": "No surrounding flames alone.",
+          "sharedConcept": "SC100"
+        },
+        {
+          "id": "CR064",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Lightning",
+          "visualIdentity": "Directional branching body-owned geometry.",
+          "applicationAndBoundary": "No background effects.",
+          "sharedConcept": "SC104"
+        },
+        {
+          "id": "CR065",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Avalanche",
+          "visualIdentity": "Large moving granular/layered mass relationship.",
+          "applicationAndBoundary": "No scene-only snow.",
+          "sharedConcept": "SC638"
+        },
+        {
+          "id": "CR066",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Whirlpool",
+          "visualIdentity": "Connected rotational body topology and inner negative space.",
+          "applicationAndBoundary": "No background water vortex.",
+          "sharedConcept": "SC515"
+        },
+        {
+          "id": "CR067",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Aurora",
+          "visualIdentity": "Layered curtain-like bounded material forms.",
+          "applicationAndBoundary": "No sky backdrop.",
+          "sharedConcept": "SC132"
+        },
+        {
+          "id": "CR068",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Void",
+          "visualIdentity": "Actual absence and cavity topology author body.",
+          "applicationAndBoundary": "Not black paint.",
+          "sharedConcept": "SC116"
+        },
+        {
+          "id": "CR069",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Abyss",
+          "visualIdentity": "Distinct deep layered spatial discontinuity.",
+          "applicationAndBoundary": "Elevated visual distinction from Void.",
+          "sharedConcept": "SC664"
+        },
+        {
+          "id": "CR070",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Möbius Strip",
+          "visualIdentity": "Continuous twisted body surface organization.",
+          "applicationAndBoundary": "No floating decorative ring.",
+          "sharedConcept": "SC735"
+        },
+        {
+          "id": "CR071",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Labyrinth",
+          "visualIdentity": "Partitioned passages and connected structural voids.",
+          "applicationAndBoundary": "No maze print.",
+          "sharedConcept": "SC736"
+        },
+        {
+          "id": "CR072",
+          "path": [
+            "Constructed"
+          ],
+          "name": "Doll",
+          "visualIdentity": "Articulated coherent constructed body and differentiated surface.",
+          "applicationAndBoundary": "Not merely human mannequin.",
+          "sharedConcept": "SC133"
+        },
+        {
+          "id": "CR073",
+          "path": [
+            "Constructed"
+          ],
+          "name": "Clockwork",
+          "visualIdentity": "Connected repeating articulated visual systems.",
+          "applicationAndBoundary": "Not gear decoration.",
+          "sharedConcept": "SC266"
+        },
+        {
+          "id": "CR074",
+          "path": [
+            "Constructed"
+          ],
+          "name": "Machine",
+          "visualIdentity": "Distinct integrated constructed material/structure systems.",
+          "applicationAndBoundary": "No generic robot template.",
+          "sharedConcept": "SC134"
+        },
+        {
+          "id": "CR075",
+          "path": [
+            "Constructed"
+          ],
+          "name": "Puppet",
+          "visualIdentity": "Suspended or jointed body relationships with coherent visual construction.",
+          "applicationAndBoundary": "No external controller scene.",
+          "sharedConcept": "SC139"
+        },
+        {
+          "id": "CR076",
+          "path": [
+            "Constructed"
+          ],
+          "name": "Origami",
+          "visualIdentity": "Connected folding planes shaping body organization.",
+          "applicationAndBoundary": "Not printed paper texture.",
+          "sharedConcept": "SC269"
+        },
+        {
+          "id": "CR077",
+          "path": [
+            "Constructed"
+          ],
+          "name": "Orrery",
+          "visualIdentity": "Central and orbiting connected body components.",
+          "applicationAndBoundary": "No detached scenery.",
+          "sharedConcept": "SC737"
+        }
+      ]
+    },
+    {
+      "code": "TC",
+      "name": "Transformation concepts",
+      "mode": "Transformation",
+      "selection": "X first; branch resolves one descendant per slot per candidate; explicit leaves bind; combinations multiply; scores do not select leaves",
+      "records": [
+        {
+          "id": "TC001",
+          "path": [
+            "Organism"
+          ],
+          "name": "Dragon",
+          "visualIdentity": "Existing character identity reshaped through draconic structure and motifs.",
+          "applicationAndBoundary": "Same individual; no automatic strength.",
+          "sharedConcept": "SC001"
+        },
+        {
+          "id": "TC002",
+          "path": [
+            "Organism"
+          ],
+          "name": "Mantis",
+          "visualIdentity": "Angular organized articulation participates in alternate form.",
+          "applicationAndBoundary": "Not just accessory.",
+          "sharedConcept": "SC018"
+        },
+        {
+          "id": "TC003",
+          "path": [
+            "Organism"
+          ],
+          "name": "Jellyfish",
+          "visualIdentity": "Suspended membrane and rooted trailing structures author alternate form.",
+          "applicationAndBoundary": "No generic aura.",
+          "sharedConcept": "SC718"
+        },
+        {
+          "id": "TC004",
+          "path": [
+            "Organism"
+          ],
+          "name": "Phoenix",
+          "visualIdentity": "Distinct layered avian and material transformation organization.",
+          "applicationAndBoundary": "No automatic resurrection lore.",
+          "sharedConcept": "SC014"
+        },
+        {
+          "id": "TC005",
+          "path": [
+            "Organism"
+          ],
+          "name": "Seraphim",
+          "visualIdentity": "Layered wing-like structural identity and hierarchy.",
+          "applicationAndBoundary": "No mandatory moral/power change.",
+          "sharedConcept": "SC302"
+        },
+        {
+          "id": "TC006",
+          "path": [
+            "Material"
+          ],
+          "name": "Crystal",
+          "visualIdentity": "Distinct faceted growth reorganizes source visual systems.",
+          "applicationAndBoundary": "Preserve recognition anchors.",
+          "sharedConcept": "SC050"
+        },
+        {
+          "id": "TC007",
+          "path": [
+            "Material"
+          ],
+          "name": "Porcelain",
+          "visualIdentity": "Fired shell/lamina architecture and material transitions.",
+          "applicationAndBoundary": "Not stock ceramic outfit.",
+          "sharedConcept": "SC047"
+        },
+        {
+          "id": "TC008",
+          "path": [
+            "Material"
+          ],
+          "name": "Mercury",
+          "visualIdentity": "Liquid metallic alternate material organization.",
+          "applicationAndBoundary": "No preset form intensity.",
+          "sharedConcept": "SC045"
+        },
+        {
+          "id": "TC009",
+          "path": [
+            "Material"
+          ],
+          "name": "Obsidian",
+          "visualIdentity": "Dark glassy fracture and controlled visual mass.",
+          "applicationAndBoundary": "No automatic Alter palette.",
+          "sharedConcept": "SC049"
+        },
+        {
+          "id": "TC010",
+          "path": [
+            "Material"
+          ],
+          "name": "Glass",
+          "visualIdentity": "Transparent or layered optical body construction.",
+          "applicationAndBoundary": "No generic glass costume.",
+          "sharedConcept": "SC046"
+        },
+        {
+          "id": "TC011",
+          "path": [
+            "Artificial"
+          ],
+          "name": "Android",
+          "visualIdentity": "Constructed alternate embodiment with coherent artificial systems.",
+          "applicationAndBoundary": "No narrative replacement of individual.",
+          "sharedConcept": "SC263"
+        },
+        {
+          "id": "TC012",
+          "path": [
+            "Artificial"
+          ],
+          "name": "Cyborg",
+          "visualIdentity": "Integrated source/anatomical and constructed alternate embodiment.",
+          "applicationAndBoundary": "Transformation vs Mutation determined by objective.",
+          "sharedConcept": "SC264"
+        },
+        {
+          "id": "TC013",
+          "path": [
+            "Artificial"
+          ],
+          "name": "Clockwork",
+          "visualIdentity": "Connected articulated visual systems reorganizing existing motifs.",
+          "applicationAndBoundary": "Not gear ornaments.",
+          "sharedConcept": "SC266"
+        },
+        {
+          "id": "TC014",
+          "path": [
+            "Artificial"
+          ],
+          "name": "Puppet",
+          "visualIdentity": "Coherent linked/jointed alternate identity.",
+          "applicationAndBoundary": "No invented control lore.",
+          "sharedConcept": "SC139"
+        },
+        {
+          "id": "TC015",
+          "path": [
+            "Artificial"
+          ],
+          "name": "Mecha",
+          "visualIdentity": "Large structured mechanized form retaining recognizable individual.",
+          "applicationAndBoundary": "Not a generic armor swap.",
+          "sharedConcept": "SC270"
+        },
+        {
+          "id": "TC016",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Fire",
+          "visualIdentity": "Bounded characteristic fire-like material forms participate in alternate design.",
+          "applicationAndBoundary": "No mandatory positive Power.",
+          "sharedConcept": "SC100"
+        },
+        {
+          "id": "TC017",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Lightning",
+          "visualIdentity": "Branching directional construction and visual energy.",
+          "applicationAndBoundary": "No background-only VFX.",
+          "sharedConcept": "SC104"
+        },
+        {
+          "id": "TC018",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Gravity",
+          "visualIdentity": "Weight/float and spatial relationships structure alternate embodiment.",
+          "applicationAndBoundary": "No gameplay claim.",
+          "sharedConcept": "SC115"
+        },
+        {
+          "id": "TC019",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Storm",
+          "visualIdentity": "Bounded coherent weather-derived structural motifs.",
+          "applicationAndBoundary": "No scene substitution.",
+          "sharedConcept": "SC105"
+        },
+        {
+          "id": "TC020",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Aurora",
+          "visualIdentity": "Layered curtain-like optical organization.",
+          "applicationAndBoundary": "No sky background.",
+          "sharedConcept": "SC132"
+        },
+        {
+          "id": "TC021",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Void",
+          "visualIdentity": "Missing volume and coherent discontinuity reshape form.",
+          "applicationAndBoundary": "No automatic Entropy.",
+          "sharedConcept": "SC116"
+        },
+        {
+          "id": "TC022",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Singularity",
+          "visualIdentity": "Compact focal spatial convergence with connected visual architecture.",
+          "applicationAndBoundary": "Not literal physics simulation."
+        },
+        {
+          "id": "TC023",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Labyrinth",
+          "visualIdentity": "Partitioned paths and nested spaces restructure source identity.",
+          "applicationAndBoundary": "No decorative maze.",
+          "sharedConcept": "SC736"
+        },
+        {
+          "id": "TC024",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Möbius Strip",
+          "visualIdentity": "Continuous surface twist determines alternate form geometry.",
+          "applicationAndBoundary": "No isolated ring.",
+          "sharedConcept": "SC735"
+        },
+        {
+          "id": "TC025",
+          "path": [
+            "Cosmic"
+          ],
+          "name": "Eclipse",
+          "visualIdentity": "Occlusion/rim relationships integrated into character structure.",
+          "applicationAndBoundary": "No external event.",
+          "sharedConcept": "SC127"
+        },
+        {
+          "id": "TC026",
+          "path": [
+            "Cosmic"
+          ],
+          "name": "Black Hole",
+          "visualIdentity": "Bounded central negative space and surrounding organized material.",
+          "applicationAndBoundary": "No invented power scale.",
+          "sharedConcept": "SC130"
+        },
+        {
+          "id": "TC027",
+          "path": [
+            "Cosmic"
+          ],
+          "name": "Nebula",
+          "visualIdentity": "Layered diffuse optical material constrained to form.",
+          "applicationAndBoundary": "Not background galaxy.",
+          "sharedConcept": "SC129"
+        },
+        {
+          "id": "TC028",
+          "path": [
+            "Cosmic"
+          ],
+          "name": "Sun",
+          "visualIdentity": "Distinct radial luminous source visual identity.",
+          "applicationAndBoundary": "No automatic amplification.",
+          "sharedConcept": "SC126"
+        },
+        {
+          "id": "TC029",
+          "path": [
+            "Supernatural"
+          ],
+          "name": "Phantom",
+          "visualIdentity": "Spectral material and identity transitions.",
+          "applicationAndBoundary": "No lore of death.",
+          "sharedConcept": "SC015"
+        },
+        {
+          "id": "TC030",
+          "path": [
+            "Supernatural"
+          ],
+          "name": "Elemental",
+          "visualIdentity": "Character-specific elemental material embodiment.",
+          "applicationAndBoundary": "No compulsory element choice.",
+          "sharedConcept": "SC626"
+        },
+        {
+          "id": "TC031",
+          "path": [
+            "Supernatural"
+          ],
+          "name": "Golem",
+          "visualIdentity": "Constructed animated substrate transformation.",
+          "applicationAndBoundary": "Not generic block body.",
+          "sharedConcept": "SC310"
+        },
+        {
+          "id": "TC032",
+          "path": [
+            "Supernatural"
+          ],
+          "name": "Eldritch",
+          "visualIdentity": "Coherent nonconventional alternate morphology.",
+          "applicationAndBoundary": "No random noise.",
+          "sharedConcept": "SC573"
+        }
+      ]
+    },
+    {
+      "code": "MV",
+      "name": "Mutation vectors",
+      "mode": "Mutation",
+      "selection": "X first; branch resolves one descendant per slot per candidate; explicit leaves bind; combinations multiply; scores do not select leaves",
+      "records": [
+        {
+          "id": "MV001",
+          "path": [
+            "Anatomical"
+          ],
+          "name": "Ossification",
+          "visualIdentity": "Development of defined hard bone-like structures and continuous attachment.",
+          "applicationAndBoundary": "Pressure, retention, order and symbiosis separate."
+        },
+        {
+          "id": "MV002",
+          "path": [
+            "Anatomical"
+          ],
+          "name": "Cartilaginous development",
+          "visualIdentity": "Flexible supporting tissue forms with distinct transition and elastic silhouette.",
+          "applicationAndBoundary": "No default body region."
+        },
+        {
+          "id": "MV003",
+          "path": [
+            "Anatomical"
+          ],
+          "name": "Exoskeletal development",
+          "visualIdentity": "Intrinsic enclosing external structural layers with coherent joints.",
+          "applicationAndBoundary": "Not a garment or mandatory armor."
+        },
+        {
+          "id": "MV004",
+          "path": [
+            "Anatomical"
+          ],
+          "name": "Muscular reorganization",
+          "visualIdentity": "Integrated muscle/mass distribution and changed supporting anatomy.",
+          "applicationAndBoundary": "No predetermined body type or retention."
+        },
+        {
+          "id": "MV005",
+          "path": [
+            "Anatomical"
+          ],
+          "name": "Membranous development",
+          "visualIdentity": "Thin flexible tissue planes with meaningful roots and boundaries.",
+          "applicationAndBoundary": "No required wings or appendages."
+        },
+        {
+          "id": "MV006",
+          "path": [
+            "Anatomical"
+          ],
+          "name": "Regenerative duplication",
+          "visualIdentity": "Development of related repeated structures with coherent origin and connection.",
+          "applicationAndBoundary": "No compulsory entropy or number."
+        },
+        {
+          "id": "MV007",
+          "path": [
+            "Organism-derived"
+          ],
+          "name": "Insectoid development",
+          "visualIdentity": "Distinct insect-inspired organization informing existing anatomy.",
+          "applicationAndBoundary": "Specific organism as scoped concept; no species catalogue."
+        },
+        {
+          "id": "MV008",
+          "path": [
+            "Organism-derived"
+          ],
+          "name": "Arachnid development",
+          "visualIdentity": "Arachnid-rooted articulation and differentiated appendage topology.",
+          "applicationAndBoundary": "No forced limb count without explicit source."
+        },
+        {
+          "id": "MV009",
+          "path": [
+            "Organism-derived"
+          ],
+          "name": "Cephalopod development",
+          "visualIdentity": "Flexible rooted appendage and soft central tissue organization.",
+          "applicationAndBoundary": "Not automatic entire creature replacement."
+        },
+        {
+          "id": "MV010",
+          "path": [
+            "Organism-derived"
+          ],
+          "name": "Crustacean development",
+          "visualIdentity": "Protective segmented tissue and jointed material architecture.",
+          "applicationAndBoundary": "No preset intensity."
+        },
+        {
+          "id": "MV011",
+          "path": [
+            "Organism-derived"
+          ],
+          "name": "Aquatic development",
+          "visualIdentity": "Fluid-environment-informed morphology and material transitions.",
+          "applicationAndBoundary": "No background environment."
+        },
+        {
+          "id": "MV012",
+          "path": [
+            "Organism-derived"
+          ],
+          "name": "Avian development",
+          "visualIdentity": "Feather/wing/avian structural systems alter existing anatomy.",
+          "applicationAndBoundary": "No mandatory wings."
+        },
+        {
+          "id": "MV013",
+          "path": [
+            "Organism-derived"
+          ],
+          "name": "Reptilian development",
+          "visualIdentity": "Distinct scale/axial support and surface system alterations.",
+          "applicationAndBoundary": "Not generic green skin."
+        },
+        {
+          "id": "MV014",
+          "path": [
+            "Organism-derived"
+          ],
+          "name": "Mammalian development",
+          "visualIdentity": "Distinct mammal-derived proportion/surface and skeletal changes.",
+          "applicationAndBoundary": "Specific concept can narrow."
+        },
+        {
+          "id": "MV015",
+          "path": [
+            "Organism-derived"
+          ],
+          "name": "Draconic development",
+          "visualIdentity": "Draconic morphology/material vocabulary alters existing source.",
+          "applicationAndBoundary": "Not automatic alternate form."
+        },
+        {
+          "id": "MV016",
+          "path": [
+            "Botanical and fungal"
+          ],
+          "name": "Root development",
+          "visualIdentity": "Connected rooted structures and directional support/growth.",
+          "applicationAndBoundary": "No compulsory separate organism."
+        },
+        {
+          "id": "MV017",
+          "path": [
+            "Botanical and fungal"
+          ],
+          "name": "Floral development",
+          "visualIdentity": "Distinct petal/enclosure/branch growth reorganizes existing tissue.",
+          "applicationAndBoundary": "No forced decorative flower."
+        },
+        {
+          "id": "MV018",
+          "path": [
+            "Botanical and fungal"
+          ],
+          "name": "Mycelial development",
+          "visualIdentity": "Interconnected filament networks, differentiated growth regions and structural linkage.",
+          "applicationAndBoundary": "Owner-approved; no prescribed pressure, entropy, retention or symbiosis. Reciprocal crystal network construction possible.",
+          "sharedConcept": "SC596"
+        },
+        {
+          "id": "MV019",
+          "path": [
+            "Botanical and fungal"
+          ],
+          "name": "Bark development",
+          "visualIdentity": "Layered rigid/soft plant-derived surface and growth boundaries.",
+          "applicationAndBoundary": "Not tree costume."
+        },
+        {
+          "id": "MV020",
+          "path": [
+            "Botanical and fungal"
+          ],
+          "name": "Thalloid development",
+          "visualIdentity": "Connected composite lobed/crust/laminar growth with substrate transitions.",
+          "applicationAndBoundary": "Distinct from mycelial filaments."
+        },
+        {
+          "id": "MV021",
+          "path": [
+            "Material"
+          ],
+          "name": "Crystalline development",
+          "visualIdentity": "Ordered faceted growth authors altered tissue and structural joins.",
+          "applicationAndBoundary": "No score preset.",
+          "sharedConcept": "SC050"
+        },
+        {
+          "id": "MV022",
+          "path": [
+            "Material"
+          ],
+          "name": "Mineralized development",
+          "visualIdentity": "Dense mineral deposition and integrated material transitions.",
+          "applicationAndBoundary": "Different from faceted crystal growth."
+        },
+        {
+          "id": "MV023",
+          "path": [
+            "Material"
+          ],
+          "name": "Metallic tissue",
+          "visualIdentity": "Coherent metallic altered tissue with actual joints/boundaries.",
+          "applicationAndBoundary": "Not cyborg form by definition.",
+          "sharedConcept": "SC713"
+        },
+        {
+          "id": "MV024",
+          "path": [
+            "Material"
+          ],
+          "name": "Ceramic tissue",
+          "visualIdentity": "Fired-like rigid/laminar altered tissue organization.",
+          "applicationAndBoundary": "No forced brittle defects.",
+          "sharedConcept": "SC047"
+        },
+        {
+          "id": "MV025",
+          "path": [
+            "Material"
+          ],
+          "name": "Liquid tissue",
+          "visualIdentity": "Cohesive liquid-like altered body matter and continuity.",
+          "applicationAndBoundary": "Not detached effect."
+        },
+        {
+          "id": "MV026",
+          "path": [
+            "Material"
+          ],
+          "name": "Gelatinous tissue",
+          "visualIdentity": "Soft bounded deformable substrate with mass and material behavior.",
+          "applicationAndBoundary": "Distinct from free liquid."
+        },
+        {
+          "id": "MV027",
+          "path": [
+            "Artificial"
+          ],
+          "name": "Synthetic tissue",
+          "visualIdentity": "Engineered flexible tissue replacement/integration with coherent joins.",
+          "applicationAndBoundary": "No lore or preset Retention."
+        },
+        {
+          "id": "MV028",
+          "path": [
+            "Artificial"
+          ],
+          "name": "Biomechanical tissue",
+          "visualIdentity": "Interdependent mechanical/organic structural changes.",
+          "applicationAndBoundary": "No mandatory complete cyborg form."
+        },
+        {
+          "id": "MV029",
+          "path": [
+            "Artificial"
+          ],
+          "name": "Artificial filamentary structures",
+          "visualIdentity": "Engineered linked fine structures guiding growth and material boundaries.",
+          "applicationAndBoundary": "Distinct from mycelium."
+        },
+        {
+          "id": "MV030",
+          "path": [
+            "Artificial"
+          ],
+          "name": "Digital materialisation",
+          "visualIdentity": "Bounded visible constructed/discontinuous matter organization.",
+          "applicationAndBoundary": "No digital background effects."
+        },
+        {
+          "id": "MV031",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Luminous tissue",
+          "visualIdentity": "Intrinsic light-emitting or transmitting tissue changes.",
+          "applicationAndBoundary": "No background glow."
+        },
+        {
+          "id": "MV032",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Electrical tissue",
+          "visualIdentity": "Branching bounded electrical-like material organization altering tissue.",
+          "applicationAndBoundary": "No power mechanics."
+        },
+        {
+          "id": "MV033",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Thermal tissue",
+          "visualIdentity": "Material-state gradients and coherent heat-like structural changes.",
+          "applicationAndBoundary": "Not arbitrary glow."
+        },
+        {
+          "id": "MV034",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Smoke-like tissue",
+          "visualIdentity": "Bounded diffuse/cohesive matter transitions integrated into body.",
+          "applicationAndBoundary": "Not detached smoke."
+        },
+        {
+          "id": "MV035",
+          "path": [
+            "Phenomenal"
+          ],
+          "name": "Spectral tissue",
+          "visualIdentity": "Distinct translucent/discontinuous altered matter with meaningful structure.",
+          "applicationAndBoundary": "No invented death lore."
+        },
+        {
+          "id": "MV036",
+          "path": [
+            "Supernatural"
+          ],
+          "name": "Void-derived development",
+          "visualIdentity": "Missing-volume topology integrated into source structure.",
+          "applicationAndBoundary": "No predetermined identity loss.",
+          "sharedConcept": "SC116"
+        },
+        {
+          "id": "MV037",
+          "path": [
+            "Supernatural"
+          ],
+          "name": "Demonic development",
+          "visualIdentity": "Distinct visually sourced supernatural tissue/shape vocabulary.",
+          "applicationAndBoundary": "No morality or pressure default."
+        },
+        {
+          "id": "MV038",
+          "path": [
+            "Supernatural"
+          ],
+          "name": "Angelic development",
+          "visualIdentity": "Distinct visually sourced celestial morphology/material alterations.",
+          "applicationAndBoundary": "No moral alignment or mandatory wings."
+        },
+        {
+          "id": "MV039",
+          "path": [
+            "Supernatural"
+          ],
+          "name": "Spatially anomalous development",
+          "visualIdentity": "Nonconventional spatial continuity, cavities or connected topology.",
+          "applicationAndBoundary": "No automatic high Entropy."
+        }
+      ]
+    },
+    {
+      "code": "WS",
+      "name": "AU world systems",
+      "mode": "AU",
+      "selection": "X first; branch resolves one descendant per slot per candidate; explicit leaves bind; combinations multiply; scores do not select leaves",
+      "records": [
+        {
+          "id": "WS001",
+          "path": [
+            "Environment"
+          ],
+          "name": "Permanent winter",
+          "visualIdentity": "Layered insulation, cold-conditioned materials and coherent environmental response.",
+          "applicationAndBoundary": "Visual consequences, not invented history."
+        },
+        {
+          "id": "WS002",
+          "path": [
+            "Environment"
+          ],
+          "name": "Archipelago",
+          "visualIdentity": "Water-crossing and coastal material/structure grammar.",
+          "applicationAndBoundary": "No required scene in Original."
+        },
+        {
+          "id": "WS003",
+          "path": [
+            "Environment"
+          ],
+          "name": "Volcanic terrain",
+          "visualIdentity": "Heat/mineral-conditioned forms and material transitions.",
+          "applicationAndBoundary": "No compulsory lava effects."
+        },
+        {
+          "id": "WS004",
+          "path": [
+            "Environment"
+          ],
+          "name": "Subterranean habitat",
+          "visualIdentity": "Enclosed-space/light-conditioned design language.",
+          "applicationAndBoundary": "Not generic darkness."
+        },
+        {
+          "id": "WS005",
+          "path": [
+            "Environment"
+          ],
+          "name": "Altered gravity",
+          "visualIdentity": "Support, silhouette and suspended-material relationships appropriate to world.",
+          "applicationAndBoundary": "No physical simulation or power score."
+        },
+        {
+          "id": "WS006",
+          "path": [
+            "Technology"
+          ],
+          "name": "Mechanical",
+          "visualIdentity": "Visible mechanical organization and coherent engineered structures.",
+          "applicationAndBoundary": "Not decorative gears."
+        },
+        {
+          "id": "WS007",
+          "path": [
+            "Technology"
+          ],
+          "name": "Electrical",
+          "visualIdentity": "Electrical-era interfaces and material organization.",
+          "applicationAndBoundary": "No background electricity."
+        },
+        {
+          "id": "WS008",
+          "path": [
+            "Technology"
+          ],
+          "name": "Cybernetic",
+          "visualIdentity": "Integrated electronic/organic interfaces and synthetic materials.",
+          "applicationAndBoundary": "No stock black-neon palette."
+        },
+        {
+          "id": "WS009",
+          "path": [
+            "Technology"
+          ],
+          "name": "Biological",
+          "visualIdentity": "Engineered organic structures and living material systems.",
+          "applicationAndBoundary": "Not automatic Mutation."
+        },
+        {
+          "id": "WS010",
+          "path": [
+            "Technology"
+          ],
+          "name": "Nanotechnological",
+          "visualIdentity": "Coherent fine-scale assembly visual language and material transitions.",
+          "applicationAndBoundary": "Not arbitrary particles."
+        },
+        {
+          "id": "WS011",
+          "path": [
+            "Supernatural"
+          ],
+          "name": "Elemental magic",
+          "visualIdentity": "Bounded visual material systems associated with supplied elements.",
+          "applicationAndBoundary": "No invented spell mechanics."
+        },
+        {
+          "id": "WS012",
+          "path": [
+            "Supernatural"
+          ],
+          "name": "Ritual magic",
+          "visualIdentity": "Coherent patterned symbolic construction when relevant to visuals.",
+          "applicationAndBoundary": "No lore writing."
+        },
+        {
+          "id": "WS013",
+          "path": [
+            "Supernatural"
+          ],
+          "name": "Spirit interaction",
+          "visualIdentity": "Visual relationships between physical and spectral structures.",
+          "applicationAndBoundary": "No invented character backstory."
+        },
+        {
+          "id": "WS014",
+          "path": [
+            "Supernatural"
+          ],
+          "name": "Divine power",
+          "visualIdentity": "Distinct transcendent material/structural visual system.",
+          "applicationAndBoundary": "No required gold/holy palette."
+        },
+        {
+          "id": "WS015",
+          "path": [
+            "Supernatural"
+          ],
+          "name": "Material transmutation",
+          "visualIdentity": "Coherent visible material-state changes in design.",
+          "applicationAndBoundary": "No gameplay mechanics."
+        },
+        {
+          "id": "WS016",
+          "path": [
+            "Social visual systems"
+          ],
+          "name": "Imperial",
+          "visualIdentity": "Formal visual hierarchy and material organization.",
+          "applicationAndBoundary": "No political lore."
+        },
+        {
+          "id": "WS017",
+          "path": [
+            "Social visual systems"
+          ],
+          "name": "Feudal",
+          "visualIdentity": "Visual traditions and material availability appropriate to supplied system.",
+          "applicationAndBoundary": "Avoid generic medieval costume."
+        },
+        {
+          "id": "WS018",
+          "path": [
+            "Social visual systems"
+          ],
+          "name": "Nomadic",
+          "visualIdentity": "Portable adaptive construction and practical visual materials.",
+          "applicationAndBoundary": "No stereotype."
+        },
+        {
+          "id": "WS019",
+          "path": [
+            "Social visual systems"
+          ],
+          "name": "Mercantile",
+          "visualIdentity": "Coherent exchange-oriented material and crafted visual traditions.",
+          "applicationAndBoundary": "No economic simulation."
+        },
+        {
+          "id": "WS020",
+          "path": [
+            "Social visual systems"
+          ],
+          "name": "Communal",
+          "visualIdentity": "Shared practical visual construction grammar with individual variation.",
+          "applicationAndBoundary": "No uniform generic bodies."
+        },
+        {
+          "id": "WS021",
+          "path": [
+            "Social visual systems"
+          ],
+          "name": "Theocratic",
+          "visualIdentity": "Coherent ritual/institutional visual grammar.",
+          "applicationAndBoundary": "No inferred religious belief."
+        },
+        {
+          "id": "WS022",
+          "path": [
+            "Infrastructure"
+          ],
+          "name": "Floating settlements",
+          "visualIdentity": "Suspended support and lightweight material architecture.",
+          "applicationAndBoundary": "Visual design implications only."
+        },
+        {
+          "id": "WS023",
+          "path": [
+            "Infrastructure"
+          ],
+          "name": "Underground settlements",
+          "visualIdentity": "Enclosed infrastructure, structural/light-aware visual logic.",
+          "applicationAndBoundary": "No scene generation in Original."
+        },
+        {
+          "id": "WS024",
+          "path": [
+            "Infrastructure"
+          ],
+          "name": "Orbital habitats",
+          "visualIdentity": "Modular environment-supporting material grammar.",
+          "applicationAndBoundary": "No mandatory spacesuit."
+        },
+        {
+          "id": "WS025",
+          "path": [
+            "Infrastructure"
+          ],
+          "name": "Mobile settlements",
+          "visualIdentity": "Portable modular support and adaptive construction.",
+          "applicationAndBoundary": "No narrative route."
+        },
+        {
+          "id": "WS026",
+          "path": [
+            "Material economy"
+          ],
+          "name": "Metal-centered",
+          "visualIdentity": "Dominant available metal material and crafted structure grammar.",
+          "applicationAndBoundary": "Material score independent."
+        },
+        {
+          "id": "WS027",
+          "path": [
+            "Material economy"
+          ],
+          "name": "Botanical",
+          "visualIdentity": "Coherent plant-derived materials and construction.",
+          "applicationAndBoundary": "Not default green."
+        },
+        {
+          "id": "WS028",
+          "path": [
+            "Material economy"
+          ],
+          "name": "Crystalline",
+          "visualIdentity": "Growth/faceted materials structurally integrated into world.",
+          "applicationAndBoundary": "No compulsory crystal ornament."
+        },
+        {
+          "id": "WS029",
+          "path": [
+            "Material economy"
+          ],
+          "name": "Organic",
+          "visualIdentity": "Living/derived organic materials and transitions.",
+          "applicationAndBoundary": "No automatic Symbiosis."
+        },
+        {
+          "id": "WS030",
+          "path": [
+            "Material economy"
+          ],
+          "name": "Scavenged",
+          "visualIdentity": "Reused materials, meaningful repairs and varied joins.",
+          "applicationAndBoundary": "Not generic dirt."
+        },
+        {
+          "id": "WS031",
+          "path": [
+            "Material economy"
+          ],
+          "name": "Energy-based",
+          "visualIdentity": "Bounded fictional energy material/interface grammar.",
+          "applicationAndBoundary": "No mandatory VFX."
+        }
+      ]
+    },
+    {
+      "code": "AR",
+      "name": "Optional AU roles",
+      "mode": "AU",
+      "selection": "X first; branch resolves one descendant per slot per candidate; explicit leaves bind; combinations multiply; scores do not select leaves",
+      "records": [
+        {
+          "id": "AR001",
+          "path": [
+            "Authority"
+          ],
+          "name": "Sovereign",
+          "visualIdentity": "Visual identity expressed through coherent formal hierarchy and source-specific world materials.",
+          "applicationAndBoundary": "No invented rank or biography."
+        },
+        {
+          "id": "AR002",
+          "path": [
+            "Authority"
+          ],
+          "name": "Noble",
+          "visualIdentity": "Distinct refined construction and material access relevant to world.",
+          "applicationAndBoundary": "No universal royal costume."
+        },
+        {
+          "id": "AR003",
+          "path": [
+            "Authority"
+          ],
+          "name": "Diplomat",
+          "visualIdentity": "World-specific formal presentation and practical visual identity.",
+          "applicationAndBoundary": "No narrative role writing."
+        },
+        {
+          "id": "AR004",
+          "path": [
+            "Authority"
+          ],
+          "name": "Administrator",
+          "visualIdentity": "Coherent institutional garment/interface grammar.",
+          "applicationAndBoundary": "Visual direction only."
+        },
+        {
+          "id": "AR005",
+          "path": [
+            "Martial"
+          ],
+          "name": "Soldier",
+          "visualIdentity": "World-specific purposeful garment/equipment appearance.",
+          "applicationAndBoundary": "No tactics or real weapon construction."
+        },
+        {
+          "id": "AR006",
+          "path": [
+            "Martial"
+          ],
+          "name": "Guardian",
+          "visualIdentity": "Protective visual identity interpreted through world system.",
+          "applicationAndBoundary": "No combat mechanics."
+        },
+        {
+          "id": "AR007",
+          "path": [
+            "Martial"
+          ],
+          "name": "Hunter",
+          "visualIdentity": "Environment-conditioned visual equipment and silhouette.",
+          "applicationAndBoundary": "No operational guidance."
+        },
+        {
+          "id": "AR008",
+          "path": [
+            "Martial"
+          ],
+          "name": "Gladiator",
+          "visualIdentity": "Distinct ceremonial/competitive visual construction in supplied world.",
+          "applicationAndBoundary": "No invented backstory."
+        },
+        {
+          "id": "AR009",
+          "path": [
+            "Ritual"
+          ],
+          "name": "Priestess",
+          "visualIdentity": "World-specific formal ritual visual construction.",
+          "applicationAndBoundary": "No inferred belief."
+        },
+        {
+          "id": "AR010",
+          "path": [
+            "Ritual"
+          ],
+          "name": "Oracle",
+          "visualIdentity": "Distinct supplied symbolic/material visual system.",
+          "applicationAndBoundary": "No lore invention."
+        },
+        {
+          "id": "AR011",
+          "path": [
+            "Ritual"
+          ],
+          "name": "Ritual practitioner",
+          "visualIdentity": "Purposeful ceremonial visual components coherent with world.",
+          "applicationAndBoundary": "Not same generic robe."
+        },
+        {
+          "id": "AR012",
+          "path": [
+            "Intellectual"
+          ],
+          "name": "Scholar",
+          "visualIdentity": "World-specific intellectual visual construction and material/interface grammar.",
+          "applicationAndBoundary": "No compulsory books."
+        },
+        {
+          "id": "AR013",
+          "path": [
+            "Intellectual"
+          ],
+          "name": "Astronomer",
+          "visualIdentity": "Visual identity grounded in relevant world observational systems.",
+          "applicationAndBoundary": "No story or cosmic motif spam."
+        },
+        {
+          "id": "AR014",
+          "path": [
+            "Intellectual"
+          ],
+          "name": "Alchemist",
+          "visualIdentity": "World-specific material transformation visual grammar.",
+          "applicationAndBoundary": "No chemistry instructions."
+        },
+        {
+          "id": "AR015",
+          "path": [
+            "Intellectual"
+          ],
+          "name": "Archivist",
+          "visualIdentity": "Coherent institutional/storage-associated visual language.",
+          "applicationAndBoundary": "No occupation stereotype."
+        },
+        {
+          "id": "AR016",
+          "path": [
+            "Technical"
+          ],
+          "name": "Engineer",
+          "visualIdentity": "World-specific technical visual interfaces and material choices.",
+          "applicationAndBoundary": "No actual engineering task."
+        },
+        {
+          "id": "AR017",
+          "path": [
+            "Technical"
+          ],
+          "name": "Mechanic",
+          "visualIdentity": "Practical visual materials and distinctive layered construction.",
+          "applicationAndBoundary": "No default dirty overalls."
+        },
+        {
+          "id": "AR018",
+          "path": [
+            "Technical"
+          ],
+          "name": "Artisan",
+          "visualIdentity": "Craft-specific visual grammar and finishing.",
+          "applicationAndBoundary": "No invented biography."
+        },
+        {
+          "id": "AR019",
+          "path": [
+            "Technical"
+          ],
+          "name": "Architect",
+          "visualIdentity": "World-specific structural visual identity and coherent materials.",
+          "applicationAndBoundary": "No role as lore."
+        },
+        {
+          "id": "AR020",
+          "path": [
+            "Economic"
+          ],
+          "name": "Merchant",
+          "visualIdentity": "Distinct world-specific clothing/material display logic.",
+          "applicationAndBoundary": "No economic simulation."
+        },
+        {
+          "id": "AR021",
+          "path": [
+            "Economic"
+          ],
+          "name": "Miner",
+          "visualIdentity": "Environment-conditioned protective visual materials.",
+          "applicationAndBoundary": "No operational mining guidance."
+        },
+        {
+          "id": "AR022",
+          "path": [
+            "Economic"
+          ],
+          "name": "Farmer",
+          "visualIdentity": "World-specific botanical/material and practical garment construction.",
+          "applicationAndBoundary": "No stereotyped rustic costume."
+        },
+        {
+          "id": "AR024",
+          "path": [
+            "Mobile"
+          ],
+          "name": "Navigator",
+          "visualIdentity": "Environment-dependent visual interfaces and mobile construction.",
+          "applicationAndBoundary": "No route planning."
+        },
+        {
+          "id": "AR025",
+          "path": [
+            "Mobile"
+          ],
+          "name": "Explorer",
+          "visualIdentity": "Adaptive world-specific garment and visual materials.",
+          "applicationAndBoundary": "No lore or equipment catalogue."
+        },
+        {
+          "id": "AR026",
+          "path": [
+            "Mobile"
+          ],
+          "name": "Courier",
+          "visualIdentity": "Movement-oriented visual structure within supplied reality.",
+          "applicationAndBoundary": "No automatic role narrative."
+        },
+        {
+          "id": "AR027",
+          "path": [
+            "Mobile"
+          ],
+          "name": "Nomad",
+          "visualIdentity": "Portable layered construction and world-specific material system.",
+          "applicationAndBoundary": "No cultural stereotype."
+        },
+        {
+          "id": "AR028",
+          "path": [
+            "Cultural"
+          ],
+          "name": "Performer",
+          "visualIdentity": "Distinct presentation construction relevant to world.",
+          "applicationAndBoundary": "No forced action pose."
+        },
+        {
+          "id": "AR029",
+          "path": [
+            "Cultural"
+          ],
+          "name": "Musician",
+          "visualIdentity": "World-specific material/visual identity associated with supplied role.",
+          "applicationAndBoundary": "No Sound engine."
+        },
+        {
+          "id": "AR030",
+          "path": [
+            "Cultural"
+          ],
+          "name": "Dancer",
+          "visualIdentity": "Movement-aware garment and silhouette grammar.",
+          "applicationAndBoundary": "No compulsory pose."
+        }
+      ],
+      "variants": [
+        {
+          "id": "AR023",
+          "name": "Craftsperson",
+          "canonicalId": "AR018",
+          "reason": "Overlapping visual role; exact craft direction remains custom."
+        }
+      ]
+    },
+    {
+      "code": "TA",
+      "name": "Theme visual atoms (conditional mechanism)",
+      "mode": "Theme",
+      "selection": "X first; branch resolves one descendant per slot per candidate; explicit leaves bind; combinations multiply; scores do not select leaves",
+      "records": [
+        {
+          "id": "TA001",
+          "path": [
+            "Architecture"
+          ],
+          "name": "Balcony",
+          "visualIdentity": "Raised projecting platform and edge relationship.",
+          "applicationAndBoundary": "Actual composition mechanism."
+        },
+        {
+          "id": "TA002",
+          "path": [
+            "Architecture"
+          ],
+          "name": "Staircase",
+          "visualIdentity": "Connected elevation changes and directional steps.",
+          "applicationAndBoundary": "Not background prop list."
+        },
+        {
+          "id": "TA003",
+          "path": [
+            "Architecture"
+          ],
+          "name": "Cathedral",
+          "visualIdentity": "Hierarchical arched enclosed space and support rhythm.",
+          "applicationAndBoundary": "No lore requirement."
+        },
+        {
+          "id": "TA004",
+          "path": [
+            "Architecture"
+          ],
+          "name": "Pillar",
+          "visualIdentity": "Vertical support and spatial division.",
+          "applicationAndBoundary": "Interacts with other atoms."
+        },
+        {
+          "id": "TA005",
+          "path": [
+            "Architecture"
+          ],
+          "name": "Bridge",
+          "visualIdentity": "Connected separated spaces across gap.",
+          "applicationAndBoundary": "Meaningful spatial relationship."
+        },
+        {
+          "id": "TA006",
+          "path": [
+            "Architecture"
+          ],
+          "name": "Corridor",
+          "visualIdentity": "Directed enclosed movement path and framing.",
+          "applicationAndBoundary": "Not generic backdrop."
+        },
+        {
+          "id": "TA007",
+          "path": [
+            "Architecture"
+          ],
+          "name": "Throne",
+          "visualIdentity": "Dominant seated visual locus and surrounding mass hierarchy.",
+          "applicationAndBoundary": "No narrative rank."
+        },
+        {
+          "id": "TA008",
+          "path": [
+            "Architecture"
+          ],
+          "name": "Tower",
+          "visualIdentity": "Vertical concentrated architectural mass.",
+          "applicationAndBoundary": "Affects camera/space."
+        },
+        {
+          "id": "TA009",
+          "path": [
+            "Architecture"
+          ],
+          "name": "Window",
+          "visualIdentity": "Bounded aperture connecting visual spaces/light.",
+          "applicationAndBoundary": "Not decorative rectangle."
+        },
+        {
+          "id": "TA010",
+          "path": [
+            "Architecture"
+          ],
+          "name": "Arch",
+          "visualIdentity": "Curved spanning opening and supported boundary.",
+          "applicationAndBoundary": "Actual shape mechanism."
+        },
+        {
+          "id": "TA011",
+          "path": [
+            "Environment"
+          ],
+          "name": "Forest",
+          "visualIdentity": "Layered rooted vertical forms and spatial depth.",
+          "applicationAndBoundary": "No forced nature story."
+        },
+        {
+          "id": "TA012",
+          "path": [
+            "Environment"
+          ],
+          "name": "Ocean",
+          "visualIdentity": "Extensive fluid mass, horizon and depth relationships.",
+          "applicationAndBoundary": "Not color palette only."
+        },
+        {
+          "id": "TA013",
+          "path": [
+            "Environment"
+          ],
+          "name": "Cavern",
+          "visualIdentity": "Enclosed irregular volume, apertures and interior depth.",
+          "applicationAndBoundary": "Composition not lore."
+        },
+        {
+          "id": "TA014",
+          "path": [
+            "Environment"
+          ],
+          "name": "Desert",
+          "visualIdentity": "Open granular terrain and long spatial visibility.",
+          "applicationAndBoundary": "No stereotypes."
+        },
+        {
+          "id": "TA015",
+          "path": [
+            "Environment"
+          ],
+          "name": "Glacier",
+          "visualIdentity": "Large layered icy mass and depth/edge relationships.",
+          "applicationAndBoundary": "Not merely blue."
+        },
+        {
+          "id": "TA016",
+          "path": [
+            "Environment"
+          ],
+          "name": "Marsh",
+          "visualIdentity": "Interleaved shallow water, vegetation and ground boundaries.",
+          "applicationAndBoundary": "Actual material relationships."
+        },
+        {
+          "id": "TA017",
+          "path": [
+            "Environment"
+          ],
+          "name": "Ruins",
+          "visualIdentity": "Interrupted connected architectural structure and visible remnants.",
+          "applicationAndBoundary": "No invented history."
+        },
+        {
+          "id": "TA018",
+          "path": [
+            "Environment"
+          ],
+          "name": "Waterfall",
+          "visualIdentity": "Directional cascading sheet and support/impact relationships.",
+          "applicationAndBoundary": "Actual visual movement."
+        },
+        {
+          "id": "TA019",
+          "path": [
+            "Objects"
+          ],
+          "name": "Mirror",
+          "visualIdentity": "Reflective plane and visible secondary composition.",
+          "applicationAndBoundary": "No duplicate subject ambiguity."
+        },
+        {
+          "id": "TA020",
+          "path": [
+            "Objects"
+          ],
+          "name": "Curtain",
+          "visualIdentity": "Suspended material boundary and revealed/obscured space.",
+          "applicationAndBoundary": "Meaningful geometry."
+        },
+        {
+          "id": "TA021",
+          "path": [
+            "Objects"
+          ],
+          "name": "Mask",
+          "visualIdentity": "Distinct partial enclosure/face-like visual object.",
+          "applicationAndBoundary": "No identity inference."
+        },
+        {
+          "id": "TA022",
+          "path": [
+            "Objects"
+          ],
+          "name": "Lantern",
+          "visualIdentity": "Bounded luminous source with enclosing shape.",
+          "applicationAndBoundary": "Light and space interaction."
+        },
+        {
+          "id": "TA023",
+          "path": [
+            "Objects"
+          ],
+          "name": "Chain",
+          "visualIdentity": "Linked continuous tension/suspension geometry.",
+          "applicationAndBoundary": "Not decorative scatter."
+        },
+        {
+          "id": "TA024",
+          "path": [
+            "Objects"
+          ],
+          "name": "Cage",
+          "visualIdentity": "Bounded open framework and inside/outside relationship.",
+          "applicationAndBoundary": "No narrative coercion."
+        },
+        {
+          "id": "TA025",
+          "path": [
+            "Objects"
+          ],
+          "name": "Bell",
+          "visualIdentity": "Hollow flared object and strong material contour.",
+          "applicationAndBoundary": "Visual relationship only."
+        },
+        {
+          "id": "TA026",
+          "path": [
+            "Objects"
+          ],
+          "name": "Ribbon",
+          "visualIdentity": "Long continuous flexible band, twist and attachment.",
+          "applicationAndBoundary": "Real directional geometry."
+        },
+        {
+          "id": "TA027",
+          "path": [
+            "Living matter"
+          ],
+          "name": "Ivy",
+          "visualIdentity": "Connected climbing growth and support relationships.",
+          "applicationAndBoundary": "Not foliage decoration."
+        },
+        {
+          "id": "TA028",
+          "path": [
+            "Living matter"
+          ],
+          "name": "Flower",
+          "visualIdentity": "Distinct botanical planes or radial structures.",
+          "applicationAndBoundary": "Specific type if binding."
+        },
+        {
+          "id": "TA029",
+          "path": [
+            "Living matter"
+          ],
+          "name": "Feather",
+          "visualIdentity": "Layered shaft/barb silhouette and light material.",
+          "applicationAndBoundary": "Actual structure."
+        },
+        {
+          "id": "TA030",
+          "path": [
+            "Living matter"
+          ],
+          "name": "Fungus",
+          "visualIdentity": "Distinct growing substrate forms and branching/cap relations.",
+          "applicationAndBoundary": "Not technical taxonomy."
+        },
+        {
+          "id": "TA031",
+          "path": [
+            "Living matter"
+          ],
+          "name": "Coral",
+          "visualIdentity": "Branching hard organic growth and nested texture.",
+          "applicationAndBoundary": "Meaningful construction."
+        },
+        {
+          "id": "TA032",
+          "path": [
+            "Living matter"
+          ],
+          "name": "Jellyfish",
+          "visualIdentity": "Suspended translucent bell and trailing forms.",
+          "applicationAndBoundary": "Not generic water symbol."
+        },
+        {
+          "id": "TA033",
+          "path": [
+            "Living matter"
+          ],
+          "name": "Root",
+          "visualIdentity": "Connected growth/anchor network.",
+          "applicationAndBoundary": "Actual spatial structure."
+        },
+        {
+          "id": "TA034",
+          "path": [
+            "Materials"
+          ],
+          "name": "Porcelain",
+          "visualIdentity": "Fired thin/rigid surfaces and glaze transitions.",
+          "applicationAndBoundary": "Material behavior."
+        },
+        {
+          "id": "TA035",
+          "path": [
+            "Materials"
+          ],
+          "name": "Glass",
+          "visualIdentity": "Translucence, reflection, refractive boundaries.",
+          "applicationAndBoundary": "Material behavior."
+        },
+        {
+          "id": "TA036",
+          "path": [
+            "Materials"
+          ],
+          "name": "Silk",
+          "visualIdentity": "Fluid drawn sheen and fold/support relationship.",
+          "applicationAndBoundary": "Material behavior."
+        },
+        {
+          "id": "TA037",
+          "path": [
+            "Materials"
+          ],
+          "name": "Wax",
+          "visualIdentity": "Softened solid, rounded boundaries and cohesive drips.",
+          "applicationAndBoundary": "Material behavior."
+        },
+        {
+          "id": "TA038",
+          "path": [
+            "Materials"
+          ],
+          "name": "Obsidian",
+          "visualIdentity": "Dark glassy mass and curved fracture.",
+          "applicationAndBoundary": "Material behavior."
+        },
+        {
+          "id": "TA039",
+          "path": [
+            "Materials"
+          ],
+          "name": "Crystal",
+          "visualIdentity": "Ordered facets and growth directions.",
+          "applicationAndBoundary": "Material behavior."
+        },
+        {
+          "id": "TA040",
+          "path": [
+            "Materials"
+          ],
+          "name": "Ink",
+          "visualIdentity": "Fluid pigment spread and controlled boundary.",
+          "applicationAndBoundary": "Material behavior."
+        },
+        {
+          "id": "TA041",
+          "path": [
+            "Materials"
+          ],
+          "name": "Mercury",
+          "visualIdentity": "Dense reflective fluid cohesion.",
+          "applicationAndBoundary": "Material behavior."
+        },
+        {
+          "id": "TA042",
+          "path": [
+            "Phenomena"
+          ],
+          "name": "Eclipse",
+          "visualIdentity": "Visible occlusion and rim-light relationship.",
+          "applicationAndBoundary": "No lore."
+        },
+        {
+          "id": "TA043",
+          "path": [
+            "Phenomena"
+          ],
+          "name": "Aurora",
+          "visualIdentity": "Layered luminous curtain and directional arrangement.",
+          "applicationAndBoundary": "Actual composition."
+        },
+        {
+          "id": "TA044",
+          "path": [
+            "Phenomena"
+          ],
+          "name": "Fog",
+          "visualIdentity": "Layered depth obscuration and light scattering.",
+          "applicationAndBoundary": "Not generic blur."
+        },
+        {
+          "id": "TA045",
+          "path": [
+            "Phenomena"
+          ],
+          "name": "Rain",
+          "visualIdentity": "Directional falling droplets and contact/material consequences.",
+          "applicationAndBoundary": "Visual process."
+        },
+        {
+          "id": "TA046",
+          "path": [
+            "Phenomena"
+          ],
+          "name": "Lightning",
+          "visualIdentity": "Branching visual direction and transient illumination.",
+          "applicationAndBoundary": "Fictional visual effect."
+        },
+        {
+          "id": "TA047",
+          "path": [
+            "Phenomena"
+          ],
+          "name": "Frost",
+          "visualIdentity": "Surface-bound growth and edge detail.",
+          "applicationAndBoundary": "Actual material effect."
+        },
+        {
+          "id": "TA048",
+          "path": [
+            "Phenomena"
+          ],
+          "name": "Smoke",
+          "visualIdentity": "Coherent rising layered diffuse matter.",
+          "applicationAndBoundary": "Not random noise."
+        },
+        {
+          "id": "TA049",
+          "path": [
+            "Phenomena"
+          ],
+          "name": "Mirage",
+          "visualIdentity": "Optical discontinuity/reflection-like distorted relationship.",
+          "applicationAndBoundary": "Not arbitrary surrealism."
+        },
+        {
+          "id": "TA050",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Spiral",
+          "visualIdentity": "Continuous curved relationship with changing radius.",
+          "applicationAndBoundary": "Real geometry."
+        },
+        {
+          "id": "TA051",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Cavity",
+          "visualIdentity": "Bounded negative volume and surrounding mass.",
+          "applicationAndBoundary": "Actual structure."
+        },
+        {
+          "id": "TA052",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Lattice",
+          "visualIdentity": "Connected repeating spatial support/network.",
+          "applicationAndBoundary": "Not generic pattern."
+        },
+        {
+          "id": "TA053",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Ring",
+          "visualIdentity": "Closed enclosing or surrounding shape.",
+          "applicationAndBoundary": "Meaningful relationship."
+        },
+        {
+          "id": "TA054",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Fractal",
+          "visualIdentity": "Recursive scale-related structure with controlled repetition.",
+          "applicationAndBoundary": "Not noise."
+        },
+        {
+          "id": "TA055",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Aperture",
+          "visualIdentity": "Defined opening and passage/light relationship.",
+          "applicationAndBoundary": "Real visual geometry."
+        },
+        {
+          "id": "TA056",
+          "path": [
+            "Spatial"
+          ],
+          "name": "Labyrinth",
+          "visualIdentity": "Connected partitioned routes and voids.",
+          "applicationAndBoundary": "Not maze print."
+        },
+        {
+          "id": "TA057",
+          "path": [
+            "Process"
+          ],
+          "name": "Fracture",
+          "visualIdentity": "Visible separation and corresponding edge geometry.",
+          "applicationAndBoundary": "Real structural consequences."
+        },
+        {
+          "id": "TA058",
+          "path": [
+            "Process"
+          ],
+          "name": "Cascade",
+          "visualIdentity": "Sequential connected downward/flow organization.",
+          "applicationAndBoundary": "Not unrelated repetition."
+        },
+        {
+          "id": "TA059",
+          "path": [
+            "Process"
+          ],
+          "name": "Suspension",
+          "visualIdentity": "Supported or coherently floating relationship between masses.",
+          "applicationAndBoundary": "Actual spatial logic."
+        },
+        {
+          "id": "TA060",
+          "path": [
+            "Process"
+          ],
+          "name": "Reflection",
+          "visualIdentity": "Correspondence across reflective boundary.",
+          "applicationAndBoundary": "No duplicate-character shortcut."
+        },
+        {
+          "id": "TA061",
+          "path": [
+            "Process"
+          ],
+          "name": "Inversion",
+          "visualIdentity": "Visibly reversed organization of a meaningful relation.",
+          "applicationAndBoundary": "Not dictionary substitution."
+        },
+        {
+          "id": "TA062",
+          "path": [
+            "Process"
+          ],
+          "name": "Orbit",
+          "visualIdentity": "Organized center/outer directional relationship.",
+          "applicationAndBoundary": "Not unrelated floating objects."
+        },
+        {
+          "id": "TA063",
+          "path": [
+            "Process"
+          ],
+          "name": "Dissolution",
+          "visualIdentity": "Coherent boundary/material transition and loss of continuity.",
+          "applicationAndBoundary": "Not noise."
+        },
+        {
+          "id": "TA064",
+          "path": [
+            "Process"
+          ],
+          "name": "Convergence",
+          "visualIdentity": "Several meaningful visual relationships meet in shared structure.",
+          "applicationAndBoundary": "Not additive pile."
+        }
+      ]
+    },
+    {
+      "code": "TF",
+      "name": "Transformation form profiles",
+      "mode": "Transformation",
+      "selection": "X first; NoWorld presets local and optional; dynamic character foundations are separately extracted from actual source; Power and Entropy independent.",
+      "records": [
+        {
+          "id": "TF001",
+          "path": [
+            "Local NoWorld presets"
+          ],
+          "name": "Alter",
+          "visualIdentity": "Distinct character-specific changed or inverted visual expression of defining nature.",
+          "applicationAndBoundary": "Not automatic moral alignment, color or score."
+        },
+        {
+          "id": "TF002",
+          "path": [
+            "Local NoWorld presets"
+          ],
+          "name": "Awakened",
+          "visualIdentity": "Realized original identity and latent visual motifs through substantive redesign.",
+          "applicationAndBoundary": "No forced anatomy or score."
+        },
+        {
+          "id": "TF003",
+          "path": [
+            "Local NoWorld presets"
+          ],
+          "name": "Berserker",
+          "visualIdentity": "Unleashed/unstable visual expression, significant subject-centered transformation.",
+          "applicationAndBoundary": "No compulsory horns or power level."
+        },
+        {
+          "id": "TF004",
+          "path": [
+            "Local NoWorld presets"
+          ],
+          "name": "Grand Convergence",
+          "visualIdentity": "Integrated new form synthesized from real Base, Alter, Awakened and Berserker sources.",
+          "applicationAndBoundary": "Requires all four source forms; no hypothetical shortcut."
+        },
+        {
+          "id": "TF005",
+          "path": [
+            "Custom"
+          ],
+          "name": "Custom form",
+          "visualIdentity": "Explicit user-directed alternate embodiment.",
+          "applicationAndBoundary": "No mandatory NoWorld profile."
+        }
+      ]
+    }
+  ],
+  "views": {
+    "materialViews": {
+      "Outfit": [
+        "MAT001",
+        "MAT002",
+        "MAT003",
+        "MAT004",
+        "MAT005",
+        "MAT006",
+        "MAT007",
+        "MAT008",
+        "MAT009",
+        "MAT010",
+        "MAT011",
+        "MAT012",
+        "MAT013",
+        "MAT014",
+        "MAT015",
+        "MAT016",
+        "MAT017",
+        "MAT018",
+        "MAT019",
+        "MAT020",
+        "MAT021",
+        "MAT022",
+        "MAT023",
+        "MAT024",
+        "MAT025",
+        "MAT026",
+        "MAT027",
+        "MAT028",
+        "MAT029",
+        "MAT030",
+        "MAT031",
+        "MAT032",
+        "MAT033",
+        "MAT034",
+        "MAT035",
+        "MAT036",
+        "MAT037",
+        "MAT038",
+        "MAT039",
+        "MAT040",
+        "MAT041",
+        "MAT042",
+        "MAT043",
+        "MAT044",
+        "MAT045",
+        "MAT046"
+      ],
+      "Weapon": [
+        "MAT001",
+        "MAT012",
+        "MAT015",
+        "MAT016",
+        "MAT017",
+        "MAT018",
+        "MAT019",
+        "MAT020",
+        "MAT021",
+        "MAT022",
+        "MAT025",
+        "MAT026",
+        "MAT027",
+        "MAT028",
+        "MAT029",
+        "MAT030",
+        "MAT031",
+        "MAT032",
+        "MAT033",
+        "MAT034",
+        "MAT035",
+        "MAT036",
+        "MAT037",
+        "MAT038",
+        "MAT039",
+        "MAT040",
+        "MAT041",
+        "MAT042",
+        "MAT043",
+        "MAT044",
+        "MAT045",
+        "MAT046"
+      ]
+    },
+    "civilizationViews": {
+      "Outfit": [
+        "CIV001",
+        "CIV002",
+        "CIV003",
+        "CIV004",
+        "CIV005",
+        "CIV006",
+        "CIV007",
+        "CIV008",
+        "CIV009",
+        "CIV010",
+        "CIV011",
+        "CIV012",
+        "CIV013",
+        "CIV014",
+        "CIV015",
+        "CIV016",
+        "CIV017",
+        "CIV018",
+        "CIV019",
+        "CIV020",
+        "CIV021",
+        "CIV022",
+        "CIV023",
+        "CIV024",
+        "CIV025",
+        "CIV026",
+        "CIV027",
+        "CIV028",
+        "CIV029",
+        "CIV030",
+        "CIV031",
+        "CIV032",
+        "CIV033",
+        "CIV034",
+        "CIV035",
+        "CIV036",
+        "CIV037",
+        "CIV038",
+        "CIV039",
+        "CIV040",
+        "CIV041",
+        "CIV042"
+      ],
+      "Weapon": [
+        "CIV001",
+        "CIV002",
+        "CIV003",
+        "CIV004",
+        "CIV005",
+        "CIV006",
+        "CIV007",
+        "CIV008",
+        "CIV009",
+        "CIV010",
+        "CIV011",
+        "CIV012",
+        "CIV013",
+        "CIV014",
+        "CIV017",
+        "CIV018",
+        "CIV019",
+        "CIV020",
+        "CIV021",
+        "CIV022",
+        "CIV023",
+        "CIV024",
+        "CIV025",
+        "CIV026",
+        "CIV027",
+        "CIV028",
+        "CIV029",
+        "CIV030",
+        "CIV031",
+        "CIV032",
+        "CIV033",
+        "CIV034",
+        "CIV035",
+        "CIV036",
+        "CIV037",
+        "CIV038",
+        "CIV039",
+        "CIV040",
+        "CIV041",
+        "CIV042"
+      ],
+      "AU": [
+        "CIV001",
+        "CIV002",
+        "CIV003",
+        "CIV004",
+        "CIV005",
+        "CIV006",
+        "CIV007",
+        "CIV008",
+        "CIV009",
+        "CIV010",
+        "CIV011",
+        "CIV012",
+        "CIV013",
+        "CIV014",
+        "CIV015",
+        "CIV016",
+        "CIV017",
+        "CIV018",
+        "CIV019",
+        "CIV020",
+        "CIV021",
+        "CIV022",
+        "CIV023",
+        "CIV024",
+        "CIV025",
+        "CIV026",
+        "CIV027",
+        "CIV028",
+        "CIV029",
+        "CIV030",
+        "CIV031",
+        "CIV032",
+        "CIV033",
+        "CIV034",
+        "CIV035",
+        "CIV036"
+      ]
+    }
+  },
+  "dynamic": {
+    "TransformationCharacterFoundations": "Source-dependent physical identity, existing power/ability visual vocabulary, signature equipment/structures and nature; no inferred lore. X first; exact observed/reconstructed provenance.",
+    "CreatureStructuralKnowledge": "Body regime/locomotion/support knowledge and optional explicit design constraints, not primary concept or role taxonomy.",
+    "Feminisation": "No taxonomy. Human feminine reinterpretation with source anchors and Allure.",
+    "ThemeAtoms": "Only activate if independent atom procedure demonstrably improves Theme creation; actual text-only proposals use learned native state.",
+    "CreatureRoles": "Excluded."
+  }
+}
