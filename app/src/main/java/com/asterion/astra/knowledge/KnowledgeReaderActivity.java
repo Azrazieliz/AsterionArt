@@ -15,7 +15,7 @@ import java.util.concurrent.*;
 import java.util.zip.InflaterInputStream;
 
 /** Private, offline inspector inside Astra. Only the user's selected document is staged. */
-public final class KnowledgeReaderActivity extends Activity {
+public final class KnowledgeReaderActivity extends Activity implements PackageKernel.Source {
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private LinearLayout panel;
     private File staged;
@@ -106,7 +106,7 @@ public final class KnowledgeReaderActivity extends Activity {
         if(!hex.toString().equals(hash)) throw new IOException("Content digest mismatch");
         return new JSONObject(new String(raw,StandardCharsets.US_ASCII));
     }
-    private JSONObject manifest(String rev) throws Exception {
+    public JSONObject manifest(String rev) throws Exception {
         try(Cursor c=db.rawQuery("SELECT manifest FROM snapshots WHERE hash=? AND length(manifest)<=1048576",new String[]{rev})) {
             if(!c.moveToFirst()) throw new IOException("Manifest unavailable or exceeds this reader's 1 MiB inspection budget");
             return checked(c.getBlob(0),rev);
@@ -136,7 +136,10 @@ public final class KnowledgeReaderActivity extends Activity {
     private void navigate(String rev) {
         io.submit(()->{try {showManifest(rev);} catch(Exception e){error(e);}});
     }
-    private void showObject(String rev,String id,String key) throws Exception {
+    @Override public JSONObject object(String rev,String id) throws Exception {
+        return readObject(id,manifest(rev).getJSONObject("objects").getString(id));
+    }
+    private JSONObject readObject(String id,String key) throws Exception {
         try(Cursor c=db.rawQuery("SELECT codec,size,payload FROM blocks WHERE hash=? AND size BETWEEN 0 AND 1048576 AND length(payload)<=1048576",new String[]{key})) {
             if(!c.moveToFirst()) throw new IOException("Object unavailable or exceeds this reader's inspection budget");
             byte[] raw=c.getBlob(2);
@@ -152,12 +155,43 @@ public final class KnowledgeReaderActivity extends Activity {
             if(raw.length!=size) throw new IOException("Object size mismatch");
             JSONObject obj=checked(raw,key);
             if(!id.equals(obj.getString("id"))) throw new IOException("Object identity mismatch");
-            String view=obj.toString(2);
-            runOnUiThread(()->{
-                if(isDestroyed()) return;
-                panel.removeAllViews(); setTitle(id); action("Package objects",()->navigate(rev));label(view);
-            });
+            return obj;
         }
+    }
+    private void showObject(String rev,String id,String key) throws Exception {
+        JSONObject obj=readObject(id,key);
+        String view=obj.toString(2);
+        JSONObject m=manifest(rev);
+        boolean exported=false;
+        for(int i=0;i<m.getJSONArray("entrypoints").length();i++) {
+            if(id.equals(m.getJSONArray("entrypoints").getString(i))) exported=true;
+        }
+        boolean canRun=exported && obj.getString("type").equals("core:operator");
+        runOnUiThread(()->{
+            if(isDestroyed()) return;
+            panel.removeAllViews(); setTitle(id); action("Package objects",()->navigate(rev));
+            if(canRun) {
+                EditText params=new EditText(this);
+                params.setContentDescription("Named inputs as JSON");
+                JSONObject defaults=new JSONObject(), signature=obj.optJSONObject("value").optJSONObject("inputs");
+                if(signature!=null)for(String k:PackageKernel.keys(signature)) {
+                    String t=signature.optString(k);
+                    try { defaults.put(k,t.equals("int")?0:t.equals("bool")?false:t.equals("string")?"":JSONObject.NULL); }
+                    catch(Exception ignored) { return; }
+                }
+                params.setText(defaults.toString());panel.addView(params);
+                TextView output=new TextView(this);output.setTextIsSelectable(true);
+                action("Execute operator",()->{
+                    String raw=params.getText().toString();
+                    io.submit(()->{try {
+                        String receipt=new PackageKernel(this).run(rev,id,new JSONObject(raw)).toString(2);
+                        runOnUiThread(()->output.setText(receipt));
+                    }catch(Exception e){runOnUiThread(()->output.setText(e.getMessage()));}});
+                });
+                panel.addView(output);
+            }
+            label(view);
+        });
     }
     private void error(Exception e) {
         runOnUiThread(()->{if(!isDestroyed()){home();label(e.getMessage()==null?"Package unavailable":e.getMessage());}});
