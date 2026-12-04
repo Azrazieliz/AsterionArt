@@ -61,7 +61,7 @@ jobs:
   studio-emulator:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
@@ -79,9 +79,11 @@ jobs:
         env:
           ASTERION_PRESENTATION_EVIDENCE: ${{ github.workspace }}/build/workspace-fixtures
         run: |
-          cargo test --locked --manifest-path vendor/asterion-format/native/Cargo.toml --test workspaces --test model_graphs
+          cargo test --locked --manifest-path vendor/asterion-format/native/Cargo.toml --test workspaces --test model_graphs --test workspace_components
           test -f build/workspace-fixtures/CranialWorkspace.asterion
           test -f build/workspace-fixtures/MotionLab.asterion
+          test -f build/workspace-fixtures/HybridStudy.asterion
+          test -f build/workspace-fixtures/KnowledgeLab.asterion
       - name: Launch Android emulator
         run: |
           mkdir -p build/studio-qa

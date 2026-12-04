@@ -94,7 +94,8 @@ def assert_source_unchanged(file):
 def main():
     EVIDENCE.mkdir(exist_ok=True,parents=True)
     cranial=FIXTURES/"CranialWorkspace.asterion";motion=FIXTURES/"MotionLab.asterion"
-    for file in (cranial,motion):push(file)
+    hybrid=FIXTURES/"HybridStudy.asterion";knowledge=FIXTURES/"KnowledgeLab.asterion"
+    for file in (cranial,motion,hybrid,knowledge):push(file)
     shell("am","force-stop",PACKAGE)
     shell("am","start","-W","-n",ACTIVITY)
     scroll_to("workspace-home","Open Asterion package")
@@ -167,10 +168,93 @@ def main():
     motion_head,rate=local_state("MotionLab copy.asterion","rate")
     assert rate==7 and motion_head!=package_state(motion,"rate")[0]
     assert_source_unchanged(motion)
+    # Third document: native operation runs independently pinned knowledge and
+    # a quantized model graph, then commits the real result in this working copy.
+    open_file(hybrid)
+    shown("hybrid-open","Hybrid structure laboratory")
+    local_copy()
+    top()
+    request("set Construction input to 0")
+    reveal("Evaluate structure")
+    tap("hybrid-evaluate-false","Evaluate structure")
+    shown("hybrid-false-render","Accepted",contains=True)
+    false_head,result=local_state("HybridStudy copy.asterion","result")
+    assert result is False
+    top()
+    request("set Construction input to 2")
+    reveal("Evaluate structure")
+    tap("hybrid-evaluate-true","Evaluate structure")
+    shown("hybrid-true-render","Accepted",contains=True)
+    true_head,result=local_state("HybridStudy copy.asterion","result")
+    assert result is True and true_head!=false_head
+    assert_source_unchanged(hybrid)
+    screenshot("hybrid-executed")
+    # Fourth document: a declared multi-field form, not a bespoke Astra dialog.
+    open_file(knowledge)
+    shown("knowledge-lab-open","Knowledge laboratory")
+    local_copy()
+    reveal("Edit operating range")
+    tap("knowledge-form","Edit operating range")
+    edit("knowledge-form-low","Lower boundary","4")
+    edit("knowledge-form-high","Upper boundary","18")
+    confirm("knowledge-form-apply")
+    shown("knowledge-applied","Upper boundary",contains=True)
+    settings_head,settings=local_state("KnowledgeLab copy.asterion","settings")
+    assert settings=={"low":4,"high":18}
+    assert_source_unchanged(knowledge)
+    tap("knowledge-section","Knowledge")
+    reveal("Ceramic lattice")
+    tap("knowledge-follow","Ceramic lattice")
+    reveal("Composite structure")
+    screenshot("knowledge-linked-navigation")
+    # Create an entirely new neutral document and author a bound workspace
+    # through the installed Android visual builder.
+    tap("builder-inspect","Inspect package")
+    scroll_to("builder-library","Working documents",upward=True)
+    tap("builder-library","Working documents")
+    tap("builder-new","New Asterion document")
+    edit("builder-name","Document name","Authoring laboratory")
+    tap("builder-create","Create")
+    scroll_to("builder-empty","Empty document")
+    scroll_to("builder-workspace","New workspace",upward=True)
+    tap("builder-workspace","New workspace")
+    edit("builder-title","Workspace title","Authoring laboratory")
+    scroll_to("builder-add","Add component")
+    tap("builder-add","Add component")
+    tap("builder-add-value","Value")
+    edit("builder-component-title","Component title","Radius")
+    scroll_to("builder-create-value","Create editable value")
+    tap("builder-create-value","Create editable value")
+    edit("builder-value-name","Value name","Radius")
+    edit("builder-value-initial","Initial value","5")
+    confirm("builder-new-value-confirm")
+    confirm("builder-configure-confirm")
+    scroll_to("builder-save","Save workspace")
+    tap("builder-save","Save workspace")
+    shown("builder-saved","Read document")
+    tap("builder-read","Read document")
+    shown("builder-reader","Authoring laboratory")
+    reveal("Edit Radius: 5")
+    request("set Radius to 8")
+    reveal("Edit Radius: 8")
+    screenshot("builder-authored-native-reader")
+    # Recover the fresh component identity from the committed, test-owned file.
+    authored=EVIDENCE/"Authoring laboratory.asterion"
+    authored.write_bytes(adb("exec-out",shlex.join(["run-as",PACKAGE,"cat","files/asterion-documents/"+authored.name])))
+    with sqlite3.connect(authored.resolve().as_uri()+"?mode=ro",uri=True) as db:
+        head=db.execute("select hash from heads where name='main'").fetchone()[0]
+        manifest=json.loads(db.execute("select manifest from snapshots where hash=?",(head,)).fetchone()[0])
+    objects={key:package_state(authored,key)[1] for key in manifest["objects"]}
+    workspaces=[obj for obj in objects.values() if isinstance(obj,dict) and obj.get("kind")=="workspace"]
+    assert len(workspaces)==1 and workspaces[0]["title"]=="Authoring laboratory"
+    assert 8 in objects.values()
     (EVIDENCE/"workspace-qualification.json").write_text(json.dumps({
         "cranial":{"before":before,"after":after,"revision":actual_head,"originalRevision":original_head,
             "originalFaces":len(original_mesh["faces"]),"materializedFaces":len(actual_mesh["faces"]),"reopened":True},
         "motion":{"initialMaximum":25,"updatedMaximum":35,"revision":motion_head,"persistedRate":rate},
+        "hybrid":{"falseRevision":false_head,"trueRevision":true_head,"persisted":True},
+        "knowledge":{"revision":settings_head,"settings":settings},
+        "authored":{"revision":head,"value":8,"workspaceCreatedThroughNativeControls":True},
         "runtime":"same native shared AAR","complete":True},indent=2))
     shell("am","force-stop",PACKAGE)
 
