@@ -99,6 +99,7 @@ public final class KnowledgeReaderActivity extends Activity {
     private void showObject(String id) throws Exception{
         JSONObject o=query(method("object").put("id",id)),m=inspect().getJSONObject("manifest");
         String address=m.getString("id")+"/"+id,structured=o.toString(2);JSONArray entries=m.getJSONArray("entrypoints");
+        JSONObject value=o.optJSONObject("value");String abi=value==null?"":value.optString("abi","");
         boolean entry=false;for(int i=0;i<entries.length();i++)entry|=id.equals(entries.getString(i));
         boolean canRun=entry&&"core:operator".equals(o.getString("type"));JSONObject defaults=new JSONObject();
         if(canRun){JSONObject signature=o.getJSONObject("value").getJSONObject("inputs");for(Iterator<String> keys=signature.keys();keys.hasNext();){
@@ -108,6 +109,7 @@ public final class KnowledgeReaderActivity extends Activity {
             defaults.put(key,value);}}
         render(()->{
             panel.removeAllViews();setTitle(id);action("Package objects",()->work(this::showManifest));
+            if(!abi.isEmpty())label("ABI: "+abi);
             if(canRun){
                 EditText params=new EditText(this);params.setContentDescription("Named inputs as JSON");
                 params.setText(defaults.toString());panel.addView(params);
