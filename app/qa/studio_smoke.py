@@ -47,6 +47,22 @@ def shown(label: str, expected: str, *, contains: bool = False) -> ElementTree.E
     raise AssertionError(f"{expected!r} was missing at {label}.")
 
 
+def scroll_to(label: str, expected: str, *, upward: bool = False) -> None:
+    for _ in range(12):
+        nodes = screen(label)
+        if any(expected in (n.get("text"), n.get("content-desc")) for n in nodes):
+            return
+        regions = [n for n in nodes if n.get("scrollable") == "true"]
+        if not regions:
+            break
+        left, top, right, bottom = map(int, re.findall(r"\d+", regions[0].get("bounds", "")))
+        x = str((left + right) // 2)
+        high, low = str(top + (bottom-top)//4), str(bottom - (bottom-top)//4)
+        start, end = (high, low) if upward else (low, high)
+        shell("input", "swipe", x, start, x, end, "400")
+    shown(label, expected)
+
+
 def tap(label: str, expected: str, *, contains: bool = False) -> None:
     node = shown(label, expected, contains=contains)
     left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds", "")))
@@ -73,12 +89,7 @@ def main() -> None:
             tap("foundry-notification-choice", node.get("text"))
             break
     shown("foundry-development", "embedded reconstruction weights are absent", contains=True)
-    width,height=map(int,re.findall(r"(\d+)x(\d+)", adb("shell","wm","size").decode())[-1])
-    for _ in range(6):
-        if any(n.get("text")=="From a description" for n in screen("foundry-visible-cards")):
-            break
-        shell("input","swipe",str(width//2),str(height*3//4),str(width//2),str(height//3),"350")
-    shown("foundry-creation", "From a description")
+    scroll_to("foundry-creation", "From a description")
     screenshot("foundry-creation")
     tap("foundry-return", "Astra")
     tap("writer-navigation", "Writer", contains=True)
@@ -86,8 +97,9 @@ def main() -> None:
     screenshot("writer-workspace")
     tap("writer-return", "Astra")
     tap("sound-navigation", "Sound", contains=True)
-    shown("sound-workspace", "Save creation draft")
+    scroll_to("sound-workspace", "Save creation draft")
     screenshot("sound-workspace")
+    scroll_to("sound-header", "Astra", upward=True)
     tap("sound-return", "Astra")
     tap("creation-modes", "Artwork", contains=True)
     shown("artwork-editor", "Start creation")
