@@ -26,12 +26,14 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+      - name: Verify rate-limit recovery helper
+        run: bash scripts/test-gradle-ci.sh
       - name: Build isolated reconstruction APK and verify workflow invariants
-        run: bash ./gradlew :creation:test :writer-core:test :sound-core:test :foundry-core:test :app:testDebugUnitTest :app:assembleDebug
+        run: bash scripts/gradle-ci.sh bash ./gradlew :creation:test :writer-core:test :sound-core:test :foundry-core:test :app:testDebugUnitTest :app:assembleDebug
 
   studio-emulator:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,7 +48,7 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
       - name: Build the isolated emulator APK
-        run: bash ./gradlew :app:assembleDebug -PasterionStudioEmulator=true
+        run: bash scripts/gradle-ci.sh bash ./gradlew :app:assembleDebug -PasterionStudioEmulator=true
       - name: Launch Android emulator
         run: |
           mkdir -p build/studio-qa
