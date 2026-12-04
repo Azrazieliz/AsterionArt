@@ -81,7 +81,7 @@ public final class KnowledgeReaderActivity extends Activity {
     private void newDocument(){
         EditText name=new EditText(this);name.setSingleLine(true);name.setHint("Untitled");
         name.setContentDescription("Document name");
-        new AlertDialog.Builder(this).setTitle("New Asterion document").setView(name)
+        AlertDialog dialog=new AlertDialog.Builder(this).setTitle("New Asterion document").setView(name)
             .setNegativeButton("Cancel",null).setPositiveButton("Create",(d,w)->{
                 String title=name.getText().toString();
                 releaseViews();
@@ -93,7 +93,11 @@ public final class KnowledgeReaderActivity extends Activity {
                     workingFile=destination;
                     showEditor();
                 });
-            }).show();
+            }).create();
+        dialog.setOnShowListener(d->{
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setAllCaps(false);
+            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setAllCaps(false);
+        });dialog.show();
     }
     private void workingDocuments(){
         work(()->{

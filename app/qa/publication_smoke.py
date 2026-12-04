@@ -8,6 +8,9 @@ def edit(label,name,value):
     node=next(n for n in nodes if n.get("class")=="android.widget.EditText" and n.get("content-desc")==name)
     l,t,r,b=map(int,re.findall(r"\d+",node.get("bounds","")))
     shell("input","tap",str((l+r)//2),str((t+b)//2))
+    shell("input","keyevent","KEYCODE_MOVE_END")
+    for _ in range(len(node.get("text",""))):
+        shell("input","keyevent","KEYCODE_DEL")
     shell("input","text",value.replace(" ","%s"))
     shell("input","keyevent","KEYCODE_BACK")
 
@@ -38,5 +41,10 @@ def main():
     tap("publication-inspect","Inspect package")
     shown("publication-authoritative","Publication")
     screenshot("publication-explicit-inspection")
+    tap("publication-working","Working documents")
+    scroll_to("publication-local-file","Field journal.asterion")
+    tap("publication-local-file","Field journal.asterion")
+    shown("publication-reopened","Field journal")
+    screenshot("publication-reopened")
     shell("am","force-stop","com.asterion.art.reconstruction")
 if __name__=="__main__":main()
