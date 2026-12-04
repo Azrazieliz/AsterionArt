@@ -49,6 +49,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Build the isolated emulator APK
         run: bash scripts/gradle-ci.sh bash ./gradlew :app:assembleDebug -PasterionStudioEmulator=true
+      - name: Generate the portable native acceptance workspaces
+        env:
+          ASTERION_PRESENTATION_EVIDENCE: ${{ github.workspace }}/build/workspace-fixtures
+        run: |
+          cargo test --locked --manifest-path vendor/asterion-format/native/Cargo.toml --test workspaces --test model_graphs
+          test -f build/workspace-fixtures/CranialWorkspace.asterion
+          test -f build/workspace-fixtures/MotionLab.asterion
       - name: Launch Android emulator
         run: |
           mkdir -p build/studio-qa
@@ -93,6 +100,8 @@ jobs:
           python3 app/qa/native_representation.py
       - name: Create and author an ordinary native publication
         run: python3 app/qa/publication_smoke.py
+      - name: Execute tailored computational workspaces through the shared native Android runtime
+        run: python3 app/qa/workspace_smoke.py
       - name: Exercise reference picker, scene sharing and queue recovery
         run: python3 app/qa/studio_smoke.py
       - name: Upload Studio check evidence
