@@ -91,7 +91,8 @@ public final class KnowledgeReaderActivity extends Activity {
     }
     private void showView(){
         LinearLayout layout=new LinearLayout(this);layout.setOrientation(LinearLayout.VERTICAL);
-        Button back=new Button(this);back.setText("Package objects");back.setOnClickListener(v->leaveView());layout.addView(back);
+        Button back=new Button(this);back.setAllCaps(false);back.setText("Package objects");
+        back.setContentDescription("Package objects");back.setOnClickListener(v->leaveView());layout.addView(back);
         view=new PackageView(this,file);layout.addView(view,new LinearLayout.LayoutParams(-1,0,1));setContentView(layout);
     }
     private void leaveView(){if(view!=null){view.close();view=null;}setContentView(scroll);work(this::showManifest);}

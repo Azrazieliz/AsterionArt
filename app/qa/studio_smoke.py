@@ -39,12 +39,15 @@ def screen(label: str) -> list[ElementTree.Element]:
 
 def shown(label: str, expected: str, *, contains: bool = False) -> ElementTree.Element:
     for _ in range(4):
-        for node in screen(label):
+        nodes = screen(label)
+        for node in nodes:
             labels = [node.get("text", ""), node.get("content-desc", "")]
             if any(text == expected or (contains and expected in text) for text in labels):
                 return node
         time.sleep(.5)
-    raise AssertionError(f"{expected!r} was missing at {label}.")
+    screenshot(label + "-missing")
+    labels = sorted({n.get("text", "") or n.get("content-desc", "") for n in nodes} - {""})
+    raise AssertionError(f"{expected!r} was missing at {label}; observed labels: {labels!r}.")
 
 
 def scroll_to(label: str, expected: str, *, upward: bool = False) -> None:

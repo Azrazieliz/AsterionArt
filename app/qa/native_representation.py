@@ -38,10 +38,16 @@ def main():
     first,second=step(),step()
     assert first!=second,("native plot did not change",first,second,bounds)
     screenshot("native-android-wave")
+    # Keep successful stage evidence even if a later document-picker or profile check fails.
+    receipt={"packages":[wave.name],"plotCropHashes":[first,second],"viewBounds":bounds,"complete":False}
+    def record():
+        (EVIDENCE/"native-view.json").write_text(json.dumps(receipt,indent=2))
+    record()
     tap("native-to-index","Package objects");choose(model);tap("native-model","linear")
     shown("native-model-interface","dense-linear/f32-v1",contains=True)
+    receipt["packages"].append(model.name);record()
     tap("native-to-model-index","Package objects");choose(asset);tap("native-asset-operator","sampleTime")
     shown("native-asset-execution","Execute operator")
-    (EVIDENCE/"native-view.json").write_text(json.dumps({"packages":[p.name for p in (wave,model,asset)],"plotCropHashes":[first,second],"viewBounds":bounds},indent=2))
+    receipt["packages"].append(asset.name);receipt["complete"]=True;record()
     shell("am","force-stop","com.asterion.art.reconstruction")
 if __name__=="__main__":main()
