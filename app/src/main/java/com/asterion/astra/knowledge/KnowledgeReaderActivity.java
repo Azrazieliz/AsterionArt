@@ -115,7 +115,9 @@ public final class KnowledgeReaderActivity extends Activity {
         Uri uri=sourceUri;
         releaseViews();
         work(()->{
-            JSONObject m=inspect().getJSONObject("manifest");
+            query(method("root"));
+            JSONObject original=inspect(),m=original.getJSONObject("manifest");
+            String originalRevision=original.getString("revision");
             if(m.getInt("version")!=2)throw new IOException("Migrate this historical package before editing.");
             String ext=".asterion";
             switch(m.getString("profile")){case "knowledge":ext=".astk";break;case "asset":ext=".asta";break;case "model":ext=".astmodel";break;}
@@ -127,8 +129,13 @@ public final class KnowledgeReaderActivity extends Activity {
                     transfer(in,out);
                 }
                 NativePackage copy=new NativePackage(destination,"{\"edit\":true}");
-                closeFile();file=copy;workingFile=destination;valid=true;
-                showEditor();
+                try{
+                    JSONObject copied=new JSONObject(copy.request("{\"method\":\"inspect\"}"));
+                    if(!originalRevision.equals(copied.getString("revision")))
+                        throw new IOException("The source document changed. Reopen it before making an editable copy.");
+                    closeFile();file=copy;workingFile=destination;valid=true;
+                    showEditor();
+                }finally{if(!valid)copy.close();}
             }finally{if(!valid)destination.delete();}
         });
     }
