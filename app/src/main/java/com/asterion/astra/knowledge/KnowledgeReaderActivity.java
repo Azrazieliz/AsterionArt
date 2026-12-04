@@ -99,7 +99,7 @@ public final class KnowledgeReaderActivity extends Activity {
     private void showObject(String id) throws Exception{
         JSONObject o=query(method("object").put("id",id)),m=inspect().getJSONObject("manifest");
         String address=m.getString("id")+"/"+id,structured=o.toString(2);JSONArray entries=m.getJSONArray("entrypoints");
-        JSONObject value=o.optJSONObject("value");String abi=value==null?"":value.optString("abi","");
+        JSONObject objectValue=o.optJSONObject("value");String abi=objectValue==null?"":objectValue.optString("abi","");
         boolean entry=false;for(int i=0;i<entries.length();i++)entry|=id.equals(entries.getString(i));
         boolean canRun=entry&&"core:operator".equals(o.getString("type"));JSONObject defaults=new JSONObject();
         if(canRun){JSONObject signature=o.getJSONObject("value").getJSONObject("inputs");for(Iterator<String> keys=signature.keys();keys.hasNext();){
