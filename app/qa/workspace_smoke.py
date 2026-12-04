@@ -42,16 +42,25 @@ def top():
     raise AssertionError("workspace did not reach top")
 
 def crop(label):
-    n=shown("workspace-viewport",label)
-    l,t,r,b=map(int,re.findall(r"\d+",n.get("bounds","")))
+    shown("workspace-viewport",label)
+    candidates=[]
+    for n in screen("workspace-image-bounds"):
+        if label not in (n.get("text"),n.get("content-desc")):continue
+        l,t,r,b=map(int,re.findall(r"\d+",n.get("bounds","")))
+        if r>l and b>t:candidates.append(((r-l)*(b-t),(l,t,r,b)))
+    _,bounds=max(candidates)
+    l,t,r,b=bounds
+    # The heading is also labelled; require a genuine image-sized target.
+    assert b-t>100,(label,bounds)
     image=Image.open(io.BytesIO(adb("exec-out","screencap","-p"))).convert("RGB")
-    return hashlib.sha256(image.crop((l,t,r,b)).tobytes()).hexdigest()
+    return hashlib.sha256(image.crop(bounds).tobytes()).hexdigest()
 
-def local_copy(name):
+def local_copy():
     tap("workspace-copy","Edit a copy")
-    # Existing shared workflow uses the source title as the local copy name.
-    shown("workspace-copy-name","Save As")
-    shown("workspace-copy-ready",name)
+    # The shared activity first opens its ordinary authoring surface.
+    shown("workspace-copy-editor","Read document")
+    tap("workspace-copy-read","Read document")
+    shown("workspace-copy-ready","Save As")
 
 def request(text):
     tap("workspace-request","Request modification")
@@ -69,8 +78,7 @@ def main():
     open_file(cranial)
     shown("workspace-cranial-open","Methodology")
     shown("workspace-cranial-title","Cranial construction laboratory")
-    tap("workspace-cranial-copy","Edit a copy")
-    shown("workspace-cranial-copy-ready","Save As")
+    local_copy()
     shown("workspace-cranial-copy-home","Methodology")
     tap("workspace-options","Document options")
     tap("workspace-component-grant","Component execution…")
@@ -100,20 +108,21 @@ def main():
     tap("workspace-persist-inspect","Inspect package")
     shown("workspace-persist-surface","surface")
     revision=shown("workspace-persist-revision","intelligence ·",contains=True).get("text")
-    tap("workspace-persist-reopen","Read document")
+    tap("workspace-persist-library","Working documents")
+    scroll_to("workspace-local-file","Cranial copy.asterion")
+    tap("workspace-local-reopen","Cranial copy.asterion")
     tap("workspace-lab-reopen","Laboratory")
     reveal("Latest materialized surface")
     assert crop("Latest materialized surface")==after
     # Second fixture uses different sections/layout and independent executable knowledge.
     open_file(motion)
     shown("workspace-motion-open","Motion trace")
-    tap("workspace-motion-copy","Edit a copy")
-    shown("workspace-motion-local","Save As")
+    local_copy()
     tap("workspace-live","Activate live view")
     reveal("Half")
     tap("workspace-half","Half")
     top()
-    shown("workspace-motion-computed","3 samples, minimum 0, maximum 25")
+    reveal("3 samples, minimum 0, maximum 25")
     screenshot("workspace-motion-before")
     request("increase Rate by 2")
     shown("workspace-motion-computed-new","3 samples, minimum 0, maximum 35")
