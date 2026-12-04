@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import org.asterion.runtime.NativePackage;
+import org.asterion.runtime.DocumentPackage;
 import org.asterion.runtime.PackageView;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -23,7 +24,7 @@ public final class KnowledgeReaderActivity extends Activity {
     private LinearLayout panel;
     private ScrollView scroll;
     private PackageView view;
-    private File staged;
+    private DocumentPackage document;
     private NativePackage file;
 
     @Override public void onCreate(Bundle state) {
@@ -58,14 +59,10 @@ public final class KnowledgeReaderActivity extends Activity {
         if(request!=1||result!=RESULT_OK||data==null||data.getData()==null)return;
         Uri uri=data.getData();panel.removeAllViews();label("Opening package…");
         work(()->{
-            closeFile();staged=File.createTempFile("asterion-",".pkg",getCacheDir());
-            try {
-                try(InputStream in=getContentResolver().openInputStream(uri);OutputStream out=new FileOutputStream(staged)){
-                    if(in==null)throw new IOException("Document unavailable");
-                    byte[] buf=new byte[65536];int n;while((n=in.read(buf))!=-1)out.write(buf,0,n);
-                }
-                file=new NativePackage(staged);showManifest();
-            } catch(Exception e){closeFile();throw e;}
+            closeFile();
+            document=DocumentPackage.open(this,uri);
+            file=document.runtime();
+            showManifest();
         });
     }
     private JSONObject query(JSONObject request) throws Exception {return new JSONObject(file.request(request.toString()));}
@@ -122,6 +119,9 @@ public final class KnowledgeReaderActivity extends Activity {
         });
     }
     @Override public void onBackPressed(){if(view!=null)leaveView();else super.onBackPressed();}
-    private void closeFile(){if(file!=null){file.close();file=null;}if(staged!=null){staged.delete();staged=null;}path.clear();}
+    private void closeFile(){
+        if(document!=null){try{document.close();}catch(IOException ignored){}document=null;}
+        file=null;path.clear();
+    }
     @Override protected void onDestroy(){if(view!=null)view.close();io.execute(this::closeFile);io.shutdown();super.onDestroy();}
 }

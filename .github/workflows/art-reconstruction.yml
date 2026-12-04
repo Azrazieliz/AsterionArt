@@ -85,6 +85,10 @@ jobs:
           adb -s emulator-5554 install app/build/outputs/apk/debug/app-debug.apk
       - name: Open an embedded Asterion asset through the native document picker
         run: python3 app/qa/knowledge_smoke.py
+      - name: Exercise shared Rust rendering and all package profiles on Android
+        run: |
+          python3 -m pip install Pillow
+          python3 app/qa/native_representation.py
       - name: Exercise reference picker, scene sharing and queue recovery
         run: python3 app/qa/studio_smoke.py
       - name: Upload Studio check evidence
