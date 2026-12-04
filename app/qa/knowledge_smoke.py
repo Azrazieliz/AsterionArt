@@ -22,6 +22,7 @@ def main():
         tap("document-roots","Show roots",contains=True)
         tap("document-downloads","Downloads")
     tap("knowledge-selected","Acoustics.astk")
+    tap("knowledge-inspect","Inspect package")
     tap("knowledge-nested","Open Echo",contains=True)
     tap("knowledge-waveform","waveform",contains=True)
     shown("knowledge-meaning","sampleRate",contains=True)

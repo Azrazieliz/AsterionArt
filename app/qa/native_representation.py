@@ -13,6 +13,7 @@ def choose(file):
         tap("document-roots","Show roots",contains=True)
         tap("document-downloads","Downloads")
     scroll_to("native-find",file.name);tap("native-selected",file.name)
+    tap("native-inspect","Inspect package")
 def capture_plot(bounds):
     # screencap -p captures the real display across recent Android versions.
     import io
