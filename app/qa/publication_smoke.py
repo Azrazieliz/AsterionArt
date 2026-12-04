@@ -46,5 +46,53 @@ def main():
     tap("publication-local-file","Field journal.asterion")
     shown("publication-reopened","Field journal")
     screenshot("publication-reopened")
+    tap("publication-source-inspect","Inspect package")
+    original_revision=shown("publication-source-revision","intelligence ·",contains=True).get("text")
+    tap("publication-source-read","Read document")
+    tap("publication-save-as","Save As")
+    tap("publication-duplicate-option","Duplicate in working documents")
+    edit("publication-copy-name","Copy name","Field journal duplicate")
+    # Android's standard dialog button may render its label in all caps.
+    nodes=screen("publication-copy-confirm")
+    positive=next(n for n in nodes if n.get("resource-id")=="android:id/button1")
+    l,t,r,b=map(int,re.findall(r"\d+",positive.get("bounds","")))
+    shell("input","tap",str((l+r)//2),str((t+b)//2))
+    shown("publication-copy-reader","Field journal")
+    tap("publication-copy-inspect","Inspect package")
+    copied_revision=shown("publication-copy-revision","intelligence ·",contains=True).get("text")
+    assert copied_revision==original_revision,(original_revision,copied_revision)
+    shown("publication-copy-object","Publication")
+    screenshot("publication-copy-exact-revision")
+    tap("publication-copy-library","Working documents")
+    scroll_to("publication-source-still-present","Field journal.asterion")
+    scroll_to("publication-duplicate-file","Field journal duplicate.asterion")
+    tap("publication-duplicate-reopen","Field journal duplicate.asterion")
+    shown("publication-duplicate-reopened","Field journal")
+    shell("input","keyevent","KEYCODE_BACK")
+
+    # The same installed shared runtime creates every profile without host rebuild.
+    profiles=[
+        ("Knowledge specimen","Knowledge package (.astk)",".astk","knowledge"),
+        ("Operational specimen","Operational asset (.asta)",".asta","asset"),
+        ("Model specimen","Model and state (.astmodel)",".astmodel","model"),
+    ]
+    for name,purpose,ext,profile in profiles:
+        label="neutral-"+profile
+        tap(label+"-new","New Asterion document")
+        edit(label+"-name","Document name",name)
+        tap(label+"-purpose","Document purpose")
+        tap(label+"-profile",purpose)
+        tap(label+"-create","Create")
+        scroll_to(label+"-empty","Empty document")
+        tap(label+"-library","Library")
+        tap(label+"-working","Working documents")
+        scroll_to(label+"-file",name+ext)
+        tap(label+"-open",name+ext)
+        tap(label+"-inspect","Inspect package")
+        shown(label+"-manifest",profile+" ·",contains=True)
+        screenshot(label+"-persisted-profile")
+        # From the manifest use the native home action for the next document.
+        if profile!="model":
+            tap(label+"-working-home","Working documents")
     shell("am","force-stop","com.asterion.art.reconstruction")
 if __name__=="__main__":main()
