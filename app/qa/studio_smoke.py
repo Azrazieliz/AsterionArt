@@ -72,8 +72,13 @@ def main() -> None:
                 node.get("resource-id", "").endswith("/permission_deny_button")):
             tap("foundry-notification-choice", node.get("text"))
             break
-    shown("foundry-creation", "From a description")
     shown("foundry-development", "embedded reconstruction weights are absent", contains=True)
+    width,height=map(int,re.findall(r"(\d+)x(\d+)", adb("shell","wm","size").decode())[-1])
+    for _ in range(6):
+        if any(n.get("text")=="From a description" for n in screen("foundry-visible-cards")):
+            break
+        shell("input","swipe",str(width//2),str(height*3//4),str(width//2),str(height//3),"350")
+    shown("foundry-creation", "From a description")
     screenshot("foundry-creation")
     tap("foundry-return", "Astra")
     tap("writer-navigation", "Writer", contains=True)
