@@ -45,6 +45,7 @@
                 <data android:mimeType="text/markdown" />
             </intent-filter>
         </activity>
+        <activity android:name="com.asterion.astra.knowledge.KnowledgeReaderActivity" android:exported="false" />
         <activity android:name="com.asterion.astra.sound.SoundActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name="com.asterion.astra.writer.WriterActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <service android:name="com.asterion.astra.writer.WriterService" android:exported="false" android:foregroundServiceType="dataSync" />
