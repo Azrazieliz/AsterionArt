@@ -34,7 +34,7 @@ def metadata_profile(data):
     try:
         value = json.loads(data or "{}")
         return value if isinstance(value, dict) else {}
-    except json.JSONDecodeError:
+    except (ValueError, TypeError):
         return {}
 
 
@@ -45,7 +45,7 @@ def source_cursor(snapshot):
     required = {"image_id", "uri", "size_bytes", "width", "height", "mime_type", "active", "favorite", "tags_text"}
     if not required <= images:
         raise ValueError("The supplied snapshot does not contain the Nexus/Core image schema")
-    profile_available = {"image_id", "rating", "metadata_json"} <= profiles
+    profile_available = {"image_id", "metadata_json"} <= profiles
     fingerprint_available = {"image_id", "sha256", "perceptual_hash", "source_size_bytes"} <= fingerprint
     joins = []
     fields = [
@@ -54,9 +54,9 @@ def source_cursor(snapshot):
     ]
     if profile_available:
         joins.append("LEFT JOIN fusion_image_profiles p ON p.image_id = i.image_id")
-        fields.extend(("p.rating", "p.metadata_json"))
+        fields.append("p.metadata_json")
     else:
-        fields.extend(("NULL", "NULL"))
+        fields.append("NULL")
     if fingerprint_available:
         joins.append("LEFT JOIN fusion_image_fingerprints f ON f.image_id = i.image_id AND f.source_size_bytes = i.size_bytes")
         fields.extend(("f.sha256", "f.perceptual_hash"))
@@ -72,9 +72,12 @@ def source_cursor(snapshot):
 
 
 def catalogue_row(scope, row):
-    image_id, uri, size, width, height, mime, active, favorite, tags, taxonomy, rating, profile, sha, phash, *groups = row
-    manual = metadata_profile(profile).get("precision_overall_set") is True
-    appreciation = rating if manual and isinstance(rating, int) and 0 <= rating <= 100 else None
+    image_id, uri, size, width, height, mime, active, favorite, tags, taxonomy, profile, sha, phash, *groups = row
+    metadata = metadata_profile(profile)
+    # Nexus remote_corpus/knowledge.py uses the persisted precision score,
+    # never the legacy artwork rating or automatic aesthetic/classifier output.
+    score = metadata.get("precision_overall_score")
+    appreciation = score if metadata.get("precision_overall_set") is True and type(score) is int and 0 <= score <= 100 else None
     checked_sha = sha if isinstance(sha, str) and re.fullmatch("[0-9a-f]{64}", sha) and size and size > 0 else None
     return (scope, image_id, uri, checked_sha, phash or None, size, width, height, mime, active, appreciation,
             favorite, tags, taxonomy, *groups)
