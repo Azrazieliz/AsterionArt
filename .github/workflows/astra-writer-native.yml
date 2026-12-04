@@ -17,6 +17,12 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Prepare shared Asterion runtime build tools
+        run: |
+          rustup target add aarch64-linux-android x86_64-linux-android
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.3.13750724" "platforms;android-35"
       - uses: actions/checkout@v4
         with:
           repository: Azrazieliz/AsterionArt
