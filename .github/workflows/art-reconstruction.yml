@@ -71,6 +71,8 @@ jobs:
           adb -s emulator-5554 shell settings put global transition_animation_scale 0
           adb -s emulator-5554 shell settings put global animator_duration_scale 0
           adb -s emulator-5554 install app/build/outputs/apk/debug/app-debug.apk
+      - name: Open an embedded Asterion asset through the native document picker
+        run: python3 app/qa/knowledge_smoke.py
       - name: Exercise reference picker, scene sharing and queue recovery
         run: python3 app/qa/studio_smoke.py
       - name: Upload Studio check evidence
