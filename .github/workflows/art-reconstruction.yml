@@ -32,25 +32,49 @@ jobs:
         run: bash scripts/test-gradle-ci.sh
       - name: Build isolated reconstruction APK and verify workflow invariants
         run: bash scripts/gradle-ci.sh bash ./gradlew :creation:test :writer-core:test :sound-core:test :foundry-core:test :app:testDebugUnitTest :app:assembleDebug
+      - name: Record actual-device test candidate
+        run: |
+          mkdir -p build/qualification
+          cp app/build/outputs/apk/debug/app-debug.apk build/qualification/astra-arm64-debug.apk
+          git rev-parse HEAD > build/qualification/astra-commit.txt
+          git -C vendor/asterion-format rev-parse HEAD > build/qualification/runtime-commit.txt
+          (cd build/qualification && sha256sum astra-arm64-debug.apk > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: astra-arm64-test-candidate
+          path: build/qualification/
+      - name: Build isolated emulator APK using already resolved dependencies
+        run: bash scripts/gradle-ci.sh bash ./gradlew :app:assembleDebug -PasterionStudioEmulator=true
+      - name: Preserve exact emulator APK
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk build/qualification/astra-x86_64-debug.apk
+          (cd build/qualification && sha256sum astra-x86_64-debug.apk > emulator-SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: astra-emulator-apk
+          path: |
+            build/qualification/astra-x86_64-debug.apk
+            build/qualification/emulator-SHA256SUMS
+            build/qualification/astra-commit.txt
+            build/qualification/runtime-commit.txt
 
   studio-emulator:
+    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: true
-      - name: Prepare shared Asterion runtime build tools
-        run: |
-          rustup target add aarch64-linux-android x86_64-linux-android
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.3.13750724" "platforms;android-35"
-      - uses: actions/setup-java@v4
+      - uses: actions/download-artifact@v4
         with:
-          distribution: temurin
-          java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
-      - name: Build the isolated emulator APK
-        run: bash scripts/gradle-ci.sh bash ./gradlew :app:assembleDebug -PasterionStudioEmulator=true
+          name: astra-emulator-apk
+          path: build/qualification
+      - name: Verify the exact emulator APK and runtime pin
+        run: |
+          test "$(cat build/qualification/astra-commit.txt)" = "$(git rev-parse HEAD)"
+          test "$(cat build/qualification/runtime-commit.txt)" = "$(git -C vendor/asterion-format rev-parse HEAD)"
+          (cd build/qualification && sha256sum -c emulator-SHA256SUMS)
       - name: Generate the portable native acceptance workspaces
         env:
           ASTERION_PRESENTATION_EVIDENCE: ${{ github.workspace }}/build/workspace-fixtures
@@ -93,7 +117,7 @@ jobs:
           adb -s emulator-5554 shell settings put global window_animation_scale 0
           adb -s emulator-5554 shell settings put global transition_animation_scale 0
           adb -s emulator-5554 shell settings put global animator_duration_scale 0
-          adb -s emulator-5554 install app/build/outputs/apk/debug/app-debug.apk
+          adb -s emulator-5554 install build/qualification/astra-x86_64-debug.apk
       - name: Open an embedded Asterion asset through the native document picker
         run: python3 app/qa/knowledge_smoke.py
       - name: Exercise shared Rust rendering and all package profiles on Android

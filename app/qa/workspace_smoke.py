@@ -1,6 +1,6 @@
 """The fixtures are authored by the universal runtime, not by Astra screens."""
 from pathlib import Path
-import hashlib,io,re,json
+import hashlib,io,re,json,shlex,sqlite3,zlib
 from PIL import Image
 from studio_smoke import ACTIVITY,PACKAGE,EVIDENCE,adb,shell,screen,shown,tap,scroll_to,screenshot
 from native_representation import push
@@ -67,6 +67,30 @@ def request(text):
     edit("workspace-request-input","Modification request",text)
     confirm("workspace-request-confirm")
 
+def package_state(path, object_id):
+    # Read the actual committed native package, not the UI's interpretation.
+    # This applies only to fixtures generated and installed by this emulator test.
+    with sqlite3.connect(path.resolve().as_uri()+"?mode=ro",uri=True) as db:
+        head=db.execute("select hash from heads where name='main'").fetchone()[0]
+        manifest=db.execute("select manifest from snapshots where hash=?",(head,)).fetchone()[0]
+        if isinstance(manifest,str):manifest=manifest.encode()
+        assert hashlib.sha256(manifest).hexdigest()==head
+        key=json.loads(manifest)["objects"][object_id]
+        codec,size,payload=db.execute("select codec,size,payload from blocks where hash=?",(key,)).fetchone()
+        data=zlib.decompress(payload) if codec=="zlib" else payload
+        assert len(data)==size and hashlib.sha256(data).hexdigest()==key
+        return head,json.loads(data)["value"]
+
+def local_state(name,object_id):
+    # Exact test-owned file, no broad listing or access to nonfixture documents.
+    path=EVIDENCE/name
+    path.write_bytes(adb("exec-out",shlex.join(["run-as",PACKAGE,"cat","files/asterion-documents/"+name])))
+    return package_state(path,object_id)
+
+def assert_source_unchanged(file):
+    actual=adb("exec-out",shlex.join(["cat","/sdcard/Download/"+file.name]))
+    assert hashlib.sha256(actual).digest()==hashlib.sha256(file.read_bytes()).digest()
+
 def main():
     EVIDENCE.mkdir(exist_ok=True,parents=True)
     cranial=FIXTURES/"CranialWorkspace.asterion";motion=FIXTURES/"MotionLab.asterion"
@@ -106,14 +130,24 @@ def main():
     reveal("Latest materialized surface")
     assert crop("Latest materialized surface")==after
     tap("workspace-persist-inspect","Inspect package")
-    shown("workspace-persist-surface","surface")
     revision=shown("workspace-persist-revision","intelligence ·",contains=True).get("text")
+    scroll_to("workspace-persist-surface","surface")
+    shown("workspace-persist-surface-visible","surface")
+    original_head,original_mesh=package_state(cranial,"surface")
+    actual_head,actual_mesh=local_state("Cranial copy.asterion","surface")
+    assert revision.endswith(actual_head),(revision,actual_head)
+    assert actual_head!=original_head and actual_mesh!=original_mesh
+    assert len(actual_mesh["faces"])!=len(original_mesh["faces"])
+    assert_source_unchanged(cranial)
+    scroll_to("workspace-persist-library","Working documents",upward=True)
     tap("workspace-persist-library","Working documents")
     scroll_to("workspace-local-file","Cranial copy.asterion")
     tap("workspace-local-reopen","Cranial copy.asterion")
     tap("workspace-lab-reopen","Laboratory")
     reveal("Latest materialized surface")
     assert crop("Latest materialized surface")==after
+    reopened_head,reopened_mesh=local_state("Cranial copy.asterion","surface")
+    assert (reopened_head,reopened_mesh)==(actual_head,actual_mesh)
     # Second fixture uses different sections/layout and independent executable knowledge.
     open_file(motion)
     shown("workspace-motion-open","Motion trace")
@@ -130,9 +164,13 @@ def main():
     tap("workspace-motion-notes","Notes")
     shown("workspace-motion-law","Measured law")
     screenshot("workspace-motion-notes")
+    motion_head,rate=local_state("MotionLab copy.asterion","rate")
+    assert rate==7 and motion_head!=package_state(motion,"rate")[0]
+    assert_source_unchanged(motion)
     (EVIDENCE/"workspace-qualification.json").write_text(json.dumps({
-        "cranial":{"before":before,"after":after,"revision":revision},
-        "motion":{"initialMaximum":25,"updatedMaximum":35},
+        "cranial":{"before":before,"after":after,"revision":actual_head,"originalRevision":original_head,
+            "originalFaces":len(original_mesh["faces"]),"materializedFaces":len(actual_mesh["faces"]),"reopened":True},
+        "motion":{"initialMaximum":25,"updatedMaximum":35,"revision":motion_head,"persistedRate":rate},
         "runtime":"same native shared AAR","complete":True},indent=2))
     shell("am","force-stop",PACKAGE)
 

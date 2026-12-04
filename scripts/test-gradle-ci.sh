@@ -9,6 +9,7 @@ printf '%s\n' "$1" >> "$DELAYS"
 SH
 cat > "$work/fake" <<'SH'
 #!/usr/bin/env bash
+printf '%s\n' "${ASTERION_CENTRAL_ENDPOINT:-default}" >> "$ENDPOINTS"
 n=$(cat "$COUNT")
 n=$((n + 1)); printf '%s\n' "$n" > "$COUNT"
 case "$1" in
@@ -23,12 +24,14 @@ printf '%s\n' "Could not GET 'https://repo.maven.apache.org/maven2/example.pom'.
 exit 9
 SH
 chmod +x "$work/sleep" "$work/fake"
-export PATH="$work:$PATH" COUNT="$work/count" DELAYS="$work/delays"
+export PATH="$work:$PATH" COUNT="$work/count" DELAYS="$work/delays" ENDPOINTS="$work/endpoints"
+unset ASTERION_CENTRAL_ENDPOINT
 check() {
     local mode=$1 expected=$2 attempts=$3 delays=$4 status=0
-    printf '0\n' > "$COUNT"; : > "$DELAYS"
+    printf '0\n' > "$COUNT"; : > "$DELAYS"; : > "$ENDPOINTS"
     bash "$root/gradle-ci.sh" "$work/fake" "$mode" > "$work/log" 2>&1 || status=$?
     [[ $status == "$expected" && $(cat "$COUNT") == "$attempts" && $(paste -sd, "$DELAYS") == "$delays" ]] || { cat "$work/log"; return 1; }
+    if (( attempts == 3 )); then [[ $(paste -sd, "$ENDPOINTS") == default,repo1,default ]]; fi
     printf 'PASS %s\n' "$mode"
 }
 check success 0 1 ''
