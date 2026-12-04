@@ -26,6 +26,8 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+      - name: Verify read-only Nexus source and owner rating imports
+        run: python3 -m unittest discover -s experiments/datasets -p 'test_*.py' -v
       - name: Verify rate-limit recovery helper
         run: bash scripts/test-gradle-ci.sh
       - name: Build isolated reconstruction APK and verify workflow invariants
