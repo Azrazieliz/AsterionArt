@@ -1,7 +1,9 @@
 pluginManagement {
     repositories {
         google()
-        mavenCentral()
+        if (System.getenv("ASTERION_CENTRAL_ENDPOINT") == "repo1") {
+            maven { url = uri("https://repo1.maven.org/maven2") }
+        } else mavenCentral()
         gradlePluginPortal()
     }
 }
@@ -10,7 +12,9 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         google()
-        mavenCentral()
+        if (System.getenv("ASTERION_CENTRAL_ENDPOINT") == "repo1") {
+            maven { url = uri("https://repo1.maven.org/maven2") }
+        } else mavenCentral()
     }
 }
 

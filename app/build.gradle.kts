@@ -82,7 +82,22 @@ kotlin {
     compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
 }
 
+// Bundle the shared native runtime at build time. An installed app needs only its APK.
+val knowledgeAbi = if (studioEmulator.get() && !buildAnima.get() && !buildWriter.get()) "x86_64" else "arm64-v8a"
+val knowledgeOutput = layout.buildDirectory.dir("knowledge-sdk/$knowledgeAbi")
+val buildKnowledgeSdk by tasks.registering(Exec::class) {
+    val root = rootProject.layout.projectDirectory
+    inputs.files(root.asFileTree.matching {
+        include("scripts/build-asterion-runtime.sh", "vendor/asterion-format/native/**")
+        exclude("**/target/**", "**/build/**")
+    })
+    inputs.property("abi", knowledgeAbi)
+    outputs.file(knowledgeOutput.map { it.file("asterion-runtime.aar") })
+    commandLine("bash", root.file("scripts/build-asterion-runtime.sh").asFile, knowledgeOutput.get().asFile, knowledgeAbi)
+}
+
 dependencies {
+    implementation(files(knowledgeOutput.map { it.file("asterion-runtime.aar") }).builtBy(buildKnowledgeSdk))
     implementation(project(":creation"))
     implementation(project(":writer-core"))
     if (buildWriter.get()) implementation(project(":writer-native"))

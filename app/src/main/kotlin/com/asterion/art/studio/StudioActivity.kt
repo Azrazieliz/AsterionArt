@@ -525,6 +525,7 @@ private fun Studio(workspace: ArtWorkspace, incoming: SharedMedia?, incomingScen
 
 @Composable
 private fun ModeLibrary(open: (Mode) -> Unit, openFoundry: () -> Unit, openWriter: () -> Unit, openSound: () -> Unit) {
+    val context = LocalContext.current
     val originals = Mode.entries.filter {
         it == Mode.CHARACTER || it == Mode.THEME || it in OriginalInput.ORIGINALS
     }
@@ -571,6 +572,14 @@ private fun ModeLibrary(open: (Mode) -> Unit, openFoundry: () -> Unit, openWrite
         }
         item { Section("Originals") }
         items(originals.chunked(2)) { row -> ModeRow(row, open) }
+        item { Section("Computational knowledge") }
+        item {
+            Surface(onClick = {
+                context.startActivity(Intent(context, com.asterion.astra.knowledge.KnowledgeReaderActivity::class.java))
+            }, color = Panel, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+                Text("Open Asterion package", modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.titleMedium)
+            }
+        }
         item { Section("Reference sheets") }
         items(listOf(Mode.CHARACTER_SHEET, Mode.THEME_SHEET, Mode.STYLE_SHEET).chunked(2)) { row ->
             ModeRow(row, open)
