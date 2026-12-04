@@ -1,6 +1,9 @@
 # Asterion Art — clean reconstruction
 
 
+> **Controlling Art correction (2026-12-04):** [Asterion interface and computational intelligence continuation](docs/astra/ART_COMPUTATIONAL_INTELLIGENCE_AND_WORKSPACE_AUTHORITY_20261204.md). This preserves prior owner requirements and supersedes publication-first/neural-only and checkpoint-centric interpretations. Shared native workspaces, executable independent knowledge and procedural/symbolic/learned/hybrid composition; `.astmodel` canonical. The recorded workspace source is not yet a full visual or artistic acceptance claim.
+
+
 > **Art engineering entry (2026-12-03):** [selected engineering specification](docs/astra/ART_ENGINEERING_SPECIFICATION_20261203.md), [Pro execution directive](docs/astra/ART_PRO_EXECUTION_DIRECTIVE_20261203.md), [authored taxonomies](spec/taxonomies/README.md), [pilot training recipe](experiments/recipes/art_methodology_v1.json). DINO-first trained methodology operators; no model-generated prompt exchange or runtime methodology interpretation. Specifications authored, actual fit/device/artistic acceptance still gated by resources and evidence.
 
 
