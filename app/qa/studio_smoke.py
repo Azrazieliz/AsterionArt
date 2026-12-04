@@ -66,6 +66,12 @@ def main() -> None:
     shell("am", "start", "-W", "-n", ACTIVITY)
     shown("astra-home", "3D Foundry")
     tap("foundry-navigation", "3D Foundry")
+    # A clean emulator can show Android's notification dialog before Foundry.
+    for node in screen("foundry-system-dialog"):
+        if (node.get("package", "").endswith("permissioncontroller") and
+                node.get("resource-id", "").endswith("/permission_deny_button")):
+            tap("foundry-notification-choice", node.get("text"))
+            break
     shown("foundry-creation", "From a description")
     shown("foundry-development", "embedded reconstruction weights are absent", contains=True)
     screenshot("foundry-creation")
