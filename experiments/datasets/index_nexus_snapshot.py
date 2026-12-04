@@ -1,6 +1,7 @@
 """Index an authorized Nexus SQLite snapshot without opening media bytes."""
 
 import argparse
+from contextlib import closing
 import json
 from pathlib import Path
 import re
@@ -168,8 +169,8 @@ def main():
         args.index.exists() and args.snapshot.samefile(args.index)
     ):
         parser.error("The derived index must be separate from the source snapshot")
-    with sqlite3.connect(args.snapshot.resolve().as_uri() + "?mode=ro", uri=True) as snapshot, \
-            sqlite3.connect(args.index) as index:
+    with closing(sqlite3.connect(args.snapshot.resolve().as_uri() + "?mode=ro", uri=True)) as snapshot, \
+            closing(sqlite3.connect(args.index)) as index:
         snapshot.execute("PRAGMA query_only=ON")
         changed = refresh(snapshot, index, args.scope)
         if args.admissions:
